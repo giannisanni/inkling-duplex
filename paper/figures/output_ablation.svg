@@ -43,7 +43,7 @@
 <text x="188" y="334" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e293b">4b Timbre-Lock Jenny (174h)</text>
 <rect x="196" y="321" width="26.1" height="19" rx="3" fill="#047857"/>
 <text x="227.1" y="334" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="700" fill="#0f172a">9.4%</text>
-<text x="16" y="377" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#047857">Dashed green line: Vocos oracle (2.7%). Phase 4b Jenny: 19/30 exact 0.0% (~5.5% digit-norm).</text>
+<text x="16" y="377" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#047857">Dashed green line: Vocos oracle (2.7%). Phase 4b Jenny: 19/30 exact 0.0% (4.1% digit-norm).</text>
 <line x1="528" y1="14" x2="528" y2="373" stroke="#e2e8f0" stroke-width="1.2"/>
 <text x="546" y="24" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">B. Physics Diagnostics: Why Codecs Sound Metallic or Muffled</text>
 <text x="546" y="44" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#334155">1) Latent Temporal Roughness (Normalized Lag-1 Step dt_rms)</text>

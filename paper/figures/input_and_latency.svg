@@ -7,7 +7,7 @@
 <rect x="136" y="50" width="11" height="11" rx="2" fill="#0284c7"/>
 <text x="151" y="59" font-family="Helvetica, Arial, sans-serif" font-size="9.2" fill="#334155">Phase 1 (10k)</text>
 <rect x="254" y="50" width="11" height="11" rx="2" fill="#0f766e"/>
-<text x="269" y="59" font-family="Helvetica, Arial, sans-serif" font-size="9.2" fill="#334155">Phase 3b (25.5k+Tone)</text>
+<text x="269" y="59" font-family="Helvetica, Arial, sans-serif" font-size="9.2" fill="#334155">Phase 3b (27.2k+Tone)</text>
 <line x1="48" y1="286.0" x2="490" y2="286.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="42" y="289.0" text-anchor="end" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#64748b">0%</text>
 <line x1="48" y1="233.5" x2="490" y2="233.5" stroke="#e2e8f0" stroke-width="1"/>

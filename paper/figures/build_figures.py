@@ -151,7 +151,7 @@ def build_output_ablation_svg() -> str:
         lines.append(f'<rect x="{x0}" y="{y + 2}" width="{bw:.1f}" height="19" rx="3" fill="{col}"/>')
         lines.append(f'<text x="{x0 + bw + 5:.1f}" y="{y + 15}" font-family="{MONO}" font-size="9.5" font-weight="{fw}" fill="#0f172a">{val:.1f}%</text>')
 
-    lines.append(f'<text x="16" y="{H - 8}" font-family="{FONT}" font-size="8.8" fill="#047857">Dashed green line: Vocos oracle (2.7%). Phase 4b Jenny: 19/30 exact 0.0% (~5.5% digit-norm).</text>')
+    lines.append(f'<text x="16" y="{H - 8}" font-family="{FONT}" font-size="8.8" fill="#047857">Dashed green line: Vocos oracle (2.7%). Phase 4b Jenny: 19/30 exact 0.0% (4.1% digit-norm).</text>')
 
     # Vertical divider
     lines.append(f'<line x1="528" y1="14" x2="528" y2="{H - 12}" stroke="#e2e8f0" stroke-width="1.2"/>')
@@ -215,7 +215,7 @@ def build_input_and_latency_svg() -> str:
         f'<text x="16" y="40" font-family="{FONT}" font-size="9.5" fill="#475569">Accuracy (%) across held-out zero-text speech probes. Shuffled QA control: 1.7%; Zero bus: 0.0%.</text>',
     ]
     # Legend for Panel A
-    leg = [("#94a3b8", "Phase 0 Linear"), ("#0284c7", "Phase 1 (10k)"), ("#0f766e", "Phase 3b (25.5k+Tone)")]
+    leg = [("#94a3b8", "Phase 0 Linear"), ("#0284c7", "Phase 1 (10k)"), ("#0f766e", "Phase 3b (27.2k+Tone)")]
     lx = 18
     for col, txt in leg:
         lines.append(f'<rect x="{lx}" y="50" width="11" height="11" rx="2" fill="{col}"/>')
