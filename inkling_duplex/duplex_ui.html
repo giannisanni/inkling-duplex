@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>INKLING-DUPLEX v2 // Live 64ms Streaming Full-Duplex</title>
+<style>
+  :root {
+    --bg: #0b0e12;
+    --panel: #12171f;
+    --panel-2: #171e29;
+    --border: #242e3d;
+    --text: #e6edf5;
+    --muted: #8492a6;
+    --teal: #2dd4bf;
+    --teal-dim: rgba(45, 212, 191, 0.14);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.14);
+    --coral: #fb7185;
+    --coral-dim: rgba(251, 113, 133, 0.16);
+    --green: #34d399;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; border-bottom: 1px solid var(--border); background: var(--panel);
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand h1 { margin: 0; font-family: var(--mono); font-size: 16px; letter-spacing: 0.08em; font-weight: 700; }
+  .brand span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .status-row { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; }
+  .pill { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+  .state-badge {
+    font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 4px; border: 1px solid var(--border); background: var(--panel-2);
+  }
+  .state-IDLE { color: var(--muted); }
+  .state-ONSET { color: var(--teal); border-color: var(--teal); background: var(--teal-dim); }
+  .state-THINK { color: var(--amber); border-color: var(--amber); background: var(--amber-dim); }
+  .state-SPEAK { color: var(--green); border-color: var(--green); background: rgba(52,211,153,0.14); }
+  .state-YIELD { color: var(--coral); border-color: var(--coral); background: var(--coral-dim); }
+
+  main { display: grid; grid-template-columns: 1fr 370px; gap: 16px; padding: 18px 24px 28px; max-width: 1440px; margin: 0 auto; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; }
+  .left-col, .right-col { display: flex; flex-direction: column; gap: 16px; }
+
+  .scope-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .track-row { display: grid; grid-template-columns: 115px 1fr 78px; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+  .track-label { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+  .track-sub { display: block; font-size: 10px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  canvas.wave { width: 100%; height: 54px; display: block; }
+  .db-readout { font-family: var(--mono); font-size: 11px; text-align: right; color: var(--muted); }
+
+  .controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  button { font-family: var(--mono); font-size: 12px; font-weight: 600; border-radius: 7px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 10px 15px; cursor: pointer; transition: all 0.12s ease; }
+  button:hover { border-color: var(--teal); }
+  .btn-primary { background: var(--teal); color: #061414; border-color: var(--teal); }
+  .btn-recording { background: var(--coral); color: #1c0509; border-color: var(--coral); box-shadow: 0 0 18px rgba(251, 113, 133, 0.35); }
+  .btn-duplex-on { background: var(--amber); color: #170e02; border-color: var(--amber); }
+  .btn-small { padding: 6px 10px; font-size: 11px; }
+
+  .bus-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .bus-node { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-family: var(--mono); }
+  .bus-node .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .bus-node .v { font-size: 14px; font-weight: 700; margin-top: 3px; color: var(--teal); }
+  .bus-node .s { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .feed { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+  .turn-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+  .turn-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .turn-you { font-family: var(--mono); font-size: 11px; color: var(--teal); background: rgba(45, 212, 191, 0.07); border-left: 2px solid var(--teal); padding: 5px 9px; border-radius: 0 5px 5px 0; margin: 0 0 8px; line-height: 1.4; }
+  .turn-you .you-lbl { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 6px; }
+  .turn-reply { font-size: 15px; line-height: 1.45; margin: 4px 0 8px; }
+  .turn-meta { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--mono); font-size: 10px; }
+  .tag { padding: 2px 7px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); }
+  .tag.teal { color: var(--teal); border-color: rgba(45,212,191,0.35); }
+  .tag.amber { color: var(--amber); border-color: rgba(245,158,11,0.35); }
+  .tag.green { color: var(--green); border-color: rgba(52,211,153,0.35); }
+
+  .field { margin-bottom: 11px; }
+  .field label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+  select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-family: var(--mono); font-size: 12px; }
+  input[type="range"] { width: 100%; accent-color: var(--teal); }
+  .sample-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; }
+  .sample-btn { text-align: left; padding: 7px 10px; font-size: 11px; display: flex; flex-direction: column; gap: 2px; }
+  .sample-btn .grp { font-size: 9px; color: var(--amber); text-transform: uppercase; }
+  .hint { font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>INKLING-DUPLEX v2</h1>
+    <span>64ms WEBSOCKET STREAMING // PHASE 3b TONE EARS + PHASE 4b JENNY / EX04 VOICE // 100% FROZEN INKLING</span>
+  </div>
+  <div class="status-row">
+    <div class="pill"><span id="wsDot" class="dot"></span><span id="wsLbl">WS</span></div>
+    <div class="pill"><span id="brainDot" class="dot"></span><span id="brainLbl">Connecting...</span></div>
+    <div id="stateBadge" class="state-badge state-IDLE">IDLE</div>
+  </div>
+</header>
+
+<main>
+  <div class="left-col">
+    <section class="card">
+      <div class="card-title">
+        <span>True Streaming Full-Duplex Audio Bus</span>
+        <span id="micHint" style="color:var(--teal)">Click 1. Enable Mic, then Hold SPACE or Enable Hands-Free Duplex</span>
+      </div>
+      <div class="scope-wrap">
+        <div class="track-row">
+          <div class="track-label" style="color:var(--teal)">YOU<span class="track-sub">MIC &rarr; L0+L5</span></div>
+          <canvas id="micWave" class="wave" width="760" height="54"></canvas>
+          <div id="micDb" class="db-readout">0.000</div>
+        </div>
+        <div class="track-row">
+          <div id="outVoiceLbl" class="track-label" style="color:var(--green)">JENNY VOICE<span class="track-sub">64ms STREAM</span></div>
+          <canvas id="outWave" class="wave" width="760" height="54"></canvas>
+          <div id="outStatus" class="db-readout">silent</div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="unlockMicBtn" class="btn-small" style="border-color:var(--teal);color:var(--teal);">1. Enable Mic</button>
+        <button id="pttBtn" class="btn-primary">Hold to Talk (or SPACE)</button>
+        <button id="duplexBtn">Enable Hands-Free Duplex (VAD + Barge-In)</button>
+        <button id="stopAudioBtn" class="btn-small">Stop / Yield</button>
+        <button id="clearBtn" class="btn-small">Clear Context</button>
+      </div>
+
+      <div class="bus-strip">
+        <div class="bus-node">
+          <div class="k">Ears (L0+L5)</div>
+          <div id="mEars" class="v">-- ms</div>
+          <div id="mSlots" class="s">6.25 Hz slots</div>
+        </div>
+        <div class="bus-node">
+          <div class="k">Frozen Inkling</div>
+          <div id="mThink" class="v">-- ms</div>
+          <div id="mCoda" class="s">coda: -- ms</div>
+        </div>
+        <div class="bus-node">
+          <div class="k">First Audio (TTFA)</div>
+          <div id="mTtfa" class="v" style="color:var(--green)">-- ms</div>
+          <div id="mPort" class="s">64ms streaming</div>
+        </div>
+        <div class="bus-node">
+          <div class="k">Full Stream</div>
+          <div id="mTotal" class="v">-- ms</div>
+          <div id="mAudioSec" class="s">out: -- s</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Live Conversation &amp; Latent Bus Telemetry</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button id="copyLogBtn" class="btn-small" title="Copy YOU (diagnostic) + INKLING transcript to clipboard">Copy Transcript</button>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="showTextChk" type="checkbox" checked /> Show Inkling token inspector
+          </label>
+        </div>
+      </div>
+      <div id="feed" class="feed">
+        <div class="hint">
+          True WebSocket 64 ms streaming full-duplex ready.<br/>
+          Click 1. Enable Mic, then talk naturally or click any preset clip on the right. Interrupt mid-sentence to trigger sub-20 ms GPU + browser YIELD barge-in.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="right-col">
+    <section class="card">
+      <div class="card-title"><span>Modular Port Controls</span><span>Hot-Swap Live</span></div>
+
+      <div class="field">
+        <label><span>Output Voice Port</span><span>Zero Text In</span></label>
+        <select id="voicePortSel"></select>
+      </div>
+
+      <div class="field">
+        <label><span>Input Mode (Phase 3b Ears)</span><span>L0+L5 Bus</span></label>
+        <select id="inputModeSel">
+          <option value="chat">Live Conversational Chat</option>
+          <option value="tone_probe">Phase 3b Tone &amp; Emotion Probe</option>
+          <option value="acoustic_probe">Phase 3b Acoustic Probe (Pitch/Reverb)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label><span>Expresso ex04 Coda Tone</span><span>Pure L18/L23</span></label>
+        <select id="toneSel"></select>
+      </div>
+
+      <div class="field">
+        <label><span>CFG Scale</span><span id="cfgVal">2.4</span></label>
+        <input id="cfgRange" type="range" min="1.2" max="3.0" step="0.1" value="2.4" />
+      </div>
+
+      <div class="field">
+        <label><span>ODE Steps (Speed vs Crispness)</span><span id="stepsVal">12</span></label>
+        <input id="stepsRange" type="range" min="8" max="28" step="2" value="12" />
+      </div>
+
+      <div class="field">
+        <label><span>Duplex VAD Threshold</span><span id="vadVal">0.025</span></label>
+        <input id="vadRange" type="range" min="0.008" max="0.08" step="0.002" value="0.025" />
+      </div>
+
+      <div class="field">
+        <label><span>Turn Pause Patience (hesitation guard)</span><span id="pauseVal">950 ms</span></label>
+        <input id="pauseRange" type="range" min="500" max="2200" step="50" value="950" />
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label style="cursor:pointer;justify-content:flex-start;gap:8px;">
+          <input id="histChk" type="checkbox" checked /> Multi-turn suffix memory
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>One-Click Unseen Audio Clips</span><span>Zero Text</span></div>
+      <div id="sampleList" class="sample-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>Voice Sandbox (Expresso ex04)</span><span>L0+L18+L23 Only</span></div>
+      <div class="field">
+        <textarea id="sandboxText" rows="2">Congratulations on your well-deserved promotion! I am genuinely excited to talk with you live.</textarea>
+      </div>
+      <button id="sandboxBtn" style="width:100%;">Stream via Frozen Inkling Coda</button>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let ws = null;
+let audioCtx = null;
+let micStream = null;
+let micSource = null;
+let micProc = null;
+let micAnalyser = null;
+let outAnalyser = null;
+
+let micReady = false;
+let micStarting = false;
+let isPttRecording = false;
+let pttHeld = false;
+let pttStartTime = 0;
+let isDuplexEnabled = false;
+let duplexSpeaking = false;
+let duplexSilenceMs = 0;
+let pcmChunks = [];
+let preRollChunks = [];
+let playbackEndedAt = 0;
+let statusData = null;
+
+// Continuous pop-free WebAudio streaming ring buffer (zero per-chunk AudioBufferSourceNode clicks!)
+let activeSources = [];
+let streamNode = null;
+let streamRing = [];
+let streamRingOff = 0;
+let streamTotalQueued = 0;
+let streamSrcPos = 0.0;
+let streamLastSample = 0.0;
+let streamPrimed = false;
+let streamTurnDone = false;
+let streamFadeOut = 0;
+let isStreamingAudio = false;
+let currentTurnCard = null;
+let currentTurnPcmParts = [];
+let lastMicBlob = null;
+let sessionLog = [];
+const turnCardsById = new Map();
+
+function setState(st) {
+  const b = $("stateBadge");
+  b.textContent = st;
+  b.className = "state-badge state-" + st;
+}
+
+function setMicHint(msg, isErr = false) {
+  const el = $("micHint");
+  el.textContent = msg;
+  el.style.color = isErr ? "var(--coral)" : "var(--teal)";
+}
+
+function ensureStreamNode() {
+  if (streamNode) return;
+  // Single continuous output node eliminates WebKit 24k->48k per-chunk resampler clicks
+  streamNode = audioCtx.createScriptProcessor(2048, 0, 1);
+  const srcRate = 24000.0;
+  const prefillSamples = Math.floor(srcRate * 0.064); // 64ms ultra-low-latency jitter cushion
+
+  function popSrcSample() {
+    while (streamRing.length > 0 && streamRingOff >= streamRing[0].length) {
+      streamRing.shift();
+      streamRingOff = 0;
+    }
+    if (streamRing.length === 0) return null;
+    const v = streamRing[0][streamRingOff++];
+    streamTotalQueued--;
+    return v;
+  }
+
+  function peekSrcSample() {
+    while (streamRing.length > 0 && streamRingOff >= streamRing[0].length) {
+      streamRing.shift();
+      streamRingOff = 0;
+    }
+    if (streamRing.length === 0) return streamLastSample;
+    return streamRing[0][streamRingOff];
+  }
+
+  streamNode.onaudioprocess = (ev) => {
+    const out = ev.outputBuffer.getChannelData(0);
+    const step = srcRate / audioCtx.sampleRate;
+
+    if (!isStreamingAudio) {
+      if (streamFadeOut > 0) {
+        for (let i = 0; i < out.length; i++) {
+          if (streamFadeOut > 0) {
+            out[i] = streamLastSample * (streamFadeOut / 192.0);
+            streamFadeOut--;
+          } else {
+            out[i] = 0.0;
+          }
+        }
+      } else {
+        out.fill(0.0);
+      }
+      return;
+    }
+
+    if (!streamPrimed) {
+      if (streamTotalQueued >= prefillSamples || (streamTurnDone && streamTotalQueued > 0)) {
+        streamPrimed = true;
+      } else {
+        out.fill(0.0);
+        return;
+      }
+    }
+
+    let ended = false;
+    for (let i = 0; i < out.length; i++) {
+      while (streamSrcPos >= 1.0) {
+        const nxt = popSrcSample();
+        if (nxt === null) {
+          ended = true;
+          break;
+        }
+        streamLastSample = nxt;
+        streamSrcPos -= 1.0;
+      }
+      if (ended) {
+        // Gentle 64-sample fade to zero on underrun/end (zero pop!)
+        const rem = Math.min(64, out.length - i);
+        for (let j = 0; j < rem; j++) {
+          out[i + j] = streamLastSample * (1.0 - (j + 1) / rem);
+        }
+        for (let j = i + rem; j < out.length; j++) out[j] = 0.0;
+        streamLastSample = 0.0;
+        streamSrcPos = 0.0;
+        if (streamTurnDone && streamTotalQueued === 0) {
+          isStreamingAudio = false;
+          streamPrimed = false;
+          playbackEndedAt = performance.now();
+          $("outStatus").textContent = "silent";
+          if (!isPttRecording && !duplexSpeaking) setState("IDLE");
+        } else if (streamTotalQueued === 0) {
+          streamPrimed = false; // re-buffer smoothly if network stalls
+        }
+        return;
+      }
+      const nextS = peekSrcSample();
+      out[i] = streamLastSample + (nextS - streamLastSample) * streamSrcPos;
+      streamSrcPos += step;
+    }
+  };
+  streamNode.connect(outAnalyser);
+}
+
+function ensureAudioOut() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  if (!outAnalyser) {
+    outAnalyser = audioCtx.createAnalyser();
+    outAnalyser.fftSize = 512;
+    outAnalyser.connect(audioCtx.destination);
+  }
+  ensureStreamNode();
+}
+
+function stopStreamPlayback(sendBargeIn = false) {
+  for (const s of activeSources) {
+    try { s.onended = null; s.stop(); s.disconnect(); } catch (_) {}
+  }
+  activeSources = [];
+  if (isStreamingAudio) streamFadeOut = 192; // 4ms pop-free fade out
+  streamRing = [];
+  streamRingOff = 0;
+  streamTotalQueued = 0;
+  streamSrcPos = 0.0;
+  streamPrimed = false;
+  streamTurnDone = false;
+  isStreamingAudio = false;
+  $("outStatus").textContent = "silent";
+  if (sendBargeIn && ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify({ type: "barge_in" }));
+    setState("YIELD");
+  } else if (!isPttRecording && !duplexSpeaking) {
+    setState("IDLE");
+  }
+}
+
+function schedulePcm16Chunk(arrayBuf) {
+  ensureAudioOut();
+  const i16 = new Int16Array(arrayBuf);
+  if (i16.length === 0) return;
+  currentTurnPcmParts.push(new Int16Array(i16));
+
+  const f32 = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768.0;
+
+  streamRing.push(f32);
+  streamTotalQueued += f32.length;
+  isStreamingAudio = true;
+  setState("SPEAK");
+  $("outStatus").textContent = "streaming";
+}
+
+function pcm16PartsToWavBlob(parts, sr = 24000) {
+  let total = 0;
+  for (const p of parts) total += p.length;
+  const buf = new ArrayBuffer(44 + total * 2);
+  const view = new DataView(buf);
+  const wsStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+  wsStr(0, "RIFF"); view.setUint32(4, 36 + total * 2, true); wsStr(8, "WAVE");
+  wsStr(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, sr, true); view.setUint32(28, sr * 2, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  wsStr(36, "data"); view.setUint32(40, total * 2, true);
+  const out = new Int16Array(buf, 44);
+  let off = 0;
+  for (const p of parts) { out.set(p, off); off += p.length; }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+function encodeWav16k(float32Arr, inSr) {
+  const ratio = inSr / 16000;
+  const outLen = Math.max(1, Math.floor(float32Arr.length / ratio));
+  const pcm16 = new Int16Array(outLen);
+  for (let i = 0; i < outLen; i++) {
+    const pos = i * ratio;
+    const i0 = Math.floor(pos);
+    const i1 = Math.min(float32Arr.length - 1, i0 + 1);
+    const f = pos - i0;
+    const s = Math.max(-1, Math.min(1, float32Arr[i0] * (1 - f) + float32Arr[i1] * f));
+    pcm16[i] = s < 0 ? s * 32768 : s * 32767;
+  }
+  return pcm16PartsToWavBlob([pcm16], 16000);
+}
+
+function flattenChunks(chunks) {
+  let total = 0;
+  for (const c of chunks) total += c.length;
+  const out = new Float32Array(total);
+  let off = 0;
+  for (const c of chunks) { out.set(c, off); off += c.length; }
+  return out;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function connectWs() {
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  ws = new WebSocket(`${proto}//${location.host}/ws/duplex`);
+  ws.binaryType = "arraybuffer";
+  ws.onopen = () => { $("wsDot").className = "dot ok"; $("wsLbl").textContent = "WS LIVE"; };
+  ws.onclose = () => { $("wsDot").className = "dot warn"; $("wsLbl").textContent = "Reconnecting..."; setTimeout(connectWs, 1500); };
+  ws.onmessage = async (ev) => {
+    if (ev.data instanceof ArrayBuffer) {
+      schedulePcm16Chunk(ev.data);
+      return;
+    }
+    const d = JSON.parse(ev.data);
+    if (d.type === "turn_meta") {
+      currentTurnPcmParts = [];
+      streamTurnDone = false;
+      streamPrimed = false;
+      $("mEars").textContent = d.timings_ms.ears + " ms";
+      $("mSlots").textContent = (d.bus.n_l5_slots || 0) + " L5 (" + (d.bus.audio_sec || 0) + "s)";
+      $("mThink").textContent = d.timings_ms.think + " ms";
+      $("mCoda").textContent = "coda: " + d.timings_ms.coda + " ms (" + d.bus.n_coda_tokens + " tok)";
+      $("mPort").textContent = d.voice_port + " / " + d.tone_used;
+
+      const feed = $("feed");
+      if (feed.firstElementChild && feed.firstElementChild.classList.contains("hint")) feed.innerHTML = "";
+      const div = document.createElement("div");
+      div.className = "turn-card";
+      if (d.turn_id) {
+        div.dataset.turnId = d.turn_id;
+        turnCardsById.set(d.turn_id, div);
+      }
+      const showText = $("showTextChk").checked;
+      const youHtml = (d.kind === "voice_turn" || d.kind === "sample_turn")
+        ? `<div class="turn-you" title="Diagnostic-only post-turn shadow transcript. Never fed to Inkling's zero-text latent bus."><span class="you-lbl">YOU (diag shadow):</span><span class="you-text">transcribing post-turn...</span></div>`
+        : "";
+      const replyHtml = showText ? `<div class="turn-reply">${escapeHtml(d.reply_text)}</div>` : `<div class="turn-reply" style="color:var(--muted);font-family:var(--mono);font-size:12px;">[Token inspector hidden]</div>`;
+      const micBtn = lastMicBlob ? `<button class="btn-small mic-btn" style="margin-right:6px;">My Mic</button>` : "";
+      div.innerHTML = `
+        <div class="turn-top">
+          <span>${escapeHtml(d.label)}</span>
+          <div>${micBtn}<button class="btn-small replay-btn" disabled>Streaming...</button></div>
+        </div>
+        ${youHtml}
+        ${replyHtml}
+        <div class="turn-meta">
+          <span class="tag teal">Ears ${d.timings_ms.ears}ms (${d.bus.n_l5_slots} L5)</span>
+          <span class="tag amber">Inkling ${d.timings_ms.think}ms + Coda ${d.timings_ms.coda}ms</span>
+          <span class="tag green stream-tag">${d.voice_port} / ${d.tone_used} (streaming...)</span>
+        </div>
+      `;
+      if (lastMicBlob) {
+        const u = URL.createObjectURL(lastMicBlob);
+        div.querySelector(".mic-btn").onclick = () => { new Audio(u).play(); };
+        lastMicBlob = null;
+      }
+      feed.prepend(div);
+      currentTurnCard = div;
+      sessionLog.push({
+        turn_id: d.turn_id || "",
+        voice_port: d.voice_port,
+        audio_sec: d.bus.audio_sec || 0,
+        n_l5_slots: d.bus.n_l5_slots || 0,
+        user_heard_diag: "",
+        inkling_reply: d.reply_text,
+        ears_ms: d.timings_ms.ears,
+        think_ms: d.timings_ms.think,
+        coda_ms: d.timings_ms.coda,
+        e2e_ms: 0,
+        status: "streaming",
+      });
+    } else if (d.type === "turn_text_append") {
+      const card = d.turn_id ? turnCardsById.get(d.turn_id) : currentTurnCard;
+      if (card && $("showTextChk").checked) {
+        const el = card.querySelector(".turn-reply");
+        if (el) el.textContent = (el.textContent + " " + d.append_text).trim();
+      }
+      const logRow = sessionLog.find(x => x.turn_id === d.turn_id);
+      if (logRow) logRow.inkling_reply = (logRow.inkling_reply + " " + d.append_text).trim();
+    } else if (d.type === "turn_done") {
+      streamTurnDone = true;
+      $("mTtfa").textContent = (d.first_audio_total_ms || d.ttfa_ms) + " ms";
+      $("mTotal").textContent = d.total_ms + " ms";
+      $("mAudioSec").textContent = "out: " + d.out_audio_sec + "s";
+      const logRow = sessionLog.find(x => x.turn_id === d.turn_id) || sessionLog[sessionLog.length - 1];
+      if (logRow) {
+        logRow.e2e_ms = d.first_audio_total_ms || d.ttfa_ms;
+        logRow.status = d.aborted ? "YIELDED" : (d.out_audio_sec + "s");
+      }
+      if (currentTurnCard) {
+        const tag = currentTurnCard.querySelector(".stream-tag");
+        if (tag) tag.textContent = `TTFA ${d.ttfa_ms}ms (end-to-end ${d.first_audio_total_ms}ms) | ${d.aborted ? "YIELDED" : d.out_audio_sec + "s"}`;
+        const rbtn = currentTurnCard.querySelector(".replay-btn");
+        if (rbtn && currentTurnPcmParts.length > 0) {
+          const wavBlob = pcm16PartsToWavBlob(currentTurnPcmParts, 24000);
+          rbtn.disabled = false;
+          rbtn.textContent = "Replay " + d.out_audio_sec + "s";
+          rbtn.onclick = async () => {
+            stopStreamPlayback(false);
+            ensureAudioOut();
+            const ab = await audioCtx.decodeAudioData(await wavBlob.arrayBuffer());
+            const s = audioCtx.createBufferSource();
+            s.buffer = ab; s.connect(outAnalyser);
+            activeSources.push(s); setState("SPEAK"); $("outStatus").textContent = "replaying";
+            s.onended = () => { activeSources = activeSources.filter(x => x !== s); if (activeSources.length === 0) { $("outStatus").textContent = "silent"; setState("IDLE"); } };
+            s.start(0);
+          };
+        }
+      }
+    } else if (d.type === "turn_diag") {
+      const card = d.turn_id ? turnCardsById.get(d.turn_id) : null;
+      const txt = d.user_heard_diag ? d.user_heard_diag : "(no clear speech detected)";
+      if (card) {
+        const el = card.querySelector(".you-text");
+        if (el) el.textContent = txt;
+      }
+      const logRow = sessionLog.find(x => x.turn_id === d.turn_id);
+      if (logRow) logRow.user_heard_diag = txt;
+    } else if (d.type === "noise_ignored") {
+      setMicHint("Ignored background noise / brief click.");
+      setState("IDLE");
+    } else if (d.type === "error") {
+      setMicHint("Error: " + d.error, true);
+      setState("IDLE");
+    }
+  };
+}
+
+function getTurnCfg(extra = {}) {
+  return {
+    voice_port: $("voicePortSel").value,
+    tone_style: $("toneSel").value,
+    input_mode: $("inputModeSel").value,
+    cfg_scale: parseFloat($("cfgRange").value),
+    steps: parseInt($("stepsRange").value, 10),
+    use_history: $("histChk").checked,
+    ...extra,
+  };
+}
+
+async function sendVoiceBlobWs(wavBlob, label) {
+  if (!ws || ws.readyState !== WebSocket.OPEN) { setMicHint("WebSocket not connected yet", true); return; }
+  stopStreamPlayback(true);
+  lastMicBlob = wavBlob;
+  setState("THINK");
+  ws.send(JSON.stringify(getTurnCfg({ type: "voice_turn", label })));
+  ws.send(await wavBlob.arrayBuffer());
+}
+
+async function ensureMic() {
+  if (micStream && micReady) {
+    if (audioCtx && audioCtx.state === "suspended") await audioCtx.resume();
+    return true;
+  }
+  if (micStarting) return false;
+  micStarting = true;
+  const warnTimer = setTimeout(() => {
+    if (!micReady) setMicHint("Waiting on browser/macOS mic prompt. Check address bar or System Settings > Privacy > Microphone.", true);
+  }, 5000);
+  try {
+    setMicHint("Requesting microphone permission...");
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    clearTimeout(warnTimer);
+    ensureAudioOut();
+    micSource = audioCtx.createMediaStreamSource(micStream);
+    micAnalyser = audioCtx.createAnalyser();
+    micAnalyser.fftSize = 512;
+    micSource.connect(micAnalyser);
+
+    micProc = audioCtx.createScriptProcessor(2048, 1, 1);
+    const silentGain = audioCtx.createGain();
+    silentGain.gain.value = 0.0;
+    micSource.connect(micProc);
+    micProc.connect(silentGain);
+    silentGain.connect(audioCtx.destination);
+
+    micProc.onaudioprocess = (ev) => {
+      const ch = ev.inputBuffer.getChannelData(0);
+      let sumSq = 0;
+      for (let i = 0; i < ch.length; i++) sumSq += ch[i] * ch[i];
+      const rms = Math.sqrt(sumSq / ch.length);
+      $("micDb").textContent = rms.toFixed(3);
+
+      if (isPttRecording) {
+        pcmChunks.push(new Float32Array(ch));
+        setMicHint(`Recording... ${((performance.now() - pttStartTime) / 1000).toFixed(1)}s (release to send)`);
+        return;
+      }
+
+      preRollChunks.push(new Float32Array(ch));
+      if (preRollChunks.length > 8) preRollChunks.shift();
+
+      if (isDuplexEnabled) {
+        if (!isStreamingAudio && performance.now() - playbackEndedAt < 500) return;
+        const thresh = parseFloat($("vadRange").value);
+        const frameMs = (ch.length / audioCtx.sampleRate) * 1000;
+        const activeThresh = isStreamingAudio ? thresh * 2.1 : thresh;
+        if (rms > activeThresh) {
+          window._vadRunFrames = (window._vadRunFrames || 0) + 1;
+          if (!duplexSpeaking) {
+            // Require 3 consecutive active frames (~125ms) so desk/keyboard clicks never trigger ONSET or barge-in
+            if (window._vadRunFrames >= 3) {
+              if (isStreamingAudio) stopStreamPlayback(true);
+              duplexSpeaking = true;
+              window._duplexActiveMs = window._vadRunFrames * frameMs;
+              pcmChunks = preRollChunks.slice();
+              pcmChunks.push(new Float32Array(ch));
+              setState("ONSET");
+            }
+          } else {
+            window._duplexActiveMs = (window._duplexActiveMs || 0) + frameMs;
+            duplexSilenceMs = 0;
+            pcmChunks.push(new Float32Array(ch));
+          }
+        } else {
+          window._vadRunFrames = 0;
+          if (duplexSpeaking) {
+            pcmChunks.push(new Float32Array(ch));
+            duplexSilenceMs += frameMs;
+            const activeMsNow = window._duplexActiveMs || 0;
+            const basePauseMs = parseInt($("pauseRange").value, 10) || 950;
+            // Smart hesitation guard: short opening fillers ("umm...", "uh...") get +550ms extra patience
+            const neededPauseMs = activeMsNow < 1100 ? (basePauseMs + 550) : basePauseMs;
+            if (duplexSilenceMs >= neededPauseMs) {
+              duplexSpeaking = false;
+              duplexSilenceMs = 0;
+              const activeMs = window._duplexActiveMs || 0;
+              window._duplexActiveMs = 0;
+              const captured = flattenChunks(pcmChunks);
+              pcmChunks = [];
+              if (activeMs >= 240 && captured.length > audioCtx.sampleRate * 0.45) {
+                sendVoiceBlobWs(encodeWav16k(captured, audioCtx.sampleRate), "Live Mic (Streaming Duplex)");
+              } else {
+                setMicHint("Filtered brief noise (<240ms speech).");
+                setState("IDLE");
+              }
+            }
+          }
+        }
+      }
+    };
+    micReady = true;
+    $("unlockMicBtn").textContent = "Mic Ready";
+    $("unlockMicBtn").style.borderColor = "var(--green)";
+    $("unlockMicBtn").style.color = "var(--green)";
+    setMicHint("Mic LIVE! Hold SPACE or Enable Hands-Free Duplex.");
+    return true;
+  } catch (err) {
+    clearTimeout(warnTimer);
+    setMicHint("Mic error: " + (err && err.message ? err.message : String(err)), true);
+    return false;
+  } finally {
+    micStarting = false;
+  }
+}
+
+async function startPtt() {
+  if (isPttRecording) return;
+  pttHeld = true;
+  if (!micReady) {
+    const ok = await ensureMic();
+    if (!ok || !pttHeld) return;
+  }
+  stopStreamPlayback(true);
+  pcmChunks = [];
+  isPttRecording = true;
+  pttStartTime = performance.now();
+  setState("ONSET");
+  $("pttBtn").className = "btn-recording";
+  $("pttBtn").textContent = "Listening... (Release to Send)";
+}
+
+function stopPtt() {
+  pttHeld = false;
+  if (!isPttRecording) return;
+  isPttRecording = false;
+  $("pttBtn").className = "btn-primary";
+  $("pttBtn").textContent = "Hold to Talk (or SPACE)";
+  const captured = flattenChunks(pcmChunks);
+  pcmChunks = [];
+  if (audioCtx && captured.length > audioCtx.sampleRate * 0.25) {
+    setMicHint("Streaming " + (captured.length / audioCtx.sampleRate).toFixed(1) + "s audio into L0+L5 bus...");
+    sendVoiceBlobWs(encodeWav16k(captured, audioCtx.sampleRate), "Live Mic (Push-to-Talk)");
+  } else {
+    setState("IDLE");
+  }
+}
+
+$("unlockMicBtn").onclick = () => ensureMic();
+$("pttBtn").addEventListener("pointerdown", e => { e.preventDefault(); try { $("pttBtn").setPointerCapture(e.pointerId); } catch (_) {} startPtt(); });
+$("pttBtn").addEventListener("pointerup", e => { e.preventDefault(); stopPtt(); });
+$("pttBtn").addEventListener("pointercancel", () => stopPtt());
+window.addEventListener("keydown", e => { if (e.code === "Space" && !e.repeat && document.activeElement.tagName !== "TEXTAREA") { e.preventDefault(); startPtt(); } });
+window.addEventListener("keyup", e => { if (e.code === "Space") { e.preventDefault(); stopPtt(); } });
+
+$("duplexBtn").onclick = async () => {
+  if (!isDuplexEnabled) {
+    const ok = await ensureMic();
+    if (!ok) return;
+    isDuplexEnabled = true;
+    $("duplexBtn").className = "btn-duplex-on";
+    $("duplexBtn").textContent = "Hands-Free Duplex ON (Click to Pause)";
+    setMicHint("Hands-Free 64ms Streaming Duplex LIVE! Interrupt Inkling anytime.");
+  } else {
+    isDuplexEnabled = false;
+    duplexSpeaking = false;
+    $("duplexBtn").className = "";
+    $("duplexBtn").textContent = "Enable Hands-Free Duplex (VAD + Barge-In)";
+    setState("IDLE");
+  }
+};
+
+$("stopAudioBtn").onclick = () => stopStreamPlayback(true);
+$("clearBtn").onclick = async () => {
+  await fetch("/api/clear", { method: "POST" });
+  sessionLog = [];
+  turnCardsById.clear();
+  $("feed").innerHTML = '<div class="hint">Conversation context cleared.</div>';
+};
+$("copyLogBtn").onclick = async () => {
+  try {
+    const resp = await fetch("/api/transcripts/text?limit=40");
+    const txt = await resp.text();
+    const out = txt.trim() || sessionLog.map(r => `[${r.voice_port} | ${r.audio_sec}s -> ${r.n_l5_slots} L5 | E2E ${r.e2e_ms}ms | ${r.status}]\n  YOU (diag): ${r.user_heard_diag}\n  INKLING:    ${r.inkling_reply}`).join("\n");
+    await navigator.clipboard.writeText(out || "(No turns logged yet)");
+    const prev = $("copyLogBtn").textContent;
+    $("copyLogBtn").textContent = "Copied!";
+    setTimeout(() => { $("copyLogBtn").textContent = prev; }, 1400);
+  } catch (e) {
+    setMicHint("Copy failed: " + e, true);
+  }
+};
+$("sandboxBtn").onclick = () => {
+  const text = $("sandboxText").value.trim();
+  if (!text || !ws || ws.readyState !== WebSocket.OPEN) return;
+  ensureAudioOut();
+  stopStreamPlayback(true);
+  setState("THINK");
+  ws.send(JSON.stringify(getTurnCfg({ type: "speak_text", text })));
+};
+
+$("cfgRange").oninput = e => $("cfgVal").textContent = parseFloat(e.target.value).toFixed(1);
+$("stepsRange").oninput = e => $("stepsVal").textContent = e.target.value;
+$("vadRange").oninput = e => $("vadVal").textContent = parseFloat(e.target.value).toFixed(3);
+$("pauseRange").oninput = e => $("pauseVal").textContent = e.target.value + " ms";
+function updateVoiceLabel() {
+  const v = $("voicePortSel").value;
+  const map = {
+    p4b_jenny: "JENNY VOICE",
+    p4b_dailytalk_f: "DAILYTALK (F)",
+    p4b_expresso_m: "EXPRESSO (M)",
+    p4b_pod_female: "PODCAST (F)",
+    p4b_pod_male: "PODCAST (M)",
+    p4b_pod_banter: "BANTER HOST",
+    ar_vibevoice: "VIBEVOICE",
+  };
+  const name = map[v] || "EX04 VOICE";
+  $("outVoiceLbl").innerHTML = `${name}<span class="track-sub">64ms STREAM</span>`;
+}
+$("voicePortSel").onchange = () => {
+  updateVoiceLabel();
+  if (!statusData) return;
+  const vp = statusData.voice_ports.find(v => v.id === $("voicePortSel").value);
+  if (vp) {
+    $("cfgRange").value = vp.default_cfg; $("cfgVal").textContent = vp.default_cfg.toFixed(1);
+    $("stepsRange").value = vp.default_steps; $("stepsVal").textContent = String(vp.default_steps);
+  }
+};
+
+function drawWave(canvas, analyser, color) {
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "#1e293b";
+  ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+  if (!analyser) return;
+  const buf = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteTimeDomainData(buf);
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+  for (let i = 0; i < buf.length; i++) {
+    const x = (i / (buf.length - 1)) * w;
+    const y = ((buf[i] - 128) / 128) * (h * 0.44) + h / 2;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+function animLoop() {
+  drawWave($("micWave"), micAnalyser, isPttRecording || duplexSpeaking ? "#fb7185" : "#2dd4bf");
+  drawWave($("outWave"), isStreamingAudio ? outAnalyser : null, "#34d399");
+  requestAnimationFrame(animLoop);
+}
+animLoop();
+
+async function initStatus() {
+  try {
+    const r = await fetch("/api/status");
+    const d = await r.json();
+    statusData = d;
+    $("brainDot").className = "dot " + (d.ok ? "ok" : "warn");
+    $("brainLbl").textContent = d.ok ? `LIVE: ${d.brain_model}` : "Waiting for GPU 0+1 Brain Worker...";
+    if ($("voicePortSel").options.length === 0) {
+      for (const vp of d.voice_ports) { const o = document.createElement("option"); o.value = vp.id; o.textContent = vp.label; $("voicePortSel").appendChild(o); }
+      updateVoiceLabel();
+      for (const st of d.styles) { const o = document.createElement("option"); o.value = st; o.textContent = st === "auto" ? "auto (Inkling detects mood)" : st; $("toneSel").appendChild(o); }
+      const list = $("sampleList");
+      for (const s of d.samples) {
+        const btn = document.createElement("button");
+        btn.className = "sample-btn";
+        btn.innerHTML = `<span class="grp">${escapeHtml(s.group)}</span><span>${escapeHtml(s.label)}</span>`;
+        btn.onclick = () => {
+          ensureAudioOut();
+          stopStreamPlayback(true);
+          setState("THINK");
+          ws.send(JSON.stringify(getTurnCfg({ type: "sample_turn", sample_id: s.id, use_history: false })));
+        };
+        list.appendChild(btn);
+      }
+    }
+    if (!d.ok) setTimeout(initStatus, 2500);
+  } catch (_) { setTimeout(initStatus, 2500); }
+}
+
+connectWs();
+initStatus();
+</script>
+</body>
+</html>

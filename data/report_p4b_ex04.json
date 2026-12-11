@@ -1,0 +1,320 @@
+{
+  "tag": "p4b_ex04",
+  "ckpt": "data/phase4b/ckpts/best_p4b_ex04.pt",
+  "speaker": "expresso_ex04",
+  "cfg": 2.5,
+  "steps": 20,
+  "ood30_wer": 0.1013,
+  "ood30_recall": 0.9095,
+  "emo8_wer": 0.0,
+  "emo8_recall": 1.0,
+  "avg_ttfa_ms": 54.6,
+  "ood_samples": [
+    {
+      "id": "rep_01",
+      "ref": "The capital of France is Paris.",
+      "hyp": "The capital of France is Paris.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 359.0
+    },
+    {
+      "id": "rep_02",
+      "ref": "There are three hundred sixty-six days in a leap year.",
+      "hyp": "There are 366 days in a leap year.",
+      "wer": 0.3636,
+      "recall": 0.6364,
+      "ttfa_ms": 45.3
+    },
+    {
+      "id": "rep_03",
+      "ref": "Mixing blue and yellow gives you green.",
+      "hyp": "Mixing blue and yellow gives you green.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 45.7
+    },
+    {
+      "id": "rep_04",
+      "ref": "The largest ocean on Earth is the Pacific Ocean.",
+      "hyp": "The largest ocean on Earth is the Pacific Ocean.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 45.8
+    },
+    {
+      "id": "rep_05",
+      "ref": "Congratulations on your well-deserved promotion!",
+      "hyp": "Congratulations on your well-deserved promotion.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 45.0
+    },
+    {
+      "id": "rep_06",
+      "ref": "I am sorry to hear you are feeling overwhelmed today.",
+      "hyp": "I am sorry to hear your feeling over Roland today.",
+      "wer": 0.4,
+      "recall": 0.7,
+      "ttfa_ms": 45.1
+    },
+    {
+      "id": "rep_07",
+      "ref": "Twelve times twelve is one hundred forty-four.",
+      "hyp": "12 times 12 is 144.",
+      "wer": 0.75,
+      "recall": 0.25,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_08",
+      "ref": "Neil Armstrong was the first person to walk on the Moon.",
+      "hyp": "Neil Armstrong was the first person to walk on the moon.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_09",
+      "ref": "The Great Pyramids of Giza are located in Egypt.",
+      "hyp": "The great pyramids of Gezo are located in Egypt.",
+      "wer": 0.1111,
+      "recall": 0.8889,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_10",
+      "ref": "Plants absorb carbon dioxide from the atmosphere.",
+      "hyp": "Plants absorb carbon dioxide from the Atomil.",
+      "wer": 0.1429,
+      "recall": 0.8571,
+      "ttfa_ms": 43.8
+    },
+    {
+      "id": "rep_11",
+      "ref": "The tallest mountain in the world is Mount Everest.",
+      "hyp": "The tallest mountain in the world is Mount Everest.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.6
+    },
+    {
+      "id": "rep_12",
+      "ref": "Good morning! How can I help you with your work today?",
+      "hyp": "Good morning! How can I help you with your work today?",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_13",
+      "ref": "Let me check your course notes in the background while we talk.",
+      "hyp": "Let me check your course notes in the background while we talk.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_14",
+      "ref": "Water freezes at zero degrees Celsius and boils at one hundred.",
+      "hyp": "Water freezes at zero degrees Celsius and boils at 100.",
+      "wer": 0.1818,
+      "recall": 0.8182,
+      "ttfa_ms": 45.2
+    },
+    {
+      "id": "rep_15",
+      "ref": "The blue whale is the largest mammal living on Earth.",
+      "hyp": "The blue whale is the largest mammal living on Earth.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.6
+    },
+    {
+      "id": "rep_16",
+      "ref": "Jupiter is the biggest planet in our solar system.",
+      "hyp": "Geo-Uptor is the biggest planet in our solar system.",
+      "wer": 0.2222,
+      "recall": 0.8889,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_17",
+      "ref": "Thursday is the day of the week that comes after Wednesday.",
+      "hyp": "Thursday is the day of the week that comes after Wednesday.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.6
+    },
+    {
+      "id": "rep_18",
+      "ref": "The heart pumps blood throughout the entire human body.",
+      "hyp": "The heart pumps bled throughout the entire human body.",
+      "wer": 0.1111,
+      "recall": 0.8889,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_19",
+      "ref": "Sure thing, I have saved that reminder for tomorrow afternoon.",
+      "hyp": "Sure thing. I have saved that reminder for tomorrow afternoon.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.6
+    },
+    {
+      "id": "rep_20",
+      "ref": "Please close the door quietly before you leave the room.",
+      "hyp": "Please close the door quietly before you leave the room.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.6
+    },
+    {
+      "id": "rep_21",
+      "ref": "A hexagon has six straight sides and six angles.",
+      "hyp": "A hexagon has six straight sides and six angles.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_22",
+      "ref": "Leonardo da Vinci painted the Mona Lisa during the Renaissance.",
+      "hyp": "Leonardo da Vinci painted the mona-licid during the Renaissance.",
+      "wer": 0.1,
+      "recall": 0.9,
+      "ttfa_ms": 45.1
+    },
+    {
+      "id": "rep_23",
+      "ref": "The Amazon is the longest river in South America.",
+      "hyp": "The Imanzen is the longest river in South America.",
+      "wer": 0.1111,
+      "recall": 0.8889,
+      "ttfa_ms": 43.5
+    },
+    {
+      "id": "rep_24",
+      "ref": "Take a deep breath and let us break this problem down step by step.",
+      "hyp": "Take a deep breath and let us break this problem down step by step.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.6
+    },
+    {
+      "id": "rep_25",
+      "ref": "Mercury is the closest planet to the Sun.",
+      "hyp": "Mercury is the closest planet to the Sun.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_26",
+      "ref": "The currency used in Japan is the Japanese yen.",
+      "hyp": "The current issue used in Japan is the Japanese yen.",
+      "wer": 0.2222,
+      "recall": 0.8889,
+      "ttfa_ms": 43.6
+    },
+    {
+      "id": "rep_27",
+      "ref": "Spring is the season that follows winter every year.",
+      "hyp": "Spring is the season that follows winter every year.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_28",
+      "ref": "A piano has eighty-eight black and white keys.",
+      "hyp": "A piano has 88 black and white keys.",
+      "wer": 0.2222,
+      "recall": 0.7778,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_29",
+      "ref": "The cheetah is the fastest land animal in the world.",
+      "hyp": "The kitty is the fastest land animal in the world.",
+      "wer": 0.1,
+      "recall": 0.9,
+      "ttfa_ms": 43.7
+    },
+    {
+      "id": "rep_30",
+      "ref": "Everything looks good on my end, ready whenever you are.",
+      "hyp": "Everything looks good on my end. Ready whenever you are.",
+      "wer": 0.0,
+      "recall": 1.0,
+      "ttfa_ms": 43.7
+    }
+  ],
+  "emo_samples": [
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    },
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    },
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    },
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    },
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    },
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    },
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    },
+    {
+      "id": "id",
+      "style": "style",
+      "ref": "text",
+      "hyp": "Text.",
+      "wer": 0.0,
+      "recall": 1.0
+    }
+  ]
+}

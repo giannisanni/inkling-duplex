@@ -1,0 +1,365 @@
+{
+  "ckpt_meta": {
+    "epoch": 180,
+    "val_fm": 0.44536519050598145,
+    "val_dur": 0.03330069035291672
+  },
+  "mimi_oracle": {
+    "wer": 0.0299,
+    "recall": 0.9727
+  },
+  "cfg_sweep": {
+    "1.0": {
+      "wer": 0.8591,
+      "recall": 0.2762,
+      "ex": [
+        "rep_01: 'The catcher of Trenton just battled.'",
+        "rep_02: 'There were 300 anti-three dums in a paint wear.'"
+      ]
+    },
+    "1.5": {
+      "wer": 0.8757,
+      "recall": 0.314,
+      "ex": [
+        "rep_01: 'The catch-room of Trajan is the battle of...'",
+        "rep_02: 'There were 300 anti-three things in a breakwear.'"
+      ]
+    },
+    "2.0": {
+      "wer": 0.9089,
+      "recall": 0.2646,
+      "ex": [
+        "rep_01: \"The catch on of creation's battle up.\"",
+        "rep_02: 'There were 383 things in a break where.'"
+      ]
+    },
+    "2.5": {
+      "wer": 0.8412,
+      "recall": 0.2862,
+      "ex": [
+        "rep_01: \"The catch-run of Creation's Battle Up.\"",
+        "rep_02: 'There were 383 days in a break where.'"
+      ]
+    }
+  },
+  "held_out_30": {
+    "cfg": 2.5,
+    "wer": 0.7774,
+    "recall": 0.3024,
+    "mean_synth_ms": 144.3,
+    "samples": [
+      {
+        "id": "rep_01",
+        "ref": "The capital of France is Paris.",
+        "hyp": "The catch-run of Creation's Battle Up.",
+        "wer": 1.0,
+        "rec": 0.333,
+        "dur_s": 2.0
+      },
+      {
+        "id": "rep_02",
+        "ref": "There are three hundred sixty-six days in a leap year.",
+        "hyp": "There were 383 days in a break where.",
+        "wer": 0.636,
+        "rec": 0.364,
+        "dur_s": 3.36
+      },
+      {
+        "id": "rep_03",
+        "ref": "Mixing blue and yellow gives you green.",
+        "hyp": "stinking blue and I did this yacht.",
+        "wer": 0.714,
+        "rec": 0.286,
+        "dur_s": 2.48
+      },
+      {
+        "id": "rep_04",
+        "ref": "The largest ocean on Earth is the Pacific Ocean.",
+        "hyp": "The large Russian on Bangra guard that passed on you.",
+        "wer": 0.889,
+        "rec": 0.222,
+        "dur_s": 3.28
+      },
+      {
+        "id": "rep_05",
+        "ref": "Congratulations on your well-deserved promotion!",
+        "hyp": "could ever ring on their well-bloating conclusion.",
+        "wer": 1.0,
+        "rec": 0.333,
+        "dur_s": 2.56
+      },
+      {
+        "id": "rep_06",
+        "ref": "I am sorry to hear you are feeling overwhelmed today.",
+        "hyp": "I am mining to a source your fiend invaded the die.",
+        "wer": 0.8,
+        "rec": 0.3,
+        "dur_s": 3.28
+      },
+      {
+        "id": "rep_07",
+        "ref": "Twelve times twelve is one hundred forty-four.",
+        "hyp": "12 times I'd bed 150 feet.",
+        "wer": 0.875,
+        "rec": 0.125,
+        "dur_s": 3.44
+      },
+      {
+        "id": "rep_08",
+        "ref": "Neil Armstrong was the first person to walk on the Moon.",
+        "hyp": "Leo Allyns was the further prison to go on the planer.",
+        "wer": 0.545,
+        "rec": 0.455,
+        "dur_s": 3.36
+      },
+      {
+        "id": "rep_09",
+        "ref": "The Great Pyramids of Giza are located in Egypt.",
+        "hyp": "The great baddings of fast at ark hide in Dofsetol.",
+        "wer": 0.667,
+        "rec": 0.444,
+        "dur_s": 3.12
+      },
+      {
+        "id": "rep_10",
+        "ref": "Plants absorb carbon dioxide from the atmosphere.",
+        "hyp": "Last fork and var-carva stucked its frontless summit.",
+        "wer": 1.286,
+        "rec": 0.0,
+        "dur_s": 2.88
+      },
+      {
+        "id": "rep_11",
+        "ref": "The tallest mountain in the world is Mount Everest.",
+        "hyp": "The force, prompting the bald death-modding pasty.",
+        "wer": 0.778,
+        "rec": 0.222,
+        "dur_s": 2.88
+      },
+      {
+        "id": "rep_12",
+        "ref": "Good morning! How can I help you with your work today?",
+        "hyp": "Good being. Hi, I'm a Twi T with your Workday.",
+        "wer": 0.818,
+        "rec": 0.364,
+        "dur_s": 3.12
+      },
+      {
+        "id": "rep_13",
+        "ref": "Let me check your course notes in the background while we talk.",
+        "hyp": "Let me watch our scars mix in the truck down why come.",
+        "wer": 0.667,
+        "rec": 0.333,
+        "dur_s": 3.36
+      },
+      {
+        "id": "rep_14",
+        "ref": "Water freezes at zero degrees Celsius and boils at one hundred.",
+        "hyp": "what her phrase had been off for months and highs and 100.",
+        "wer": 1.091,
+        "rec": 0.091,
+        "dur_s": 4.0
+      },
+      {
+        "id": "rep_15",
+        "ref": "The blue whale is the largest mammal living on Earth.",
+        "hyp": "The World Watch owes the horse prepencement, lighting on race.",
+        "wer": 0.7,
+        "rec": 0.3,
+        "dur_s": 3.44
+      },
+      {
+        "id": "rep_16",
+        "ref": "Jupiter is the biggest planet in our solar system.",
+        "hyp": "Tourter is the last vector in our signage.",
+        "wer": 0.556,
+        "rec": 0.444,
+        "dur_s": 3.2
+      },
+      {
+        "id": "rep_17",
+        "ref": "Thursday is the day of the week that comes after Wednesday.",
+        "hyp": "Turgrid is the sea of the God that can spider trite.",
+        "wer": 0.545,
+        "rec": 0.455,
+        "dur_s": 3.44
+      },
+      {
+        "id": "rep_18",
+        "ref": "The heart pumps blood throughout the entire human body.",
+        "hyp": "the heart pops poured with the frown the whole upper side.",
+        "wer": 0.889,
+        "rec": 0.333,
+        "dur_s": 3.44
+      },
+      {
+        "id": "rep_19",
+        "ref": "Sure thing, I have saved that reminder for tomorrow afternoon.",
+        "hyp": "Court the sign have made that representation for duty mandates.",
+        "wer": 0.7,
+        "rec": 0.3,
+        "dur_s": 3.92
+      },
+      {
+        "id": "rep_20",
+        "ref": "Please close the door quietly before you leave the room.",
+        "hyp": "Step close the drader R cleaving before you leave the wound.",
+        "wer": 0.5,
+        "rec": 0.6,
+        "dur_s": 3.28
+      },
+      {
+        "id": "rep_21",
+        "ref": "A hexagon has six straight sides and six angles.",
+        "hyp": "A compassionate second, Salastos and Doreen memes.",
+        "wer": 0.778,
+        "rec": 0.222,
+        "dur_s": 3.44
+      },
+      {
+        "id": "rep_22",
+        "ref": "Leonardo da Vinci painted the Mona Lisa during the Renaissance.",
+        "hyp": "Lady-owned neighbor preached the mor atul during the residency.",
+        "wer": 0.7,
+        "rec": 0.3,
+        "dur_s": 4.08
+      },
+      {
+        "id": "rep_23",
+        "ref": "The Amazon is the longest river in South America.",
+        "hyp": "The abmators use the walled gliver, his note director.",
+        "wer": 0.778,
+        "rec": 0.222,
+        "dur_s": 3.68
+      },
+      {
+        "id": "rep_24",
+        "ref": "Take a deep breath and let us break this problem down step by step.",
+        "hyp": "taking with buying brats, but let it lick that presser then pop on dick.",
+        "wer": 0.929,
+        "rec": 0.071,
+        "dur_s": 5.12
+      },
+      {
+        "id": "rep_25",
+        "ref": "Mercury is the closest planet to the Sun.",
+        "hyp": "but cardio was the okos prosthen to the workers.",
+        "wer": 0.75,
+        "rec": 0.375,
+        "dur_s": 2.48
+      },
+      {
+        "id": "rep_26",
+        "ref": "The currency used in Japan is the Japanese yen.",
+        "hyp": "The conjurety used in our detail, the firm in loss.",
+        "wer": 0.667,
+        "rec": 0.444,
+        "dur_s": 3.04
+      },
+      {
+        "id": "rep_27",
+        "ref": "Spring is the season that follows winter every year.",
+        "hyp": "is the soapy best slowing hotter any years.",
+        "wer": 0.778,
+        "rec": 0.222,
+        "dur_s": 3.44
+      },
+      {
+        "id": "rep_28",
+        "ref": "A piano has eighty-eight black and white keys.",
+        "hyp": "of qualms, 40 tachs, leg, and those times.",
+        "wer": 0.889,
+        "rec": 0.111,
+        "dur_s": 3.04
+      },
+      {
+        "id": "rep_29",
+        "ref": "The cheetah is the fastest land animal in the world.",
+        "hyp": "The cool get is the science has longer panned in the boat.",
+        "wer": 0.7,
+        "rec": 0.5,
+        "dur_s": 3.12
+      },
+      {
+        "id": "rep_30",
+        "ref": "Everything looks good on my end, ready whenever you are.",
+        "hyp": "Everything is now on my head. Please, hunt me deep.",
+        "wer": 0.7,
+        "rec": 0.3,
+        "dur_s": 3.36
+      }
+    ]
+  },
+  "val20_pred_dur": {
+    "wer": 0.6357,
+    "recall": 0.4782,
+    "samples": [
+      {
+        "id": "LJ038-0086",
+        "ref": "During the evening of November twenty-two, the Dallas Police Department performed paraffin tests on Oswald's hands and right cheek",
+        "hyp": "During the evening of November 22, the Dallas Presupporty, the Port of Fella, Macquars, on Oswald's Hens and Wright's train.",
+        "wer": 0.571,
+        "rec": 0.524
+      },
+      {
+        "id": "LJ008-0132",
+        "ref": "Over the handkerchief around his brows he placed a white cap, the new hat being on top of all.",
+        "hyp": "over in hand, show the rubber hiss and lands, play a little life-plapped, then you'd be on top of all.",
+        "wer": 0.842,
+        "rec": 0.368
+      },
+      {
+        "id": "LJ022-0093",
+        "ref": "The next step will be to notify the proper government agency",
+        "hyp": "The next stop will lead to all of the personal management I am.",
+        "wer": 0.727,
+        "rec": 0.455
+      },
+      {
+        "id": "LJ013-0005",
+        "ref": "One of the earliest of the big operators in fraudulent finance was Edward Beaumont Smith,",
+        "hyp": "One of the arrests of the car, operations in fraud at Sconsler, was ever finally ricks.",
+        "wer": 0.6,
+        "rec": 0.467
+      }
+    ]
+  },
+  "val20_gt_dur": {
+    "wer": 0.6195,
+    "recall": 0.5153,
+    "samples": [
+      {
+        "id": "LJ038-0086",
+        "ref": "During the evening of November twenty-two, the Dallas Police Department performed paraffin tests on Oswald's hands and right cheek",
+        "hyp": "During the eating of November 22, the Dallas police of Porte approved Sabala AmeriCords in Oswald's hands and right chain.",
+        "wer": 0.476,
+        "rec": 0.571
+      },
+      {
+        "id": "LJ008-0132",
+        "ref": "Over the handkerchief around his brows he placed a white cap, the new hat being on top of all.",
+        "hyp": "Over at Handcaper wherever his mums, he'd tell the light plapped, the new day'd be on top of all.",
+        "wer": 0.632,
+        "rec": 0.526
+      },
+      {
+        "id": "LJ022-0093",
+        "ref": "The next step will be to notify the proper government agency",
+        "hyp": "The next step will be to allow garlic for some prevent eye elation.",
+        "wer": 0.636,
+        "rec": 0.545
+      },
+      {
+        "id": "LJ013-0005",
+        "ref": "One of the earliest of the big operators in fraudulent finance was Edward Beaumont Smith,",
+        "hyp": "one of the Ursulists of the Lord Exphasians and Frog of Cockatile was entered the button",
+        "wer": 0.667,
+        "rec": 0.4
+      }
+    ]
+  },
+  "shuffled_ctrl": {
+    "wer": 1.1681,
+    "recall": 0.1349
+  }
+}

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="385" viewBox="0 0 960 385">
+<rect width="960" height="385" fill="#ffffff"/>
+<text x="16" y="24" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">A. Output Bus Progression: 30 Unseen OOD Replies (WER %, lower is better)</text>
+<text x="16" y="40" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#475569">All tracks driven purely by frozen NVFP4 Inkling internal latents (zero reply text). Shuffled control: 98.8-119.6% WER.</text>
+<line x1="196.0" y1="52" x2="196.0" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="196.0" y="360" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="9" fill="#64748b">0%</text>
+<line x1="265.5" y1="52" x2="265.5" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="265.5" y="360" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="9" fill="#64748b">25%</text>
+<line x1="335.0" y1="52" x2="335.0" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="335.0" y="360" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="9" fill="#64748b">50%</text>
+<line x1="404.5" y1="52" x2="404.5" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="404.5" y="360" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="9" fill="#64748b">75%</text>
+<line x1="474.0" y1="52" x2="474.0" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+<text x="474.0" y="360" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="9" fill="#64748b">100%</text>
+<line x1="203.5" y1="52" x2="203.5" y2="344" stroke="#047857" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="188" y="73" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">2a Procrustes -&gt; CSM-1B</text>
+<rect x="196" y="60" width="256.0" height="19" rx="3" fill="#94a3b8"/>
+<text x="457.0" y="73" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">92.1%</text>
+<text x="188" y="102" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">2b v1 Mimi Flow (5.8k)</text>
+<rect x="196" y="89" width="216.0" height="19" rx="3" fill="#94a3b8"/>
+<text x="417.0" y="102" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">77.7%</text>
+<text x="188" y="131" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">2b v2 Mimi Flow (12.6k)</text>
+<rect x="196" y="118" width="80.9" height="19" rx="3" fill="#64748b"/>
+<text x="281.9" y="131" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">29.1%</text>
+<text x="188" y="160" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">3a-Mel Log-Mel (23h LJ)</text>
+<rect x="196" y="147" width="80.1" height="19" rx="3" fill="#0284c7"/>
+<text x="281.1" y="160" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">28.8%</text>
+<text x="188" y="189" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">2c VibeVoice VAE (12.6k)</text>
+<rect x="196" y="176" width="70.6" height="19" rx="3" fill="#475569"/>
+<text x="271.6" y="189" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">25.4%</text>
+<text x="188" y="218" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">4 AR-Mel ex04 (47.5h)</text>
+<rect x="196" y="205" width="68.4" height="19" rx="3" fill="#0ea5e9"/>
+<text x="269.4" y="218" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">24.6%</text>
+<text x="188" y="247" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">3a Non-AR VibeVoice (51h)</text>
+<rect x="196" y="234" width="59.8" height="19" rx="3" fill="#475569"/>
+<text x="260.8" y="247" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">21.5%</text>
+<text x="188" y="276" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1e293b">3a-AR VibeVoice (51h)</text>
+<rect x="196" y="263" width="44.8" height="19" rx="3" fill="#334155"/>
+<text x="245.8" y="276" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="400" fill="#0f172a">16.1%</text>
+<text x="188" y="305" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e293b">4b Timbre-Lock ex04 (174h)</text>
+<rect x="196" y="292" width="28.1" height="19" rx="3" fill="#059669"/>
+<text x="229.1" y="305" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="700" fill="#0f172a">10.1%</text>
+<text x="188" y="334" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e293b">4b Timbre-Lock Jenny (174h)</text>
+<rect x="196" y="321" width="26.1" height="19" rx="3" fill="#047857"/>
+<text x="227.1" y="334" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="700" fill="#0f172a">9.4%</text>
+<text x="16" y="377" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#047857">Dashed green line: Vocos oracle (2.7%). Phase 4b Jenny: 19/30 exact 0.0% (~5.5% digit-norm).</text>
+<line x1="528" y1="14" x2="528" y2="373" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="546" y="24" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">B. Physics Diagnostics: Why Codecs Sound Metallic or Muffled</text>
+<text x="546" y="44" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#334155">1) Latent Temporal Roughness (Normalized Lag-1 Step dt_rms)</text>
+<text x="670" y="72" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">White noise ceiling</text>
+<rect x="678" y="60" width="165.0" height="17" rx="3" fill="#cbd5e1"/>
+<text x="848.0" y="72" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">1.414</text>
+<text x="950" y="72" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#475569">0% autocorr</text>
+<text x="670" y="100" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">VibeVoice 7.5Hz VAE</text>
+<rect x="678" y="88" width="156.8" height="17" rx="3" fill="#dc2626"/>
+<text x="839.8" y="100" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">1.344</text>
+<text x="950" y="100" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#475569">&lt;10% (phase-folded)</text>
+<text x="670" y="128" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">Log-Mel 93.75Hz</text>
+<rect x="678" y="116" width="30.6" height="17" rx="3" fill="#047857"/>
+<text x="713.6" y="128" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">0.262</text>
+<text x="950" y="128" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#475569">96.6% (phase-free)</text>
+<text x="546" y="172" font-family="Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#334155">2) High-Frequency Air Band (9-12 kHz Log-Mel Energy, closer to 0 = crisper)</text>
+<line x1="678.0" y1="184" x2="678.0" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+<text x="678.0" y="362" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#64748b">0</text>
+<line x1="746.3" y1="184" x2="746.3" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+<text x="746.3" y="362" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#64748b">-3</text>
+<line x1="814.7" y1="184" x2="814.7" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+<text x="814.7" y="362" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#64748b">-6</text>
+<line x1="883.0" y1="184" x2="883.0" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+<text x="883.0" y="362" text-anchor="middle" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#64748b">-9</text>
+<text x="670" y="201" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">DailyTalk s1 (22kHz)</text>
+<rect x="678" y="190" width="11.6" height="16" rx="3" fill="#047857"/>
+<text x="694.6" y="201" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">-0.51</text>
+<text x="670" y="227" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">Jenny (48kHz studio)</text>
+<rect x="678" y="216" width="18.9" height="16" rx="3" fill="#059669"/>
+<text x="701.9" y="227" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">-0.83</text>
+<text x="670" y="253" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">Expresso ex04 (48kHz)</text>
+<rect x="678" y="242" width="32.1" height="16" rx="3" fill="#10b981"/>
+<text x="715.1" y="253" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">-1.41</text>
+<text x="670" y="279" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">Emilia-YODAS median</text>
+<rect x="678" y="268" width="166.1" height="16" rx="3" fill="#b45309"/>
+<text x="849.0" y="279" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">-7.29</text>
+<text x="670" y="305" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">Emilia Podcast (F)</text>
+<rect x="678" y="294" width="191.6" height="16" rx="3" fill="#dc2626"/>
+<text x="874.6" y="305" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">-8.41</text>
+<text x="670" y="331" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e293b">Emilia Podcast (M)</text>
+<rect x="678" y="320" width="193.6" height="16" rx="3" fill="#dc2626"/>
+<text x="876.6" y="331" font-family="Menlo, Courier New, monospace" font-size="8.8" fill="#0f172a">-8.50</text>
+<text x="546" y="377" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#64748b">Emilia-YODAS brickwalls near 7 kHz; PrefixTimbrePooler clones both cadence and mic bandwidth.</text>
+</svg>

@@ -1,0 +1,327 @@
+{
+  "ckpt_meta": {
+    "epoch": 55,
+    "val_fm": 0.27210260596540237,
+    "val_dur": 0.021295977135499317
+  },
+  "vocos_oracle": {
+    "wer": 0.0268,
+    "recall": 0.9732
+  },
+  "val20_pred_dur": {
+    "cfg": 2.5,
+    "wer": 0.2404,
+    "recall": 0.8065,
+    "samples": [
+      {
+        "id": "LJ038-0086",
+        "ref": "During the evening of November twenty-two, the Dallas Police Department performed paraffin tests on Oswald's hands and right cheek",
+        "hyp": "During the evening of November 22, the Dallas Police Department performed parakin teses on Oswald's hands and right cheek.",
+        "wer": 0.19,
+        "rec": 0.81
+      },
+      {
+        "id": "LJ008-0132",
+        "ref": "Over the handkerchief around his brows he placed a white cap, the new hat being on top of all.",
+        "hyp": "Over the hand trachif around his brows he placed a white cap, the new height being on top of all.",
+        "wer": 0.158,
+        "rec": 0.895
+      },
+      {
+        "id": "LJ022-0093",
+        "ref": "The next step will be to notify the proper government agency",
+        "hyp": "The next step will be to notify the proper Begov.",
+        "wer": 0.182,
+        "rec": 0.818
+      },
+      {
+        "id": "LJ013-0005",
+        "ref": "One of the earliest of the big operators in fraudulent finance was Edward Beaumont Smith,",
+        "hyp": "One of the orylates of the Bay ARPA casers in fraudulent finance was Edward B. Umoant Smith.",
+        "wer": 0.4,
+        "rec": 0.733
+      },
+      {
+        "id": "LJ028-0231",
+        "ref": "whereupon they withdrew within their defenses.",
+        "hyp": "Whereupon they withdrew within their defense.",
+        "wer": 0.167,
+        "rec": 0.833
+      },
+      {
+        "id": "LJ011-0274",
+        "ref": "fell upon him, and in spite of his resistance carried him into a sort of den partitioned off at the end of the back kitchen.",
+        "hyp": "fell upon him, and in spite of his remissants, carried him into a sort of den, perturbed off at the end of the back kitchen.",
+        "wer": 0.08,
+        "rec": 0.92
+      }
+    ]
+  },
+  "val20_gt_dur": {
+    "cfg": 2.5,
+    "wer": 0.2082,
+    "recall": 0.8325,
+    "samples": [
+      {
+        "id": "LJ038-0086",
+        "ref": "During the evening of November twenty-two, the Dallas Police Department performed paraffin tests on Oswald's hands and right cheek",
+        "hyp": "During the evening of November 22, the Dallas Police Department performed paraffin tessets on Oswald's hands and write chic",
+        "wer": 0.238,
+        "rec": 0.762
+      },
+      {
+        "id": "LJ008-0132",
+        "ref": "Over the handkerchief around his brows he placed a white cap, the new hat being on top of all.",
+        "hyp": "Over the hand-kish at around his brows, he placed a white cap, the new hat being on top of all.",
+        "wer": 0.158,
+        "rec": 0.947
+      },
+      {
+        "id": "LJ022-0093",
+        "ref": "The next step will be to notify the proper government agency",
+        "hyp": "The next step will be to notify the proper government agencies.",
+        "wer": 0.091,
+        "rec": 0.909
+      },
+      {
+        "id": "LJ013-0005",
+        "ref": "One of the earliest of the big operators in fraudulent finance was Edward Beaumont Smith,",
+        "hyp": "One of the oradels of the Bay Opteries in fraudulent fines was Edward Bumant Smith.",
+        "wer": 0.333,
+        "rec": 0.667
+      },
+      {
+        "id": "LJ028-0231",
+        "ref": "whereupon they withdrew within their defenses.",
+        "hyp": "Whereupon, they withdrew within their defense.",
+        "wer": 0.167,
+        "rec": 0.833
+      },
+      {
+        "id": "LJ011-0274",
+        "ref": "fell upon him, and in spite of his resistance carried him into a sort of den partitioned off at the end of the back kitchen.",
+        "hyp": "fell upon him, and in spite of his resmissence, carried him into a sort of den, church it off at the end of the back kitchen.",
+        "wer": 0.12,
+        "rec": 0.92
+      }
+    ]
+  },
+  "held_out_30": {
+    "cfg": 2.5,
+    "wer": 0.2878,
+    "recall": 0.7513,
+    "mean_synth_ms": 484.5,
+    "samples": [
+      {
+        "id": "rep_01",
+        "ref": "The capital of France is Paris.",
+        "hyp": "The capital of France is Paris.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_02",
+        "ref": "There are three hundred sixty-six days in a leap year.",
+        "hyp": "There are 366 days in a leaf year.",
+        "wer": 0.455,
+        "rec": 0.545
+      },
+      {
+        "id": "rep_03",
+        "ref": "Mixing blue and yellow gives you green.",
+        "hyp": "Misting blue and yellow gives you green.",
+        "wer": 0.143,
+        "rec": 0.857
+      },
+      {
+        "id": "rep_04",
+        "ref": "The largest ocean on Earth is the Pacific Ocean.",
+        "hyp": "The largest auction on air is the Patsipiff Asian.",
+        "wer": 0.444,
+        "rec": 0.556
+      },
+      {
+        "id": "rep_05",
+        "ref": "Congratulations on your well-deserved promotion!",
+        "hyp": "Congratulations on your well-inserved promotion.",
+        "wer": 0.167,
+        "rec": 0.833
+      },
+      {
+        "id": "rep_06",
+        "ref": "I am sorry to hear you are feeling overwhelmed today.",
+        "hyp": "I am sorry to hear you are feeling refolomed, Teddy.",
+        "wer": 0.2,
+        "rec": 0.8
+      },
+      {
+        "id": "rep_07",
+        "ref": "Twelve times twelve is one hundred forty-four.",
+        "hyp": "12 times 12 is 144.",
+        "wer": 0.75,
+        "rec": 0.25
+      },
+      {
+        "id": "rep_08",
+        "ref": "Neil Armstrong was the first person to walk on the Moon.",
+        "hyp": "Neil Armstrong was the first person to walk on the moon.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_09",
+        "ref": "The Great Pyramids of Giza are located in Egypt.",
+        "hyp": "The great prebramids of Geezy are located in the Eket.",
+        "wer": 0.444,
+        "rec": 0.667
+      },
+      {
+        "id": "rep_10",
+        "ref": "Plants absorb carbon dioxide from the atmosphere.",
+        "hyp": "per plant's or zold cavernic dynasty from the ephemera.",
+        "wer": 1.143,
+        "rec": 0.286
+      },
+      {
+        "id": "rep_11",
+        "ref": "The tallest mountain in the world is Mount Everest.",
+        "hyp": "The tallest mountain in the world is Mount Aragius.",
+        "wer": 0.111,
+        "rec": 0.889
+      },
+      {
+        "id": "rep_12",
+        "ref": "Good morning! How can I help you with your work today?",
+        "hyp": "Good morning. How can I help you with your work today?",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_13",
+        "ref": "Let me check your course notes in the background while we talk.",
+        "hyp": "Let me check your course noticed in the background while we talk.",
+        "wer": 0.083,
+        "rec": 0.917
+      },
+      {
+        "id": "rep_14",
+        "ref": "Water freezes at zero degrees Celsius and boils at one hundred.",
+        "hyp": "water freeze at newer degrees silicer and bowls at 100.",
+        "wer": 0.545,
+        "rec": 0.455
+      },
+      {
+        "id": "rep_15",
+        "ref": "The blue whale is the largest mammal living on Earth.",
+        "hyp": "The blue quail is the lowest messful living on Earth.",
+        "wer": 0.3,
+        "rec": 0.7
+      },
+      {
+        "id": "rep_16",
+        "ref": "Jupiter is the biggest planet in our solar system.",
+        "hyp": "Our goder is the bit's plalant in our solar system.",
+        "wer": 0.556,
+        "rec": 0.667
+      },
+      {
+        "id": "rep_17",
+        "ref": "Thursday is the day of the week that comes after Wednesday.",
+        "hyp": "Turfury is the day of the week that comes after Wednesday.",
+        "wer": 0.091,
+        "rec": 0.909
+      },
+      {
+        "id": "rep_18",
+        "ref": "The heart pumps blood throughout the entire human body.",
+        "hyp": "The heart pucks blood through the starry human body.",
+        "wer": 0.333,
+        "rec": 0.667
+      },
+      {
+        "id": "rep_19",
+        "ref": "Sure thing, I have saved that reminder for tomorrow afternoon.",
+        "hyp": "Sure thing, I have saved that remenared for Tomermore and Brown.",
+        "wer": 0.4,
+        "rec": 0.7
+      },
+      {
+        "id": "rep_20",
+        "ref": "Please close the door quietly before you leave the room.",
+        "hyp": "Please close the door quietly before you leave the room.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_21",
+        "ref": "A hexagon has six straight sides and six angles.",
+        "hyp": "A hacksan has six straight size and six angles.",
+        "wer": 0.222,
+        "rec": 0.778
+      },
+      {
+        "id": "rep_22",
+        "ref": "Leonardo da Vinci painted the Mona Lisa during the Renaissance.",
+        "hyp": "Early at her day fishing painted the mom livid during the reminiscence.",
+        "wer": 0.8,
+        "rec": 0.4
+      },
+      {
+        "id": "rep_23",
+        "ref": "The Amazon is the longest river in South America.",
+        "hyp": "The emaser is the Locklings River in South America.",
+        "wer": 0.222,
+        "rec": 0.778
+      },
+      {
+        "id": "rep_24",
+        "ref": "Take a deep breath and let us break this problem down step by step.",
+        "hyp": "Take a deep breath and let us break this problem down step by step.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_25",
+        "ref": "Mercury is the closest planet to the Sun.",
+        "hyp": "Murvery is the closest planet to the sun.",
+        "wer": 0.125,
+        "rec": 0.875
+      },
+      {
+        "id": "rep_26",
+        "ref": "The currency used in Japan is the Japanese yen.",
+        "hyp": "The currently used in TRAN is the Dr. Mace Nen.",
+        "wer": 0.556,
+        "rec": 0.556
+      },
+      {
+        "id": "rep_27",
+        "ref": "Spring is the season that follows winter every year.",
+        "hyp": "Spring is the scene that follows winter every year.",
+        "wer": 0.111,
+        "rec": 0.889
+      },
+      {
+        "id": "rep_28",
+        "ref": "A piano has eighty-eight black and white keys.",
+        "hyp": "A pal has 48 black and white keys.",
+        "wer": 0.333,
+        "rec": 0.667
+      },
+      {
+        "id": "rep_29",
+        "ref": "The cheetah is the fastest land animal in the world.",
+        "hyp": "The Cheetah is the fastest land animal in the world.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_30",
+        "ref": "Everything looks good on my end, ready whenever you are.",
+        "hyp": "Everything looks good on my end, right, whenever you are.",
+        "wer": 0.1,
+        "rec": 0.9
+      }
+    ]
+  }
+}

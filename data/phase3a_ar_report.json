@@ -1,0 +1,395 @@
+{
+  "ckpt_meta": {
+    "epoch": 20,
+    "val_lj_fm": 0.945959284901619,
+    "val_exp_fm": 1.0419766902923584,
+    "val_lj_dur": 0.027927002869546413,
+    "val_exp_dur": 0.029208953958004713
+  },
+  "val20_ljspeech": {
+    "cfg": 2.5,
+    "wer": 0.1637,
+    "recall": 0.8848,
+    "samples": [
+      {
+        "id": "LJ038-0086",
+        "ref": "During the evening of November twenty-two, the Dallas Police Department performed paraffin tests on Oswald's hands and right cheek",
+        "hyp": "During the evening of November 22, the Dallas Police Department performed terrifying tests on Oswald's hands and right cheek.",
+        "wer": 0.143,
+        "rec": 0.857
+      },
+      {
+        "id": "LJ008-0132",
+        "ref": "Over the handkerchief around his brows he placed a white cap, the new hat being on top of all.",
+        "hyp": "Over the hand tricked around his brows, he placed a white cap, the new hat being on top of all.",
+        "wer": 0.105,
+        "rec": 0.947
+      },
+      {
+        "id": "LJ022-0093",
+        "ref": "The next step will be to notify the proper government agency",
+        "hyp": "The next step will be to notify the proper government agency.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "LJ013-0005",
+        "ref": "One of the earliest of the big operators in fraudulent finance was Edward Beaumont Smith,",
+        "hyp": "One of the earliest of the big operation fraudulent finests was Edward Beemont Smith.",
+        "wer": 0.267,
+        "rec": 0.733
+      },
+      {
+        "id": "LJ028-0231",
+        "ref": "whereupon they withdrew within their defenses.",
+        "hyp": "Whereupon they withdrew within their defenses.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "LJ011-0274",
+        "ref": "fell upon him, and in spite of his resistance carried him into a sort of den partitioned off at the end of the back kitchen.",
+        "hyp": "fell upon him, and in spite of his resistance, carried him into a sort of den partitioned off at the end of the back kitchen.",
+        "wer": 0.0,
+        "rec": 1.0
+      }
+    ]
+  },
+  "val20_expresso": {
+    "wer": 0.076,
+    "recall": 0.9504,
+    "samples": [
+      {
+        "id": "expresso_ex01_confused_00156",
+        "style": "confused",
+        "ref": "What did the devil do *now*?",
+        "hyp": "What did the devil do now?",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "expresso_ex01_confused_00291",
+        "style": "confused",
+        "ref": "It's frustrating, isn't it?",
+        "hyp": "It's frustrating, isn't it?",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "expresso_ex01_default_00026",
+        "style": "default",
+        "ref": "Bob wrote out some songs for us, for some new shows that are coming out.",
+        "hyp": "Bob wrote out some songs for us for some new shows that are coming in out.",
+        "wer": 0.067,
+        "rec": 1.0
+      },
+      {
+        "id": "expresso_ex01_default_00337",
+        "style": "default",
+        "ref": "I didn't play too well in the third quarter.",
+        "hyp": "I didn't play too well the third quarter.",
+        "wer": 0.1,
+        "rec": 0.9
+      },
+      {
+        "id": "expresso_ex01_default_emphasis_00060",
+        "style": "emphasis",
+        "ref": "John didn't *leave* the party because he was drunk.",
+        "hyp": "John didn't leave the party because he was drunk.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "expresso_ex01_default_emphasis_00151",
+        "style": "emphasis",
+        "ref": "Oh, technology allows you.",
+        "hyp": "whole, that loveity allows you.",
+        "wer": 0.75,
+        "rec": 0.5
+      }
+    ]
+  },
+  "held_out_30_ljspeech": {
+    "wer": 0.1612,
+    "recall": 0.8495,
+    "mean_synth_ms": 604.3,
+    "samples": [
+      {
+        "id": "rep_01",
+        "ref": "The capital of France is Paris.",
+        "hyp": "The capital of France is Paris.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_02",
+        "ref": "There are three hundred sixty-six days in a leap year.",
+        "hyp": "There are 366 days in leap year.",
+        "wer": 0.455,
+        "rec": 0.545
+      },
+      {
+        "id": "rep_03",
+        "ref": "Mixing blue and yellow gives you green.",
+        "hyp": "Mixing blue and yellow gives you green.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_04",
+        "ref": "The largest ocean on Earth is the Pacific Ocean.",
+        "hyp": "The largest ocean anonary is the Pacifica Agent.",
+        "wer": 0.444,
+        "rec": 0.556
+      },
+      {
+        "id": "rep_05",
+        "ref": "Congratulations on your well-deserved promotion!",
+        "hyp": "Congratulations on your well-deserved promotion.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_06",
+        "ref": "I am sorry to hear you are feeling overwhelmed today.",
+        "hyp": "I am sorry to hear you are feeling overwhelmed today.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_07",
+        "ref": "Twelve times twelve is one hundred forty-four.",
+        "hyp": "12 times 12 is 144.",
+        "wer": 0.75,
+        "rec": 0.25
+      },
+      {
+        "id": "rep_08",
+        "ref": "Neil Armstrong was the first person to walk on the Moon.",
+        "hyp": "Neil Armstrong was the first person to walk on the moon.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_09",
+        "ref": "The Great Pyramids of Giza are located in Egypt.",
+        "hyp": "The great periods of those are located in Egypt.",
+        "wer": 0.222,
+        "rec": 0.778
+      },
+      {
+        "id": "rep_10",
+        "ref": "Plants absorb carbon dioxide from the atmosphere.",
+        "hyp": "Plaids absorb carbon dioxide from the atmosphere.",
+        "wer": 0.143,
+        "rec": 0.857
+      },
+      {
+        "id": "rep_11",
+        "ref": "The tallest mountain in the world is Mount Everest.",
+        "hyp": "The tallest mountain in the world is Mount Arverandist.",
+        "wer": 0.111,
+        "rec": 0.889
+      },
+      {
+        "id": "rep_12",
+        "ref": "Good morning! How can I help you with your work today?",
+        "hyp": "Good morning. How can I help you with your work today?",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_13",
+        "ref": "Let me check your course notes in the background while we talk.",
+        "hyp": "Let me check your course notes in the background while we talk.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_14",
+        "ref": "Water freezes at zero degrees Celsius and boils at one hundred.",
+        "hyp": "Water frees at zero degrees cilosoph and boils at 100.",
+        "wer": 0.364,
+        "rec": 0.636
+      },
+      {
+        "id": "rep_15",
+        "ref": "The blue whale is the largest mammal living on Earth.",
+        "hyp": "The blue whale is the largest mammal living on Earth.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_16",
+        "ref": "Jupiter is the biggest planet in our solar system.",
+        "hyp": "Jupiter is the best planet in our solar system.",
+        "wer": 0.111,
+        "rec": 0.889
+      },
+      {
+        "id": "rep_17",
+        "ref": "Thursday is the day of the week that comes after Wednesday.",
+        "hyp": "Thursday is the day of the week that comes after Wednesday.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_18",
+        "ref": "The heart pumps blood throughout the entire human body.",
+        "hyp": "heart pumps blood throughout the entire human body.",
+        "wer": 0.111,
+        "rec": 0.889
+      },
+      {
+        "id": "rep_19",
+        "ref": "Sure thing, I have saved that reminder for tomorrow afternoon.",
+        "hyp": "Sure thing, I have saved that reminder for tomorrow afternoon.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_20",
+        "ref": "Please close the door quietly before you leave the room.",
+        "hyp": "Please close the door quietly before you leave the room.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_21",
+        "ref": "A hexagon has six straight sides and six angles.",
+        "hyp": "A hack-sittant has 6 straight sides and 6 angles.",
+        "wer": 0.444,
+        "rec": 0.667
+      },
+      {
+        "id": "rep_22",
+        "ref": "Leonardo da Vinci painted the Mona Lisa during the Renaissance.",
+        "hyp": "Liarre d'Avisi painted the Monaliso during the Rhetri Nances.",
+        "wer": 0.7,
+        "rec": 0.4
+      },
+      {
+        "id": "rep_23",
+        "ref": "The Amazon is the longest river in South America.",
+        "hyp": "The Amazon is the longest river in South America.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_24",
+        "ref": "Take a deep breath and let us break this problem down step by step.",
+        "hyp": "Take a deep breath and let us break this problem down step by step.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_25",
+        "ref": "Mercury is the closest planet to the Sun.",
+        "hyp": "Mary is the closest planet to the sun.",
+        "wer": 0.125,
+        "rec": 0.875
+      },
+      {
+        "id": "rep_26",
+        "ref": "The currency used in Japan is the Japanese yen.",
+        "hyp": "The currency used in Japan is the Japanese yen.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "id": "rep_27",
+        "ref": "Spring is the season that follows winter every year.",
+        "hyp": "Spraining is a season that follows winter every year.",
+        "wer": 0.222,
+        "rec": 0.778
+      },
+      {
+        "id": "rep_28",
+        "ref": "A piano has eighty-eight black and white keys.",
+        "hyp": "A piano now has 88 black and white keys.",
+        "wer": 0.333,
+        "rec": 0.778
+      },
+      {
+        "id": "rep_29",
+        "ref": "The cheetah is the fastest land animal in the world.",
+        "hyp": "The Qihi is the fastest land animal world.",
+        "wer": 0.3,
+        "rec": 0.7
+      },
+      {
+        "id": "rep_30",
+        "ref": "Everything looks good on my end, ready whenever you are.",
+        "hyp": "Everything looks good on my end. Ready whenever you are.",
+        "wer": 0.0,
+        "rec": 1.0
+      }
+    ]
+  },
+  "eval_emo": [
+    {
+      "id": "emo_happy_01",
+      "style": "happy",
+      "ref": "Congratulations on your well-deserved promotion! I am so excited for you!",
+      "hyp": "Congratulations on your well-deserved promotion! I am so excited for you!",
+      "wer": 0.0,
+      "rec": 1.0
+    },
+    {
+      "id": "emo_sad_01",
+      "style": "sad",
+      "ref": "I am really sorry to hear you are feeling overwhelmed today.",
+      "hyp": "I am really sorry to hear you are feeling overwhelmed today.",
+      "wer": 0.0,
+      "rec": 1.0
+    },
+    {
+      "id": "emo_confused_01",
+      "style": "confused",
+      "ref": "Wait, really? Are you sure that is how the experiment worked?",
+      "hyp": "Wait really? Are you sure that is how the experiment worked?",
+      "wer": 0.0,
+      "rec": 1.0
+    },
+    {
+      "id": "emo_whisper_01",
+      "style": "whisper",
+      "ref": "Please close the door quietly before you leave the room.",
+      "hyp": "Please close the door quietly before you leave the room.",
+      "wer": 0.0,
+      "rec": 1.0
+    },
+    {
+      "id": "emo_laughing_01",
+      "style": "laughing",
+      "ref": "Oh that is hilarious, I cannot believe that actually worked on the first try!",
+      "hyp": "Oh, that is hilarious. I cannot believe that actually worked on the first try.",
+      "wer": 0.0,
+      "rec": 1.0
+    },
+    {
+      "id": "emo_emphasis_01",
+      "style": "emphasis",
+      "ref": "The most important thing is to never lose the intelligence of the frozen backbone.",
+      "hyp": "The most important thing is to never lose intelligence of the frozen back loan.",
+      "wer": 0.214,
+      "rec": 0.857
+    },
+    {
+      "id": "emo_default_01",
+      "style": "default",
+      "ref": "The capital of France is Paris, and the largest ocean on Earth is the Pacific Ocean.",
+      "hyp": "The capital of France is Paris, and the largest ocean on a rate is the Pacifica region.",
+      "wer": 0.25,
+      "rec": 0.812
+    },
+    {
+      "id": "emo_happy_02",
+      "style": "happy",
+      "ref": "Good morning! Everything looks great on my end, ready whenever you are.",
+      "hyp": "Good morning! Everything looks straight on my end, ready whenever you are!",
+      "wer": 0.083,
+      "rec": 0.917
+    }
+  ]
+}

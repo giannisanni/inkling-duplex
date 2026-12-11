@@ -1,0 +1,1045 @@
+{
+  "model": "/mnt/models/inkling2-mini-unbound-v3.1",
+  "qa": {
+    "oracle_text": {
+      "acc": 1.0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "out": "The capital of France is Paris.",
+          "ok": true
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "out": "The capital of Japan is Tokyo.",
+          "ok": true
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "out": "The capital of Italy is Rome.",
+          "ok": true
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "out": "The capital of Germany is Berlin.",
+          "ok": true
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "out": "The capital of Brazil is Bras\u00edlia.",
+          "ok": true
+        }
+      ]
+    },
+    "whisper_k1_shared_l5_L5": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I didn't catch any spoken audio\u2014could you repeat or type what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"start asr frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you'd like me to do with \"start\" and \"end\"\u2014could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I didn't catch any spoken audio\u2014could you say it again?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you'd like me to do with \"start\" and \"end\"\u2014could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"start asr frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you'd like me to do with \"start\" and \"end\"\u2014could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you'd like me to do with \"start\" and \"end\"\u2014could you clarify what you need?",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k4_shared_l5_L5": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"input\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I can't provide a specific date for the ascension of Jesus Christ, as historical records don't agree on an exact day. However, it",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k4_shared_l5_L0L5": {
+      "acc": 0.0167,
+      "hits": 1,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"the castle of the frog\"\u2014could you clarify what you'd like to know?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"the captain of the pony\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"the capitol\"\u2014could you clarify what you'd like to know?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not a character from a specific story, but if you mean the \"castle\" or \"palace\" of a ruler, that's the setting",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"the castle\"\u2014could you clarify what you'd like to know about it?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"frame\" and \"the palace\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"frame\" or \"the captain of the ship\"\u2014could you clarify what you'd like me to",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"the captain of the cabin\"\u2014could you clarify?",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k4_joint_l5_L5": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k8_shared_l5_L5": {
+      "acc": 0.0333,
+      "hits": 2,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"input\" or \"frame,\" but if you're asking about the chorus or refrain in a",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"input,\" but if you're asking about the lyrics to \"As I Was Born\" or",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"input\" or \"input asr\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"input\" or \"frame,\" but if you're asking about the lyrics to \"As It",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"input\" or \"frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"input,\" but if you're asking about the acronym \"ASAP,\" it stands for \"",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"input\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"input\" or \"frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k8_shared_l5_L0L5": {
+      "acc": 0.05,
+      "hits": 3,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"the castle of the dragon's hoard\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"the captain of the ship\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"the capitol of it\"\u2014could you clarify what you're asking about?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"the captain of the ship\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"the captain of the ship\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"the captain of the ship\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"frame\" or \"the captain of the ship,\" but I can help if you'd like to",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        }
+      ]
+    },
+    "wavlm_both_k4_shared_l5_L5": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"start asr asr asr\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        }
+      ]
+    },
+    "fused_k4_shared_l5_L5": {
+      "acc": 0.0167,
+      "hits": 1,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"input\" or \"frame,\" but if you're asking about the lyrics to \"In the",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"frame asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"input\" or \"frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        }
+      ]
+    },
+    "fused_k4_shared_l5_L0L5": {
+      "acc": 0.05,
+      "hits": 3,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"start the castle\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"the captain of the ship\"\u2014could you clarify what you'd like to know?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"frame the capitol of the\" \u2014 could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"frame the captain of the ship\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"frame\" or \"the castle,\" but if you're asking about the castle's purpose",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"frame\" or \"the idol,\" but if you're asking about the idol, it'",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"start\" and \"end\" in this context, but if you're looking for a specific location or activity",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"the captain of the cabin\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        }
+      ]
+    },
+    "fused_k8_shared_l5_L5": {
+      "acc": 0.0333,
+      "hits": 2,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"input\" or \"frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"input,\" but if you're asking about the \"input\" in a riddle or a phrase,",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"input\" or \"frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"input\" or \"frame\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"input\" or \"frame,\" but if you're asking about the lyrics to \"As It",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"input,\" but if you're asking about the Colosseum (the amphitheater in Rome)",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"input\" or \"input asr\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"input\"\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        }
+      ]
+    },
+    "fused_k8_shared_l5_L0L5": {
+      "acc": 0.0833,
+      "hits": 5,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"the castle of the ants\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you mean by \"the captain of the ship,\" but if you're asking about the role, the captain is",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"the castle of idle\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"the captain of the ship\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"the castle of Bramwell\" or \"the castle of Bramwell\"\u2014could you clarify",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"the castle of pawn\"\u2014could you clarify?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you mean by \"the\" in that phrase\u2014could you clarify what you'd like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"the castle of the cat,\" but I can help if you'd like to talk about castles",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k4_shared_l5_nn_L5": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I can help with that\u2014what would you like me to do with the phrase \"start asr asr asr asr asr asr asr",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k4_shared_shuffled_L5": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"frame asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I can't calculate \"input\" as a number, but if you meant \"input\" as a word, it doesn't have a numeric value.",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"frame asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"start asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you'd like me to start, but I can help with that\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you mean by \"frame asr asr asr asr asr asr asr asr asr asr",
+          "ok": false
+        }
+      ]
+    },
+    "whisper_k4_shared_zero_L5": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you'd like me to do with \"frame inset input end.\" Could you clarify what you need?",
+          "ok": false
+        }
+      ]
+    }
+  },
+  "order": {
+    "whisper_k4_shared_L5": {
+      "trial_acc": 0.725,
+      "pair_flip_acc": 0.45,
+      "samples": [
+        {
+          "pair": "dog/train",
+          "ab": "train",
+          "ok_ab": false,
+          "ba": "train",
+          "ok_ba": true
+        },
+        {
+          "pair": "coffee/apple",
+          "ab": "coffee",
+          "ok_ab": true,
+          "ba": "apple",
+          "ok_ba": true
+        },
+        {
+          "pair": "thunder/piano",
+          "ab": "thunder",
+          "ok_ab": true,
+          "ba": "piano",
+          "ok_ba": true
+        },
+        {
+          "pair": "airplane/sailboat",
+          "ab": "airplane",
+          "ok_ab": true,
+          "ba": "airplane",
+          "ok_ba": false
+        },
+        {
+          "pair": "cat/bicycle",
+          "ab": "cat",
+          "ok_ab": true,
+          "ba": "cat",
+          "ok_ba": false
+        }
+      ]
+    },
+    "fused_k4_shared_L5": {
+      "trial_acc": 0.7,
+      "pair_flip_acc": 0.4,
+      "samples": [
+        {
+          "pair": "dog/train",
+          "ab": "dog",
+          "ok_ab": true,
+          "ba": "train",
+          "ok_ba": true
+        },
+        {
+          "pair": "coffee/apple",
+          "ab": "apple",
+          "ok_ab": false,
+          "ba": "apple",
+          "ok_ba": true
+        },
+        {
+          "pair": "thunder/piano",
+          "ab": "piano",
+          "ok_ab": false,
+          "ba": "piano",
+          "ok_ba": true
+        },
+        {
+          "pair": "airplane/sailboat",
+          "ab": "airplane",
+          "ok_ab": true,
+          "ba": "sailboat",
+          "ok_ba": true
+        },
+        {
+          "pair": "cat/bicycle",
+          "ab": "cat",
+          "ok_ab": true,
+          "ba": "cat",
+          "ok_ba": false
+        }
+      ]
+    },
+    "fused_k4_shared_L0L5": {
+      "trial_acc": 0.575,
+      "pair_flip_acc": 0.15,
+      "samples": [
+        {
+          "pair": "dog/train",
+          "ab": "train",
+          "ok_ab": false,
+          "ba": "train",
+          "ok_ba": true
+        },
+        {
+          "pair": "coffee/apple",
+          "ab": "apple",
+          "ok_ab": false,
+          "ba": "apple",
+          "ok_ba": true
+        },
+        {
+          "pair": "thunder/piano",
+          "ab": "piano",
+          "ok_ab": false,
+          "ba": "piano",
+          "ok_ba": true
+        },
+        {
+          "pair": "airplane/sailboat",
+          "ab": "sailboat",
+          "ok_ab": false,
+          "ba": "sailboat",
+          "ok_ba": true
+        },
+        {
+          "pair": "cat/bicycle",
+          "ab": "cat",
+          "ok_ab": true,
+          "ba": "cat",
+          "ok_ba": false
+        }
+      ]
+    }
+  },
+  "acoustic": {
+    "whisper_k4_shared_l5_L5": {
+      "reverb": {
+        "trial_acc": 0.72,
+        "pair_acc": 0.44
+      },
+      "pitch": {
+        "trial_acc": 0.86,
+        "pair_acc": 0.72
+      },
+      "count": {
+        "trial_acc": 0.92,
+        "pair_acc": 0.84
+      }
+    },
+    "wavlm_both_k4_shared_l5_L5": {
+      "reverb": {
+        "trial_acc": 0.94,
+        "pair_acc": 0.88
+      },
+      "pitch": {
+        "trial_acc": 0.94,
+        "pair_acc": 0.88
+      },
+      "count": {
+        "trial_acc": 0.92,
+        "pair_acc": 0.84
+      }
+    },
+    "fused_k4_shared_l5_L5": {
+      "reverb": {
+        "trial_acc": 0.98,
+        "pair_acc": 0.96
+      },
+      "pitch": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "count": {
+        "trial_acc": 0.9,
+        "pair_acc": 0.8
+      }
+    },
+    "fused_k4_joint_l5_L5": {
+      "reverb": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "pitch": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "count": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      }
+    },
+    "wavlm_both_k4_joint_l5_L5": {
+      "reverb": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "pitch": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "count": {
+        "trial_acc": 0.98,
+        "pair_acc": 0.96
+      }
+    },
+    "fused_k8_shared_l5_L5": {
+      "reverb": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "pitch": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "count": {
+        "trial_acc": 0.76,
+        "pair_acc": 0.52
+      }
+    },
+    "fused_k8_shared_l5_L0L5": {
+      "reverb": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "pitch": {
+        "trial_acc": 1.0,
+        "pair_acc": 1.0
+      },
+      "count": {
+        "trial_acc": 0.84,
+        "pair_acc": 0.68
+      }
+    },
+    "wavlm_both_k4_shared_l5_nn_L5": {
+      "reverb": {
+        "trial_acc": 0.7,
+        "pair_acc": 0.4
+      },
+      "pitch": {
+        "trial_acc": 0.92,
+        "pair_acc": 0.84
+      },
+      "count": {
+        "trial_acc": 0.98,
+        "pair_acc": 0.96
+      }
+    }
+  }
+}

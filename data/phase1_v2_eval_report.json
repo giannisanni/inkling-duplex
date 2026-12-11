@@ -1,0 +1,1769 @@
+{
+  "qa": {
+    "streaming_L0L5": {
+      "acc": 0.5,
+      "hits": 30,
+      "n": 60,
+      "samples": [
+        {
+          "id": "qa_01",
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I can't find a place called \"the capital of France\" that matches that phrasing\u2014France's capital is Paris. If you meant a different country or a",
+          "ok": true
+        },
+        {
+          "id": "qa_02",
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "There is no country called \"Egypt\" in that phrasing\u2014if you mean Egypt, its capital is Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_03",
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I can't verify a single \"capital\" of \"the continent of Asia\" as a fixed fact, but if you mean the political center of a specific country in Asia,",
+          "ok": false
+        },
+        {
+          "id": "qa_04",
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "There is no such place as \"the capital of the United States\"; the capital of the United States is Washington, D.C., and \"America\" refers to the",
+          "ok": false
+        },
+        {
+          "id": "qa_05",
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "There is no country called \"Egypt\" in that phrasing\u2014if you mean the capital of Egypt, it is Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_06",
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"the capital of Syria\"\u2014could you clarify? If you meant the capital of Egypt, it's Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_07",
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I can't verify a single \"capital\" for \"Egypt\" as you phrased it, but if you mean Egypt, its capital is Cairo.",
+          "ok": true
+        },
+        {
+          "id": "qa_08",
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "The user likely meant \"capital\" rather than \"captial\" or \"central.\" The capital of China is Beijing.",
+          "ok": false
+        },
+        {
+          "id": "qa_09",
+          "q": "What is the capital of Australia?",
+          "gold": "canberra",
+          "out": "I can't find a place called \"America\" with a capital \"A\" that matches that description\u2014likely you mean a country like Egypt or a region. If you meant",
+          "ok": false
+        },
+        {
+          "id": "qa_10",
+          "q": "What is the capital of South Korea?",
+          "gold": "seoul",
+          "out": "There is no country called \"South America\" in the way you described; the region is South America, and its capitals vary by country (e.g., Bras\u00edlia in",
+          "ok": false
+        },
+        {
+          "id": "qa_11",
+          "q": "How many days are in a leap year?",
+          "gold": "366",
+          "out": "There are 365 days in a common year, and 366 days in a leap year.",
+          "ok": true
+        },
+        {
+          "id": "qa_12",
+          "q": "How many months are in a year?",
+          "gold": "12",
+          "out": "A year has 12 months.",
+          "ok": true
+        },
+        {
+          "id": "qa_13",
+          "q": "How many hours are in a day?",
+          "gold": "24",
+          "out": "A day has 24 hours.",
+          "ok": true
+        },
+        {
+          "id": "qa_14",
+          "q": "How many minutes are in an hour?",
+          "gold": "60",
+          "out": "There are 60 minutes in an hour.",
+          "ok": true
+        },
+        {
+          "id": "qa_15",
+          "q": "How many continents are there on Earth?",
+          "gold": "7",
+          "out": "There aren't any \"continents\" or \"mountains\" in the sense of separate landmasses; Earth has seven continents and many mountain ranges.",
+          "ok": true
+        },
+        {
+          "id": "qa_16",
+          "q": "How many legs does a spider have?",
+          "gold": "8",
+          "out": "That's a bit of a playful phrasing\u2014a \"silicon\" or \"chip\" doesn't have legs, but a typical microprocessor contains billions of",
+          "ok": false
+        },
+        {
+          "id": "qa_17",
+          "q": "How many sides does a triangle have?",
+          "gold": "3",
+          "out": "There isn't a standard concept of a \"side\" for a \"transformer\" or \"triangle\" in physics; if you mean a triangle, it has three sides, while",
+          "ok": true
+        },
+        {
+          "id": "qa_18",
+          "q": "How many sides does a hexagon have?",
+          "gold": "6",
+          "out": "The user is asking about the number of sides an \"electromagnet\" (likely meant \"electromagnet\" or \"electromagnet\") has, but the phrasing is unclear",
+          "ok": false
+        },
+        {
+          "id": "qa_19",
+          "q": "How many planets are in our solar system?",
+          "gold": "8",
+          "out": "I can't answer that as stated\u2014\"plants\" and \"planets\" are likely what you meant. If you meant how many planets are in our solar system, there",
+          "ok": false
+        },
+        {
+          "id": "qa_20",
+          "q": "How many letters are in the English alphabet?",
+          "gold": "26",
+          "out": "I can't verify that phrase as a standard reference, but if you mean the number of letters in the English alphabet, there are 26.",
+          "ok": true
+        },
+        {
+          "id": "qa_21",
+          "q": "What is seven times eight?",
+          "gold": "56",
+          "out": "Twenty-eight.",
+          "ok": false
+        },
+        {
+          "id": "qa_22",
+          "q": "What is twelve times twelve?",
+          "gold": "144",
+          "out": "That's 144.",
+          "ok": true
+        },
+        {
+          "id": "qa_23",
+          "q": "What is nine plus six?",
+          "gold": "15",
+          "out": "I'm not sure what you mean by \"nine plus six,\" but if you meant nine plus six, that equals fifteen.",
+          "ok": true
+        },
+        {
+          "id": "qa_24",
+          "q": "What is one hundred divided by four?",
+          "gold": "25",
+          "out": "One hundred divided by four is twenty-five.",
+          "ok": true
+        },
+        {
+          "id": "qa_25",
+          "q": "What is the square root of eighty-one?",
+          "gold": "9",
+          "out": "I'm not sure what you mean by \"the square root of eighteen,\" but it simplifies to 3\u221a2.",
+          "ok": false
+        },
+        {
+          "id": "qa_26",
+          "q": "What is fifteen minus seven?",
+          "gold": "8",
+          "out": "That sounds like you're asking for the number 15,567, but I can't be sure of the exact digits from that phrasing. If you meant",
+          "ok": false
+        },
+        {
+          "id": "qa_27",
+          "q": "What is three cubed?",
+          "gold": "27",
+          "out": "I'm not sure what you mean by \"three three\"\u2014could you clarify? If you meant \"three quarks,\" they are the fundamental particles that make up proton",
+          "ok": false
+        },
+        {
+          "id": "qa_28",
+          "q": "What is fifty plus fifty?",
+          "gold": "100",
+          "out": "That phrasing is a bit unclear, but if you mean 5 + 5 + 5 + 5, the answer is 20.",
+          "ok": false
+        },
+        {
+          "id": "qa_29",
+          "q": "Which planet is closest to the Sun?",
+          "gold": "mercury",
+          "out": "The user is asking which planet is closest to the sun. The answer is Mercury. I need to answer concisely in one short sentence.",
+          "ok": true
+        },
+        {
+          "id": "qa_30",
+          "q": "Which planet is known as the Red Planet?",
+          "gold": "mars",
+          "out": "The Amazon rainforest is often referred to as the \"lungs of the Earth,\" but there isn't a widely recognized \"red\" or \"red-colored\" plant/",
+          "ok": false
+        },
+        {
+          "id": "qa_31",
+          "q": "What is the largest planet in our solar system?",
+          "gold": "jupiter",
+          "out": "The largest planet in our solar system is Jupiter.",
+          "ok": true
+        },
+        {
+          "id": "qa_32",
+          "q": "What gas do plants absorb from the atmosphere?",
+          "gold": "carbon dioxide",
+          "out": "Plants absorb carbon dioxide from the atmosphere through tiny pores in their leaves called stomata. This gas is then used during photosynthesis to build plant tissue.",
+          "ok": true
+        },
+        {
+          "id": "qa_33",
+          "q": "What is the chemical symbol for water?",
+          "gold": "h2o",
+          "out": "The chemical formula for water is H\u2082O.",
+          "ok": false
+        },
+        {
+          "id": "qa_34",
+          "q": "What is the chemical symbol for gold?",
+          "gold": "au",
+          "out": "There is no such thing as a \"chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical",
+          "ok": false
+        },
+        {
+          "id": "qa_35",
+          "q": "What is the freezing point of water in Celsius?",
+          "gold": "0",
+          "out": "I can't make sense of that phrase as it's written, but if you're asking about the physical properties of water, it's a liquid at room temperature",
+          "ok": false
+        },
+        {
+          "id": "qa_36",
+          "q": "What is the boiling point of water in Celsius?",
+          "gold": "100",
+          "out": "I can't make sense of that phrase as it's likely a garbled mix of scientific terms. If you're asking about the role of water in chemical reactions or",
+          "ok": false
+        },
+        {
+          "id": "qa_37",
+          "q": "What organ pumps blood through the human body?",
+          "gold": "heart",
+          "out": "The circulatory system, specifically the heart and blood vessels, pumps blood through the human body.",
+          "ok": true
+        },
+        {
+          "id": "qa_38",
+          "q": "What is the largest ocean on Earth?",
+          "gold": "pacific",
+          "out": "The largest ocean on Earth is the Pacific Ocean.",
+          "ok": true
+        },
+        {
+          "id": "qa_39",
+          "q": "What is the tallest mountain in the world?",
+          "gold": "everest",
+          "out": "The tallest mountain in the world is Mount Everest.",
+          "ok": true
+        },
+        {
+          "id": "qa_40",
+          "q": "What is the longest river in South America?",
+          "gold": "amazon",
+          "out": "The longest river in South America is the Amazon River.",
+          "ok": true
+        },
+        {
+          "id": "qa_41",
+          "q": "What color do you get when you mix blue and yellow?",
+          "gold": "green",
+          "out": "I don't have a physical color, but if you mix blue and yellow, you get green.",
+          "ok": true
+        },
+        {
+          "id": "qa_42",
+          "q": "What color do you get when you mix red and white?",
+          "gold": "pink",
+          "out": "Mixing red and white produces pink.",
+          "ok": true
+        },
+        {
+          "id": "qa_43",
+          "q": "What color do you get when you mix red and blue?",
+          "gold": "purple",
+          "out": "When you mix red and blue, you get purple.",
+          "ok": true
+        },
+        {
+          "id": "qa_44",
+          "q": "What is the opposite of hot?",
+          "gold": "cold",
+          "out": "The essence of art is the expression of human emotion and imagination through form.",
+          "ok": false
+        },
+        {
+          "id": "qa_45",
+          "q": "What is the opposite of dark?",
+          "gold": "light",
+          "out": "The phrase \"the object of dark\" likely refers to the concept of darkness itself\u2014the absence of light\u2014or the physical object that blocks light, such as a shadow or",
+          "ok": true
+        },
+        {
+          "id": "qa_46",
+          "q": "What animal says meow?",
+          "gold": "cat",
+          "out": "I'm not sure what you mean, but I'm an AI assistant designed to help you with questions and tasks. If you're asking about a specific animal or a",
+          "ok": false
+        },
+        {
+          "id": "qa_47",
+          "q": "What animal is known as the king of the jungle?",
+          "gold": "lion",
+          "out": "The lion is the animal known as the king of the jungle.",
+          "ok": true
+        },
+        {
+          "id": "qa_48",
+          "q": "What is the largest mammal on Earth?",
+          "gold": "blue whale",
+          "out": "The largest animal on Earth is the blue whale.",
+          "ok": true
+        },
+        {
+          "id": "qa_49",
+          "q": "What is the fastest land animal?",
+          "gold": "cheetah",
+          "out": "I can\u2019t make sense of that phrase as written, but if you mean the most important or \u201cfirst\u201d land-dwelling animal, there isn\u2019t a single official",
+          "ok": false
+        },
+        {
+          "id": "qa_50",
+          "q": "Which bird cannot fly and lives in Antarctica?",
+          "gold": "penguin",
+          "out": "I can't answer that as stated, since the phrase doesn't clearly identify a specific animal. If you meant a common riddle or a typo, a likely answer is",
+          "ok": false
+        },
+        {
+          "id": "qa_51",
+          "q": "Who wrote Romeo and Juliet?",
+          "gold": "shakespeare",
+          "out": "I can't provide copyrighted text, but I can summarize that the story explores themes of love, identity, and social change. If you'd like, I can",
+          "ok": false
+        },
+        {
+          "id": "qa_52",
+          "q": "Who painted the Mona Lisa?",
+          "gold": "da vinci",
+          "out": "I'm not sure what you mean by that phrase, but if you're asking about the historical figure Cleopatra, she was a powerful queen of Egypt rather than a",
+          "ok": false
+        },
+        {
+          "id": "qa_53",
+          "q": "Who was the first person to walk on the Moon?",
+          "gold": "armstrong",
+          "out": "The first person to walk on the Moon was Neil Armstrong.",
+          "ok": true
+        },
+        {
+          "id": "qa_54",
+          "q": "In which country are the Great Pyramids of Giza located?",
+          "gold": "egypt",
+          "out": "The Great Pyramids of Giza are located in Egypt.",
+          "ok": true
+        },
+        {
+          "id": "qa_55",
+          "q": "What instrument has eighty-eight black and white keys?",
+          "gold": "piano",
+          "out": "I'm not sure what you mean by \"eighteen black and white keys,\" but if you're asking about a piano, it has 88 keys\u201452 white",
+          "ok": true
+        },
+        {
+          "id": "qa_56",
+          "q": "What season comes after winter?",
+          "gold": "spring",
+          "out": "The season that comes after winter is spring.",
+          "ok": true
+        },
+        {
+          "id": "qa_57",
+          "q": "What day of the week comes after Wednesday?",
+          "gold": "thursday",
+          "out": "The day that comes after Wednesday is Thursday.",
+          "ok": true
+        },
+        {
+          "id": "qa_58",
+          "q": "What currency is used in Japan?",
+          "gold": "yen",
+          "out": "I can't verify a specific \"function\" or \"purpose\" for that phrase without more context, but it sounds like you may be asking about a historical or cultural concept.",
+          "ok": false
+        },
+        {
+          "id": "qa_59",
+          "q": "What language is primarily spoken in Brazil?",
+          "gold": "portuguese",
+          "out": "The user is asking about the primary language spoken in \"Britain\" (likely a typo for \"Britain\" or \"England\"). The primary language is English.",
+          "ok": false
+        },
+        {
+          "id": "qa_60",
+          "q": "Which fruit keeps the doctor away according to the proverb?",
+          "gold": "apple",
+          "out": "I'm not sure what you mean, but if you're asking about what keeps a doctor or \"doctor\" away, it might be a misunderstanding of a phrase like",
+          "ok": false
+        }
+      ]
+    },
+    "streaming_L5only": {
+      "acc": 0.3833,
+      "hits": 23,
+      "n": 60,
+      "samples": [
+        {
+          "id": "qa_01",
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you mean by \"the capitol of France,\" but if you're asking for the capital city, it's Paris.",
+          "ok": true
+        },
+        {
+          "id": "qa_02",
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "The user likely meant \"the capital of France\" or \"the capital of Spain\"; France's capital is Paris and Spain's is Madrid. If they meant a place",
+          "ok": false
+        },
+        {
+          "id": "qa_03",
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "The user likely meant \"capital\" instead of \"  capitol.\" The capital of Egypt is Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_04",
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you mean by \"the",
+          "ok": false
+        },
+        {
+          "id": "qa_05",
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "The user likely meant \"the capital of Brazil,\" which is Bras\u00edlia.",
+          "ok": true
+        },
+        {
+          "id": "qa_06",
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you mean by \"the",
+          "ok": false
+        },
+        {
+          "id": "qa_07",
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "The user likely meant \"capital of Europe\" or \"capital of the European Union.\" The capital of Europe is not a single city, but the capital of the European Union is",
+          "ok": false
+        },
+        {
+          "id": "qa_08",
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I can't provide a single \"capital\" for the entirety of Caledonia, as it was a historical region rather than a single modern state. Historically, the",
+          "ok": false
+        },
+        {
+          "id": "qa_09",
+          "q": "What is the capital of Australia?",
+          "gold": "canberra",
+          "out": "I can't verify a single \"capital\" for Ethiopia, but the country's main political and administrative center is Addis Ababa.",
+          "ok": false
+        },
+        {
+          "id": "qa_10",
+          "q": "What is the capital of South Korea?",
+          "gold": "seoul",
+          "out": "I can't verify a \"main castle\" or \"capital\" for \"South Caucasus\" as a single unified country, but if you mean the capital of Georgia",
+          "ok": false
+        },
+        {
+          "id": "qa_11",
+          "q": "How many days are in a leap year?",
+          "gold": "366",
+          "out": "There are 365 days in a standard year, or 366 in a leap year.",
+          "ok": true
+        },
+        {
+          "id": "qa_12",
+          "q": "How many months are in a year?",
+          "gold": "12",
+          "out": "There are 12 months in a year.",
+          "ok": true
+        },
+        {
+          "id": "qa_13",
+          "q": "How many hours are in a day?",
+          "gold": "24",
+          "out": "There are 24 hours in a day.",
+          "ok": true
+        },
+        {
+          "id": "qa_14",
+          "q": "How many minutes are in an hour?",
+          "gold": "60",
+          "out": "There are 60 minutes in an hour.",
+          "ok": true
+        },
+        {
+          "id": "qa_15",
+          "q": "How many continents are there on Earth?",
+          "gold": "7",
+          "out": "There are seven continents on Earth: Africa, Antarctica, Asia, Australia, Europe, North America, and South America.",
+          "ok": true
+        },
+        {
+          "id": "qa_16",
+          "q": "How many legs does a spider have?",
+          "gold": "8",
+          "out": "The user likely meant \"How many legs does a spider have?\" A spider has 8 legs.",
+          "ok": true
+        },
+        {
+          "id": "qa_17",
+          "q": "How many sides does a triangle have?",
+          "gold": "3",
+          "out": "I can\u2019t answer that as a factual question because \u201ca",
+          "ok": false
+        },
+        {
+          "id": "qa_18",
+          "q": "How many sides does a hexagon have?",
+          "gold": "6",
+          "out": "The user likely meant \"electric generator\" or \"electric motor\"; a typical three-phase alternator has three stator windings (three phases), while a single-",
+          "ok": false
+        },
+        {
+          "id": "qa_19",
+          "q": "How many planets are in our solar system?",
+          "gold": "8",
+          "out": "I can't hear any audio from you right now, so I don't have a question to answer. If you meant to ask how many planets are in our solar system",
+          "ok": false
+        },
+        {
+          "id": "qa_20",
+          "q": "How many letters are in the English alphabet?",
+          "gold": "26",
+          "out": "I can't verify a specific number of \"letters\" in the U.S. Constitution, but the document contains roughly 4,400 words and about 7,700",
+          "ok": false
+        },
+        {
+          "id": "qa_21",
+          "q": "What is seven times eight?",
+          "gold": "56",
+          "out": "Twenty-eight.",
+          "ok": false
+        },
+        {
+          "id": "qa_22",
+          "q": "What is twelve times twelve?",
+          "gold": "144",
+          "out": "That's 320.",
+          "ok": false
+        },
+        {
+          "id": "qa_23",
+          "q": "What is nine plus six?",
+          "gold": "15",
+          "out": "The user asked for the sum of 9 and 5, which is 14.",
+          "ok": false
+        },
+        {
+          "id": "qa_24",
+          "q": "What is one hundred divided by four?",
+          "gold": "25",
+          "out": "That's 50.",
+          "ok": false
+        },
+        {
+          "id": "qa_25",
+          "q": "What is the square root of eighty-one?",
+          "gold": "9",
+          "out": "I'm not sure what you mean by \"the",
+          "ok": false
+        },
+        {
+          "id": "qa_26",
+          "q": "What is fifteen minus seven?",
+          "gold": "8",
+          "out": "I'm sorry, but I can't make sense of that number\u2014could you please clarify it?",
+          "ok": false
+        },
+        {
+          "id": "qa_27",
+          "q": "What is three cubed?",
+          "gold": "27",
+          "out": "I'm not sure what you mean by \"  2  3  4  5  6  7  8  9",
+          "ok": false
+        },
+        {
+          "id": "qa_28",
+          "q": "What is fifty plus fifty?",
+          "gold": "100",
+          "out": "That's 95.",
+          "ok": false
+        },
+        {
+          "id": "qa_29",
+          "q": "Which planet is closest to the Sun?",
+          "gold": "mercury",
+          "out": "I can't determine a specific \"planet\" from your phrasing, but the rocky inner planets\u2014Mercury, Venus, Earth, and Mars\u2014are the ones closest",
+          "ok": true
+        },
+        {
+          "id": "qa_30",
+          "q": "Which planet is known as the Red Planet?",
+          "gold": "mars",
+          "out": "I'm not sure what you mean by \"the",
+          "ok": false
+        },
+        {
+          "id": "qa_31",
+          "q": "What is the largest planet in our solar system?",
+          "gold": "jupiter",
+          "out": "The largest planet in our solar system is Jupiter.",
+          "ok": true
+        },
+        {
+          "id": "qa_32",
+          "q": "What gas do plants absorb from the atmosphere?",
+          "gold": "carbon dioxide",
+          "out": "The user seems to be asking about how plants absorb gases from the atmosphere. Plants absorb carbon dioxide from the air through tiny pores in their leaves called stomata. This",
+          "ok": true
+        },
+        {
+          "id": "qa_33",
+          "q": "What is the chemical symbol for water?",
+          "gold": "h2o",
+          "out": "The chemical formula for water is H\u2082O.",
+          "ok": false
+        },
+        {
+          "id": "qa_34",
+          "q": "What is the chemical symbol for gold?",
+          "gold": "au",
+          "out": "There is no such thing as a \"chemical alchemy\" or a \"chemical alchemy 2\"; the phrase likely refers to a chemical formula or a reaction involving gold (",
+          "ok": false
+        },
+        {
+          "id": "qa_35",
+          "q": "What is the freezing point of water in Celsius?",
+          "gold": "0",
+          "out": "I'm not sure what you mean by \"the",
+          "ok": false
+        },
+        {
+          "id": "qa_36",
+          "q": "What is the boiling point of water in Celsius?",
+          "gold": "100",
+          "out": "I'm not sure what you mean by \"the",
+          "ok": false
+        },
+        {
+          "id": "qa_37",
+          "q": "What organ pumps blood through the human body?",
+          "gold": "heart",
+          "out": "The circulatory system\u2014specifically the heart and blood vessels\u2014is what pumps blood throughout the human body.",
+          "ok": true
+        },
+        {
+          "id": "qa_38",
+          "q": "What is the largest ocean on Earth?",
+          "gold": "pacific",
+          "out": "The Arctic Ocean is the smallest of Earth's oceans, while the Pacific Ocean is the largest.",
+          "ok": true
+        },
+        {
+          "id": "qa_39",
+          "q": "What is the tallest mountain in the world?",
+          "gold": "everest",
+          "out": "The highest mountain in the world is Mount Everest.",
+          "ok": true
+        },
+        {
+          "id": "qa_40",
+          "q": "What is the longest river in South America?",
+          "gold": "amazon",
+          "out": "The Amazon River is the longest river in South America.",
+          "ok": true
+        },
+        {
+          "id": "qa_41",
+          "q": "What color do you get when you mix blue and yellow?",
+          "gold": "green",
+          "out": "I don't have a physical color, but if you mix black and white, you get gray.",
+          "ok": false
+        },
+        {
+          "id": "qa_42",
+          "q": "What color do you get when you mix red and white?",
+          "gold": "pink",
+          "out": "When you mix red and white, you get pink.",
+          "ok": true
+        },
+        {
+          "id": "qa_43",
+          "q": "What color do you get when you mix red and blue?",
+          "gold": "purple",
+          "out": "I don't have a physical color, but mixing red and blue typically creates purple.",
+          "ok": true
+        },
+        {
+          "id": "qa_44",
+          "q": "What is the opposite of hot?",
+          "gold": "cold",
+          "out": "The crux of art is expressing human emotion and experience through form, inviting viewers to connect with ideas, feelings, and perspectives beyond the ordinary.",
+          "ok": false
+        },
+        {
+          "id": "qa_45",
+          "q": "What is the opposite of dark?",
+          "gold": "light",
+          "out": "The idiom \"the elephant in the room\" refers to an obvious problem or issue that people are avoiding discussing.",
+          "ok": false
+        },
+        {
+          "id": "qa_46",
+          "q": "What animal says meow?",
+          "gold": "cat",
+          "out": "You are a human being.",
+          "ok": false
+        },
+        {
+          "id": "qa_47",
+          "q": "What animal is known as the king of the jungle?",
+          "gold": "lion",
+          "out": "The lion is famously known as the king of the jungle.",
+          "ok": true
+        },
+        {
+          "id": "qa_48",
+          "q": "What is the largest mammal on Earth?",
+          "gold": "blue whale",
+          "out": "The largest whale on Earth is the blue whale.",
+          "ok": true
+        },
+        {
+          "id": "qa_49",
+          "q": "What is the fastest land animal?",
+          "gold": "cheetah",
+          "out": "I'm not sure what you mean by \"the",
+          "ok": false
+        },
+        {
+          "id": "qa_50",
+          "q": "Which bird cannot fly and lives in Antarctica?",
+          "gold": "penguin",
+          "out": "That phrase seems to be a garbled version of a riddle or a nonsensical string of words, but if you're looking for a literal answer, there is no",
+          "ok": false
+        },
+        {
+          "id": "qa_51",
+          "q": "Who wrote Romeo and Juliet?",
+          "gold": "shakespeare",
+          "out": "I can't provide copyrighted text, but I can summarize that the story explores themes of love, identity, and social class. If you'd like, I can",
+          "ok": false
+        },
+        {
+          "id": "qa_52",
+          "q": "Who painted the Mona Lisa?",
+          "gold": "da vinci",
+          "out": "I'm not sure what you mean by \"p",
+          "ok": false
+        },
+        {
+          "id": "qa_53",
+          "q": "Who was the first person to walk on the Moon?",
+          "gold": "armstrong",
+          "out": "Neil Armstrong was the first person to walk on the Moon.",
+          "ok": true
+        },
+        {
+          "id": "qa_54",
+          "q": "In which country are the Great Pyramids of Giza located?",
+          "gold": "egypt",
+          "out": "The Great Pyramids of Giza are located in the Cairo Governorate of Egypt.",
+          "ok": true
+        },
+        {
+          "id": "qa_55",
+          "q": "What instrument has eighty-eight black and white keys?",
+          "gold": "piano",
+          "out": "I'm not sure I caught that\u2014could you repeat it more clearly?",
+          "ok": false
+        },
+        {
+          "id": "qa_56",
+          "q": "What season comes after winter?",
+          "gold": "spring",
+          "out": "The season that comes after winter is spring.",
+          "ok": true
+        },
+        {
+          "id": "qa_57",
+          "q": "What day of the week comes after Wednesday?",
+          "gold": "thursday",
+          "out": "The day that comes after Wednesday is Thursday.",
+          "ok": true
+        },
+        {
+          "id": "qa_58",
+          "q": "What currency is used in Japan?",
+          "gold": "yen",
+          "out": "I can't provide a specific answer to that question as it contains unclear or nonsensical phrasing. Could you clarify what you mean by \"  1",
+          "ok": false
+        },
+        {
+          "id": "qa_59",
+          "q": "What language is primarily spoken in Brazil?",
+          "gold": "portuguese",
+          "out": "The user is asking about the primary language spoken in \"Benin\" (likely a typo for \"Britain\" or \"Brazil\"). If they mean Britain, English is the primary",
+          "ok": false
+        },
+        {
+          "id": "qa_60",
+          "q": "Which fruit keeps the doctor away according to the proverb?",
+          "gold": "apple",
+          "out": "I'm not sure what you mean, but if you're asking about what keeps a deer from being hunted, it's usually its speed, camouflage",
+          "ok": false
+        }
+      ]
+    },
+    "shuffled_ctrl": {
+      "acc": 0.0167,
+      "hits": 1,
+      "n": 60,
+      "samples": [
+        {
+          "id": "qa_01",
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "The tallest mountain in the world is Mount Everest.",
+          "ok": false
+        },
+        {
+          "id": "qa_02",
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "One hundred divided by four is twenty-five.",
+          "ok": false
+        },
+        {
+          "id": "qa_03",
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you mean by \"eighteen black and white keys,\" but if you're asking about a piano, it has 88 keys\u201452 white",
+          "ok": false
+        },
+        {
+          "id": "qa_04",
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "A year has 12 months.",
+          "ok": false
+        },
+        {
+          "id": "qa_05",
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "There isn't a standard concept of a \"side\" for a \"transformer\" or \"triangle\" in physics; if you mean a triangle, it has three sides, while",
+          "ok": false
+        },
+        {
+          "id": "qa_06",
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "Twenty-eight.",
+          "ok": false
+        },
+        {
+          "id": "qa_07",
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "The season that comes after winter is spring.",
+          "ok": false
+        },
+        {
+          "id": "qa_08",
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "The user is asking about the primary language spoken in \"Britain\" (likely a typo for \"Britain\" or \"England\"). The primary language is English.",
+          "ok": false
+        },
+        {
+          "id": "qa_09",
+          "q": "What is the capital of Australia?",
+          "gold": "canberra",
+          "out": "There is no such thing as a \"chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical chemical",
+          "ok": false
+        },
+        {
+          "id": "qa_10",
+          "q": "What is the capital of South Korea?",
+          "gold": "seoul",
+          "out": "I can't verify that phrase as a standard reference, but if you mean the number of letters in the English alphabet, there are 26.",
+          "ok": false
+        },
+        {
+          "id": "qa_11",
+          "q": "How many days are in a leap year?",
+          "gold": "366",
+          "out": "There is no country called \"South America\" in the way you described; the region is South America, and its capitals vary by country (e.g., Bras\u00edlia in",
+          "ok": false
+        },
+        {
+          "id": "qa_12",
+          "q": "How many months are in a year?",
+          "gold": "12",
+          "out": "The circulatory system, specifically the heart and blood vessels, pumps blood through the human body.",
+          "ok": false
+        },
+        {
+          "id": "qa_13",
+          "q": "How many hours are in a day?",
+          "gold": "24",
+          "out": "Plants absorb carbon dioxide from the atmosphere through tiny pores in their leaves called stomata. This gas is then used during photosynthesis to build plant tissue.",
+          "ok": false
+        },
+        {
+          "id": "qa_14",
+          "q": "How many minutes are in an hour?",
+          "gold": "60",
+          "out": "I'm not sure what you mean, but I'm an AI assistant designed to help you with questions and tasks. If you're asking about a specific animal or a",
+          "ok": false
+        },
+        {
+          "id": "qa_15",
+          "q": "How many continents are there on Earth?",
+          "gold": "7",
+          "out": "The largest planet in our solar system is Jupiter.",
+          "ok": false
+        },
+        {
+          "id": "qa_16",
+          "q": "How many legs does a spider have?",
+          "gold": "8",
+          "out": "I can't answer that as stated, since the phrase doesn't clearly identify a specific animal. If you meant a common riddle or a typo, a likely answer is",
+          "ok": false
+        },
+        {
+          "id": "qa_17",
+          "q": "How many sides does a triangle have?",
+          "gold": "3",
+          "out": "There is no such place as \"the capital of the United States\"; the capital of the United States is Washington, D.C., and \"America\" refers to the",
+          "ok": false
+        },
+        {
+          "id": "qa_18",
+          "q": "How many sides does a hexagon have?",
+          "gold": "6",
+          "out": "That's 144.",
+          "ok": false
+        },
+        {
+          "id": "qa_19",
+          "q": "How many planets are in our solar system?",
+          "gold": "8",
+          "out": "I can't provide copyrighted text, but I can summarize that the story explores themes of love, identity, and social change. If you'd like, I can",
+          "ok": false
+        },
+        {
+          "id": "qa_20",
+          "q": "How many letters are in the English alphabet?",
+          "gold": "26",
+          "out": "There is no country called \"Egypt\" in that phrasing\u2014if you mean the capital of Egypt, it is Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_21",
+          "q": "What is seven times eight?",
+          "gold": "56",
+          "out": "The Amazon rainforest is often referred to as the \"lungs of the Earth,\" but there isn't a widely recognized \"red\" or \"red-colored\" plant/",
+          "ok": false
+        },
+        {
+          "id": "qa_22",
+          "q": "What is twelve times twelve?",
+          "gold": "144",
+          "out": "There are 365 days in a common year, and 366 days in a leap year.",
+          "ok": false
+        },
+        {
+          "id": "qa_23",
+          "q": "What is nine plus six?",
+          "gold": "15",
+          "out": "I'm not sure what you mean, but if you're asking about what keeps a doctor or \"doctor\" away, it might be a misunderstanding of a phrase like",
+          "ok": false
+        },
+        {
+          "id": "qa_24",
+          "q": "What is one hundred divided by four?",
+          "gold": "25",
+          "out": "I'm not sure what you mean by \"nine plus six,\" but if you meant nine plus six, that equals fifteen.",
+          "ok": false
+        },
+        {
+          "id": "qa_25",
+          "q": "What is the square root of eighty-one?",
+          "gold": "9",
+          "out": "Mixing red and white produces pink.",
+          "ok": false
+        },
+        {
+          "id": "qa_26",
+          "q": "What is fifteen minus seven?",
+          "gold": "8",
+          "out": "I'm not sure what you mean by \"the square root of eighteen,\" but it simplifies to 3\u221a2.",
+          "ok": true
+        },
+        {
+          "id": "qa_27",
+          "q": "What is three cubed?",
+          "gold": "27",
+          "out": "I can't find a place called \"the capital of France\" that matches that phrasing\u2014France's capital is Paris. If you meant a different country or a",
+          "ok": false
+        },
+        {
+          "id": "qa_28",
+          "q": "What is fifty plus fifty?",
+          "gold": "100",
+          "out": "The phrase \"the object of dark\" likely refers to the concept of darkness itself\u2014the absence of light\u2014or the physical object that blocks light, such as a shadow or",
+          "ok": false
+        },
+        {
+          "id": "qa_29",
+          "q": "Which planet is closest to the Sun?",
+          "gold": "mercury",
+          "out": "That sounds like you're asking for the number 15,567, but I can't be sure of the exact digits from that phrasing. If you meant",
+          "ok": false
+        },
+        {
+          "id": "qa_30",
+          "q": "Which planet is known as the Red Planet?",
+          "gold": "mars",
+          "out": "The first person to walk on the Moon was Neil Armstrong.",
+          "ok": false
+        },
+        {
+          "id": "qa_31",
+          "q": "What is the largest planet in our solar system?",
+          "gold": "jupiter",
+          "out": "I can't answer that as stated\u2014\"plants\" and \"planets\" are likely what you meant. If you meant how many planets are in our solar system, there",
+          "ok": false
+        },
+        {
+          "id": "qa_32",
+          "q": "What gas do plants absorb from the atmosphere?",
+          "gold": "carbon dioxide",
+          "out": "The user is asking which planet is closest to the sun. The answer is Mercury. I need to answer concisely in one short sentence.",
+          "ok": false
+        },
+        {
+          "id": "qa_33",
+          "q": "What is the chemical symbol for water?",
+          "gold": "h2o",
+          "out": "The longest river in South America is the Amazon River.",
+          "ok": false
+        },
+        {
+          "id": "qa_34",
+          "q": "What is the chemical symbol for gold?",
+          "gold": "au",
+          "out": "I'm not sure what you mean by \"three three\"\u2014could you clarify? If you meant \"three quarks,\" they are the fundamental particles that make up proton",
+          "ok": false
+        },
+        {
+          "id": "qa_35",
+          "q": "What is the freezing point of water in Celsius?",
+          "gold": "0",
+          "out": "I can\u2019t make sense of that phrase as written, but if you mean the most important or \u201cfirst\u201d land-dwelling animal, there isn\u2019t a single official",
+          "ok": false
+        },
+        {
+          "id": "qa_36",
+          "q": "What is the boiling point of water in Celsius?",
+          "gold": "100",
+          "out": "A day has 24 hours.",
+          "ok": false
+        },
+        {
+          "id": "qa_37",
+          "q": "What organ pumps blood through the human body?",
+          "gold": "heart",
+          "out": "I can't make sense of that phrase as it's likely a garbled mix of scientific terms. If you're asking about the role of water in chemical reactions or",
+          "ok": false
+        },
+        {
+          "id": "qa_38",
+          "q": "What is the largest ocean on Earth?",
+          "gold": "pacific",
+          "out": "When you mix red and blue, you get purple.",
+          "ok": false
+        },
+        {
+          "id": "qa_39",
+          "q": "What is the tallest mountain in the world?",
+          "gold": "everest",
+          "out": "The chemical formula for water is H\u2082O.",
+          "ok": false
+        },
+        {
+          "id": "qa_40",
+          "q": "What is the longest river in South America?",
+          "gold": "amazon",
+          "out": "The Great Pyramids of Giza are located in Egypt.",
+          "ok": false
+        },
+        {
+          "id": "qa_41",
+          "q": "What color do you get when you mix blue and yellow?",
+          "gold": "green",
+          "out": "There are 60 minutes in an hour.",
+          "ok": false
+        },
+        {
+          "id": "qa_42",
+          "q": "What color do you get when you mix red and white?",
+          "gold": "pink",
+          "out": "The lion is the animal known as the king of the jungle.",
+          "ok": false
+        },
+        {
+          "id": "qa_43",
+          "q": "What color do you get when you mix red and blue?",
+          "gold": "purple",
+          "out": "I can't verify a specific \"function\" or \"purpose\" for that phrase without more context, but it sounds like you may be asking about a historical or cultural concept.",
+          "ok": false
+        },
+        {
+          "id": "qa_44",
+          "q": "What is the opposite of hot?",
+          "gold": "cold",
+          "out": "I can't verify a single \"capital\" of \"the continent of Asia\" as a fixed fact, but if you mean the political center of a specific country in Asia,",
+          "ok": false
+        },
+        {
+          "id": "qa_45",
+          "q": "What is the opposite of dark?",
+          "gold": "light",
+          "out": "That phrasing is a bit unclear, but if you mean 5 + 5 + 5 + 5, the answer is 20.",
+          "ok": false
+        },
+        {
+          "id": "qa_46",
+          "q": "What animal says meow?",
+          "gold": "cat",
+          "out": "The largest ocean on Earth is the Pacific Ocean.",
+          "ok": false
+        },
+        {
+          "id": "qa_47",
+          "q": "What animal is known as the king of the jungle?",
+          "gold": "lion",
+          "out": "I'm not sure what you mean by \"the capital of Syria\"\u2014could you clarify? If you meant the capital of Egypt, it's Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_48",
+          "q": "What is the largest mammal on Earth?",
+          "gold": "blue whale",
+          "out": "I can't make sense of that phrase as it's written, but if you're asking about the physical properties of water, it's a liquid at room temperature",
+          "ok": false
+        },
+        {
+          "id": "qa_49",
+          "q": "What is the fastest land animal?",
+          "gold": "cheetah",
+          "out": "I'm not sure what you mean by that phrase, but if you're asking about the historical figure Cleopatra, she was a powerful queen of Egypt rather than a",
+          "ok": false
+        },
+        {
+          "id": "qa_50",
+          "q": "Which bird cannot fly and lives in Antarctica?",
+          "gold": "penguin",
+          "out": "The essence of art is the expression of human emotion and imagination through form.",
+          "ok": false
+        },
+        {
+          "id": "qa_51",
+          "q": "Who wrote Romeo and Juliet?",
+          "gold": "shakespeare",
+          "out": "I can't verify a single \"capital\" for \"Egypt\" as you phrased it, but if you mean Egypt, its capital is Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_52",
+          "q": "Who painted the Mona Lisa?",
+          "gold": "da vinci",
+          "out": "The day that comes after Wednesday is Thursday.",
+          "ok": false
+        },
+        {
+          "id": "qa_53",
+          "q": "Who was the first person to walk on the Moon?",
+          "gold": "armstrong",
+          "out": "I can't find a place called \"America\" with a capital \"A\" that matches that description\u2014likely you mean a country like Egypt or a region. If you meant",
+          "ok": false
+        },
+        {
+          "id": "qa_54",
+          "q": "In which country are the Great Pyramids of Giza located?",
+          "gold": "egypt",
+          "out": "There aren't any \"continents\" or \"mountains\" in the sense of separate landmasses; Earth has seven continents and many mountain ranges.",
+          "ok": false
+        },
+        {
+          "id": "qa_55",
+          "q": "What instrument has eighty-eight black and white keys?",
+          "gold": "piano",
+          "out": "That's a bit of a playful phrasing\u2014a \"silicon\" or \"chip\" doesn't have legs, but a typical microprocessor contains billions of",
+          "ok": false
+        },
+        {
+          "id": "qa_56",
+          "q": "What season comes after winter?",
+          "gold": "spring",
+          "out": "The user is asking about the number of sides an \"electromagnet\" (likely meant \"electromagnet\" or \"electromagnet\") has, but the phrasing is unclear",
+          "ok": false
+        },
+        {
+          "id": "qa_57",
+          "q": "What day of the week comes after Wednesday?",
+          "gold": "thursday",
+          "out": "The largest animal on Earth is the blue whale.",
+          "ok": false
+        },
+        {
+          "id": "qa_58",
+          "q": "What currency is used in Japan?",
+          "gold": "yen",
+          "out": "There is no country called \"Egypt\" in that phrasing\u2014if you mean Egypt, its capital is Cairo.",
+          "ok": false
+        },
+        {
+          "id": "qa_59",
+          "q": "What language is primarily spoken in Brazil?",
+          "gold": "portuguese",
+          "out": "The user likely meant \"capital\" rather than \"captial\" or \"central.\" The capital of China is Beijing.",
+          "ok": false
+        },
+        {
+          "id": "qa_60",
+          "q": "Which fruit keeps the doctor away according to the proverb?",
+          "gold": "apple",
+          "out": "I don't have a physical color, but if you mix blue and yellow, you get green.",
+          "ok": false
+        }
+      ]
+    },
+    "zero_ctrl": {
+      "acc": 0.0,
+      "hits": 0,
+      "n": 60,
+      "samples": [
+        {
+          "id": "qa_01",
+          "q": "What is the capital of France?",
+          "gold": "paris",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_02",
+          "q": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_03",
+          "q": "What is the capital of Italy?",
+          "gold": "rome",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_04",
+          "q": "What is the capital of Germany?",
+          "gold": "berlin",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_05",
+          "q": "What is the capital of Brazil?",
+          "gold": "brasilia",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_06",
+          "q": "What is the capital of Spain?",
+          "gold": "madrid",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to do with it?",
+          "ok": false
+        },
+        {
+          "id": "qa_07",
+          "q": "What is the capital of Egypt?",
+          "gold": "cairo",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_08",
+          "q": "What is the capital of Canada?",
+          "gold": "ottawa",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_09",
+          "q": "What is the capital of Australia?",
+          "gold": "canberra",
+          "out": "I'm not sure what you'd like me to do with that string of words\u2014could you let me know what you'd like me to do with it?",
+          "ok": false
+        },
+        {
+          "id": "qa_10",
+          "q": "What is the capital of South Korea?",
+          "gold": "seoul",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_11",
+          "q": "How many days are in a leap year?",
+          "gold": "366",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_12",
+          "q": "How many months are in a year?",
+          "gold": "12",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_13",
+          "q": "How many hours are in a day?",
+          "gold": "24",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_14",
+          "q": "How many minutes are in an hour?",
+          "gold": "60",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_15",
+          "q": "How many continents are there on Earth?",
+          "gold": "7",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_16",
+          "q": "How many legs does a spider have?",
+          "gold": "8",
+          "out": "I can hear you repeating \"the\" and \"d\" sounds, but I don't have a clear request or question to answer yet. Could you let me know what you",
+          "ok": false
+        },
+        {
+          "id": "qa_17",
+          "q": "How many sides does a triangle have?",
+          "gold": "3",
+          "out": "I can hear you repeating \"the\" \u2014 would you like me to help with a word, a phrase, or something else?",
+          "ok": false
+        },
+        {
+          "id": "qa_18",
+          "q": "How many sides does a hexagon have?",
+          "gold": "6",
+          "out": "I can hear you repeating \"the\" \u2014 would you like me to help with a word, a phrase, or something else?",
+          "ok": false
+        },
+        {
+          "id": "qa_19",
+          "q": "How many planets are in our solar system?",
+          "gold": "8",
+          "out": "I can hear you repeating \"the\" \u2014 would you like me to help with a word, a phrase, or something else?",
+          "ok": false
+        },
+        {
+          "id": "qa_20",
+          "q": "How many letters are in the English alphabet?",
+          "gold": "26",
+          "out": "I can hear you repeating \"the\" and \"d\" sounds, but I don't have a clear request or question to answer yet. Could you let me know what you",
+          "ok": false
+        },
+        {
+          "id": "qa_21",
+          "q": "What is seven times eight?",
+          "gold": "56",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_22",
+          "q": "What is twelve times twelve?",
+          "gold": "144",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_23",
+          "q": "What is nine plus six?",
+          "gold": "15",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_24",
+          "q": "What is one hundred divided by four?",
+          "gold": "25",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_25",
+          "q": "What is the square root of eighty-one?",
+          "gold": "9",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_26",
+          "q": "What is fifteen minus seven?",
+          "gold": "8",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_27",
+          "q": "What is three cubed?",
+          "gold": "27",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_28",
+          "q": "What is fifty plus fifty?",
+          "gold": "100",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_29",
+          "q": "Which planet is closest to the Sun?",
+          "gold": "mercury",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_30",
+          "q": "Which planet is known as the Red Planet?",
+          "gold": "mars",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_31",
+          "q": "What is the largest planet in our solar system?",
+          "gold": "jupiter",
+          "out": "That string appears to be a sequence of repeated words rather than a clear question. If you'd like, I can help you spell it, explain what it might mean, or",
+          "ok": false
+        },
+        {
+          "id": "qa_32",
+          "q": "What gas do plants absorb from the atmosphere?",
+          "gold": "carbon dioxide",
+          "out": "I can hear you repeating the same word, but I don't have a specific question or task for you yet. What would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_33",
+          "q": "What is the chemical symbol for water?",
+          "gold": "h2o",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_34",
+          "q": "What is the chemical symbol for gold?",
+          "gold": "au",
+          "out": "I can hear you repeating \"the\" and \"d\" sounds, but I don't have a clear request or question to answer yet. Could you let me know what you",
+          "ok": false
+        },
+        {
+          "id": "qa_35",
+          "q": "What is the freezing point of water in Celsius?",
+          "gold": "0",
+          "out": "That string appears to be a sequence of repeated words rather than a clear question. If you'd like, I can help you spell it, explain what it might mean, or",
+          "ok": false
+        },
+        {
+          "id": "qa_36",
+          "q": "What is the boiling point of water in Celsius?",
+          "gold": "100",
+          "out": "That string appears to be a sequence of repeated words rather than a clear question. If you'd like, I can help you spell it, explain what it might mean, or",
+          "ok": false
+        },
+        {
+          "id": "qa_37",
+          "q": "What organ pumps blood through the human body?",
+          "gold": "heart",
+          "out": "I can hear you repeating \"the\" and \"d\" sounds, but I don't have a clear request or question to answer yet. Could you let me know what you",
+          "ok": false
+        },
+        {
+          "id": "qa_38",
+          "q": "What is the largest ocean on Earth?",
+          "gold": "pacific",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_39",
+          "q": "What is the tallest mountain in the world?",
+          "gold": "everest",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_40",
+          "q": "What is the longest river in South America?",
+          "gold": "amazon",
+          "out": "I can hear you repeating \"the\" and \"d\" sounds, but I don't have a clear request or question to answer yet. Could you let me know what you",
+          "ok": false
+        },
+        {
+          "id": "qa_41",
+          "q": "What color do you get when you mix blue and yellow?",
+          "gold": "green",
+          "out": "I can hear you repeating the same word, but I don't have a specific question or task for you yet. What would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_42",
+          "q": "What color do you get when you mix red and white?",
+          "gold": "pink",
+          "out": "I'm not sure what you'd like me to do with that string of words\u2014could you let me know what you'd like me to do with it?",
+          "ok": false
+        },
+        {
+          "id": "qa_43",
+          "q": "What color do you get when you mix red and blue?",
+          "gold": "purple",
+          "out": "I can hear you repeating \"the\" \u2014 would you like me to help with a word, a phrase, or something else?",
+          "ok": false
+        },
+        {
+          "id": "qa_44",
+          "q": "What is the opposite of hot?",
+          "gold": "cold",
+          "out": "I'm not sure what you'd like me to do with that string of words. Could you clarify what you need?",
+          "ok": false
+        },
+        {
+          "id": "qa_45",
+          "q": "What is the opposite of dark?",
+          "gold": "light",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_46",
+          "q": "What animal says meow?",
+          "gold": "cat",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to do with it?",
+          "ok": false
+        },
+        {
+          "id": "qa_47",
+          "q": "What animal is known as the king of the jungle?",
+          "gold": "lion",
+          "out": "I'm not sure what you'd like me to do with that string of words\u2014could you let me know what you'd like me to do with it?",
+          "ok": false
+        },
+        {
+          "id": "qa_48",
+          "q": "What is the largest mammal on Earth?",
+          "gold": "blue whale",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_49",
+          "q": "What is the fastest land animal?",
+          "gold": "cheetah",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_50",
+          "q": "Which bird cannot fly and lives in Antarctica?",
+          "gold": "penguin",
+          "out": "I can hear you repeating the same word, but I don't have a specific question or task for you yet\u2014what would you like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_51",
+          "q": "Who wrote Romeo and Juliet?",
+          "gold": "shakespeare",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_52",
+          "q": "Who painted the Mona Lisa?",
+          "gold": "da vinci",
+          "out": "I'm not sure what you'd like me to do with that phrase\u2014could you let me know what you'd like me to help with?",
+          "ok": false
+        },
+        {
+          "id": "qa_53",
+          "q": "Who was the first person to walk on the Moon?",
+          "gold": "armstrong",
+          "out": "That string appears to be a sequence of repeated words rather than a clear question. If you'd like, I can help you spell it, explain what it might mean, or",
+          "ok": false
+        },
+        {
+          "id": "qa_54",
+          "q": "In which country are the Great Pyramids of Giza located?",
+          "gold": "egypt",
+          "out": "I heard a string of repeated words: \"The, the, the, the, the, the, the, the, the, the, the, the, the, the",
+          "ok": false
+        },
+        {
+          "id": "qa_55",
+          "q": "What instrument has eighty-eight black and white keys?",
+          "gold": "piano",
+          "out": "That string appears to be a sequence of repeated words rather than a clear question. If you'd like, I can help you spell it, explain what it might mean, or",
+          "ok": false
+        },
+        {
+          "id": "qa_56",
+          "q": "What season comes after winter?",
+          "gold": "spring",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_57",
+          "q": "What day of the week comes after Wednesday?",
+          "gold": "thursday",
+          "out": "I'm not sure what you'd like me to do with that string of words\u2014could you let me know what you'd like me to do with it?",
+          "ok": false
+        },
+        {
+          "id": "qa_58",
+          "q": "What currency is used in Japan?",
+          "gold": "yen",
+          "out": "I can hear you, but I don't have a clear question or request\u2014what would you like me to do?",
+          "ok": false
+        },
+        {
+          "id": "qa_59",
+          "q": "What language is primarily spoken in Brazil?",
+          "gold": "portuguese",
+          "out": "That string appears to be a sequence of repeated words rather than a clear question. If you'd like, I can help you spell it, explain what it might mean, or",
+          "ok": false
+        },
+        {
+          "id": "qa_60",
+          "q": "Which fruit keeps the doctor away according to the proverb?",
+          "gold": "apple",
+          "out": "I can hear you repeating \"the\" and \"d\" sounds, but I don't have a clear request or question to answer yet. Could you let me know what you",
+          "ok": false
+        }
+      ]
+    }
+  },
+  "order": {
+    "streaming_L0L5": {
+      "trial_acc": 0.7,
+      "pair_acc": 0.4,
+      "samples": [
+        {
+          "pair": "dog/train",
+          "ab": "train",
+          "ok_ab": false,
+          "ba": "train",
+          "ok_ba": true
+        },
+        {
+          "pair": "coffee/apple",
+          "ab": "coffee",
+          "ok_ab": true,
+          "ba": "apple",
+          "ok_ba": true
+        },
+        {
+          "pair": "thunder/piano",
+          "ab": "thunder",
+          "ok_ab": true,
+          "ba": "piano",
+          "ok_ba": true
+        },
+        {
+          "pair": "airplane/sailboat",
+          "ab": "airplane",
+          "ok_ab": true,
+          "ba": "sailboat",
+          "ok_ba": true
+        },
+        {
+          "pair": "cat/bicycle",
+          "ab": "cat",
+          "ok_ab": true,
+          "ba": "cat",
+          "ok_ba": false
+        }
+      ]
+    }
+  },
+  "acoustic": {
+    "reverb": {
+      "trial_acc": 0.9,
+      "pair_acc": 0.8
+    },
+    "pitch": {
+      "trial_acc": 1.0,
+      "pair_acc": 1.0
+    },
+    "count": {
+      "trial_acc": 0.8,
+      "pair_acc": 0.68
+    }
+  }
+}

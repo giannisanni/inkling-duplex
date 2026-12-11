@@ -1,0 +1,407 @@
+{
+  "oracle": {
+    "wer": 0.166,
+    "recall": 0.8396,
+    "samples": [
+      {
+        "ref": "The capital of France is Paris.",
+        "hyp": "The capital of France is Paris.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "ref": "There are three hundred sixty-six days in a leap year.",
+        "hyp": "There are 366 days in a leap year.",
+        "wer": 0.364,
+        "rec": 0.636
+      },
+      {
+        "ref": "Mixing blue and yellow gives you green.",
+        "hyp": "Mixing blue and yellow gives you green.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "ref": "The largest ocean on Earth is the Pacific Ocean.",
+        "hyp": "The largest ocean on earth is the Pacific Ocean.",
+        "wer": 0.0,
+        "rec": 1.0
+      },
+      {
+        "ref": "Congratulations on your well-deserved promotion!",
+        "hyp": "Congratulations on your well-deserved promotion.",
+        "wer": 0.0,
+        "rec": 1.0
+      }
+    ]
+  },
+  "layer_sweep": {
+    "l18_to_csmL0": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4363,
+      "wer": 0.9497,
+      "recall": 0.1003,
+      "ex": [
+        "rep_01: 'The aitures of those the wild.'",
+        "rep_02: 'their thirst.'"
+      ]
+    },
+    "l18_to_csmL4": {
+      "n_pairs": 23634,
+      "train_ccos": 0.5322,
+      "wer": 0.8909,
+      "recall": 0.1202,
+      "ex": [
+        "rep_01: 'The Popperd of Cedius at Tierpit.'",
+        "rep_02: 'There are the thoder, there are the koro.'"
+      ]
+    },
+    "l18_to_csmL6": {
+      "n_pairs": 23634,
+      "train_ccos": 0.5258,
+      "wer": 0.9374,
+      "recall": 0.0626,
+      "ex": [
+        "rep_01: 'the pores of K.'",
+        "rep_02: 'There are the 30.'"
+      ]
+    },
+    "l18_to_csmL8": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4896,
+      "wer": 0.9522,
+      "recall": 0.0732,
+      "ex": [
+        "rep_01: 'part of what?'",
+        "rep_02: 'every number of numbers and assure.'"
+      ]
+    },
+    "l18_to_csmL12": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4805,
+      "wer": 0.9468,
+      "recall": 0.0532,
+      "ex": [
+        "rep_01: 'the maula cell.'",
+        "rep_02: '20. 20.'"
+      ]
+    },
+    "l18_to_csmL16": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4791,
+      "wer": 1.0,
+      "recall": 0.0,
+      "ex": [
+        "rep_01: '20.'",
+        "rep_02: '20, 20, 20, 20.'"
+      ]
+    },
+    "l23_to_csmL0": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4257,
+      "wer": 0.8607,
+      "recall": 0.1493,
+      "ex": [
+        "rep_01: 'The UO.'",
+        "rep_02: 'There are two...'"
+      ]
+    },
+    "l23_to_csmL4": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4896,
+      "wer": 0.9587,
+      "recall": 0.0871,
+      "ex": [
+        "rep_01: 'And the hazes.'",
+        "rep_02: 'There a door, door, door, door, door.'"
+      ]
+    },
+    "l23_to_csmL6": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4821,
+      "wer": 0.942,
+      "recall": 0.0671,
+      "ex": [
+        "rep_01: 'The. E.'",
+        "rep_02: 'And there are those the tousps.'"
+      ]
+    },
+    "l23_to_csmL8": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4443,
+      "wer": 1.0084,
+      "recall": 0.0369,
+      "ex": [
+        "rep_01: 'to the chisie.'",
+        "rep_02: \"There's...\""
+      ]
+    },
+    "l23_to_csmL12": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4349,
+      "wer": 0.9775,
+      "recall": 0.0325,
+      "ex": [
+        "rep_01: 'for now.'",
+        "rep_02: 'T-T-T-T-F-T-T-T.'"
+      ]
+    },
+    "l23_to_csmL16": {
+      "n_pairs": 23634,
+      "train_ccos": 0.4385,
+      "wer": 1.0,
+      "recall": 0.0,
+      "ex": [
+        "rep_01: '20.'",
+        "rep_02: '20, 20, 20, 20.'"
+      ]
+    }
+  },
+  "methods": {
+    "procrustes": {
+      "wer": 0.9209,
+      "recall": 0.0963,
+      "best_pair": "l23->L0",
+      "samples": [
+        {
+          "id": "rep_01",
+          "ref": "The capital of France is Paris.",
+          "hyp": "The UO.",
+          "wer": 0.833,
+          "rec": 0.167
+        },
+        {
+          "id": "rep_02",
+          "ref": "There are three hundred sixty-six days in a leap year.",
+          "hyp": "There are two...",
+          "wer": 0.818,
+          "rec": 0.182
+        },
+        {
+          "id": "rep_03",
+          "ref": "Mixing blue and yellow gives you green.",
+          "hyp": "Speak her to her, I tell you.",
+          "wer": 1.0,
+          "rec": 0.143
+        },
+        {
+          "id": "rep_04",
+          "ref": "The largest ocean on Earth is the Pacific Ocean.",
+          "hyp": "The. The.",
+          "wer": 0.778,
+          "rec": 0.222
+        },
+        {
+          "id": "rep_05",
+          "ref": "Congratulations on your well-deserved promotion!",
+          "hyp": "Are you yet? A low. Joo.",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_06",
+          "ref": "I am sorry to hear you are feeling overwhelmed today.",
+          "hyp": "I ajo to tour you there are a basil bear.",
+          "wer": 0.7,
+          "rec": 0.4
+        }
+      ]
+    },
+    "procrustes_pca256": {
+      "wer": 0.9785,
+      "recall": 0.0644,
+      "best_pair": "l23->L0",
+      "samples": [
+        {
+          "id": "rep_01",
+          "ref": "The capital of France is Paris.",
+          "hyp": "Be",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_02",
+          "ref": "There are three hundred sixty-six days in a leap year.",
+          "hyp": "They're a doe tof...",
+          "wer": 0.909,
+          "rec": 0.091
+        },
+        {
+          "id": "rep_03",
+          "ref": "Mixing blue and yellow gives you green.",
+          "hyp": "And this is a is.",
+          "wer": 0.857,
+          "rec": 0.143
+        },
+        {
+          "id": "rep_04",
+          "ref": "The largest ocean on Earth is the Pacific Ocean.",
+          "hyp": "Be",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_05",
+          "ref": "Congratulations on your well-deserved promotion!",
+          "hyp": "I will tell you to go to a decade.",
+          "wer": 1.5,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_06",
+          "ref": "I am sorry to hear you are feeling overwhelmed today.",
+          "hyp": "I don't talk to you.",
+          "wer": 0.8,
+          "rec": 0.3
+        }
+      ]
+    },
+    "rescaled_ridge": {
+      "wer": 0.9334,
+      "recall": 0.1829,
+      "best_pair": "l23->L0",
+      "samples": [
+        {
+          "id": "rep_01",
+          "ref": "The capital of France is Paris.",
+          "hyp": "The way of the wave, the way of the wave, the way of the wave.",
+          "wer": 2.167,
+          "rec": 0.333
+        },
+        {
+          "id": "rep_02",
+          "ref": "There are three hundred sixty-six days in a leap year.",
+          "hyp": "There are two FUDDENT EVINs who are you.",
+          "wer": 0.818,
+          "rec": 0.182
+        },
+        {
+          "id": "rep_03",
+          "ref": "Mixing blue and yellow gives you green.",
+          "hyp": "\u1e41 t\u0101k\u016b u o \u1e41 t\u0101",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_04",
+          "ref": "The largest ocean on Earth is the Pacific Ocean.",
+          "hyp": "The aid I.A. on. Da.",
+          "wer": 0.889,
+          "rec": 0.222
+        },
+        {
+          "id": "rep_05",
+          "ref": "Congratulations on your well-deserved promotion!",
+          "hyp": "That day, a year-well, the video day.",
+          "wer": 1.167,
+          "rec": 0.167
+        },
+        {
+          "id": "rep_06",
+          "ref": "I am sorry to hear you are feeling overwhelmed today.",
+          "hyp": "I am you.",
+          "wer": 0.7,
+          "rec": 0.3
+        }
+      ]
+    },
+    "mlp_warmstart": {
+      "wer": 0.9826,
+      "recall": 0.0802,
+      "best_pair": "l23->L0",
+      "samples": [
+        {
+          "id": "rep_01",
+          "ref": "The capital of France is Paris.",
+          "hyp": "the person who worsens in through the...",
+          "wer": 1.0,
+          "rec": 0.167
+        },
+        {
+          "id": "rep_02",
+          "ref": "There are three hundred sixty-six days in a leap year.",
+          "hyp": "water",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_03",
+          "ref": "Mixing blue and yellow gives you green.",
+          "hyp": "and SAP.",
+          "wer": 0.857,
+          "rec": 0.143
+        },
+        {
+          "id": "rep_04",
+          "ref": "The largest ocean on Earth is the Pacific Ocean.",
+          "hyp": "the person's we thought this is the pause.",
+          "wer": 0.778,
+          "rec": 0.333
+        },
+        {
+          "id": "rep_05",
+          "ref": "Congratulations on your well-deserved promotion!",
+          "hyp": "and",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_06",
+          "ref": "I am sorry to hear you are feeling overwhelmed today.",
+          "hyp": "Thank you for watching.",
+          "wer": 0.9,
+          "rec": 0.1
+        }
+      ]
+    },
+    "shuffled_ctrl": {
+      "wer": 0.9876,
+      "recall": 0.0239,
+      "best_pair": "l23->L0",
+      "samples": [
+        {
+          "id": "rep_01",
+          "ref": "The capital of France is Paris.",
+          "hyp": "Yee-ee.",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_02",
+          "ref": "There are three hundred sixty-six days in a leap year.",
+          "hyp": "These are all...",
+          "wer": 0.909,
+          "rec": 0.091
+        },
+        {
+          "id": "rep_03",
+          "ref": "Mixing blue and yellow gives you green.",
+          "hyp": "I owe I call Boar the Ruhr.",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_04",
+          "ref": "The largest ocean on Earth is the Pacific Ocean.",
+          "hyp": "And they...",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_05",
+          "ref": "Congratulations on your well-deserved promotion!",
+          "hyp": "good you how I",
+          "wer": 1.0,
+          "rec": 0.0
+        },
+        {
+          "id": "rep_06",
+          "ref": "I am sorry to hear you are feeling overwhelmed today.",
+          "hyp": "bit.",
+          "wer": 1.0,
+          "rec": 0.0
+        }
+      ]
+    }
+  }
+}
