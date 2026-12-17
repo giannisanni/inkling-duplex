@@ -39,8 +39,8 @@ TONE_MAP = {
     "thinking": "thinking",
     "calm": "thinking",
     "emphasis": "excited",
-    "default": "thinking",
-    "auto": "thinking",
+    "default": "normal",
+    "auto": "normal",
 }
 
 

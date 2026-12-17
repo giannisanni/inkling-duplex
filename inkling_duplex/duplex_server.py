@@ -399,6 +399,7 @@ class SensoryHub:
         loop: asyncio.AbstractEventLoop,
         out_q: asyncio.Queue,
         reply_text: str = "",
+        manifold_proj: bool = True,
     ) -> None:
         """Runs in worker thread: yields click-free 24 kHz PCM16 chunks onto out_q and aborts in <15ms on barge-in!"""
         t0 = time.perf_counter()
@@ -415,10 +416,13 @@ class SensoryHub:
                 if voice_port.startswith("caramel2_") and self.caramel2 is not None:
                     c_voice = "caramel-2-male" if "_male_" in voice_port else "caramel-2-female"
                     is_ros = voice_port.endswith("_rosetta") and self.caramel2.rosetta is not None
+                    c_steps = max(7, min(16, steps))
                     gen = (
-                        self.caramel2.stream_rosetta(l0, l18_g, l23_g, voice=c_voice, tone_style=tone_style, out_sr=24000)
+                        self.caramel2.stream_rosetta(
+                            l0, l18_g, l23_g, voice=c_voice, tone_style=tone_style, steps=c_steps, manifold_proj=manifold_proj, out_sr=24000
+                        )
                         if is_ros
-                        else self.caramel2.stream_text(reply_text, voice=c_voice, tone_style=tone_style, out_sr=24000)
+                        else self.caramel2.stream_text(reply_text, voice=c_voice, tone_style=tone_style, steps=c_steps, out_sr=24000)
                     )
                     for ch24 in gen:
                         if abort_evt.is_set():
@@ -593,7 +597,7 @@ async def api_status() -> JSONResponse:
                 + ([{"id": "p4b_pod_banter", "label": "Phase 4b Podcast Male - Banter (Spitballers 7kHz Lo-Fi)", "default_cfg": 2.3, "default_steps": 12}] if "p4b_pod_banter" in hub.podcast_refs else [])
                 + [{"id": "ar_vibevoice", "label": "Phase 3a-AR VibeVoice (Compare)", "default_cfg": 2.0, "default_steps": 12}]
             ),
-            "styles": ["auto", "default", "happy", "sad", "laughing", "whisper", "confused", "calm", "sarcastic", "emphasis"],
+            "styles": ["auto", "normal", "happy", "excited", "thinking", "serious", "shout", "default", "sad", "laughing", "whisper", "confused", "calm", "emphasis"],
             "samples": [{k: s[k] for k in ("id", "group", "label", "style")} for s in hub.sample_clips],
             "history_len": len(chat_history),
         }
@@ -721,6 +725,7 @@ async def ws_duplex(ws: WebSocket) -> None:
         cfg_scale = float(cfg.get("cfg_scale", 2.4))
         steps = int(cfg.get("steps", 12))
         use_history = bool(cfg.get("use_history", False))
+        manifold_proj = bool(cfg.get("manifold_proj", True))
 
         reader_task: asyncio.Task | None = None
         try:
@@ -883,6 +888,7 @@ async def ws_duplex(ws: WebSocket) -> None:
                     loop,
                     out_q,
                     part_text,
+                    manifold_proj,
                 )
                 synth_task = asyncio.create_task(synth_fut)
                 while True:

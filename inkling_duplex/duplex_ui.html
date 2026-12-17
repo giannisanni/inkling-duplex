@@ -199,7 +199,7 @@
       </div>
 
       <div class="field">
-        <label><span>Expresso ex04 Coda Tone</span><span>Pure L18/L23</span></label>
+        <label><span>Voice Delivery Tone (Caramel / ex04)</span><span>Hot-Swap</span></label>
         <select id="toneSel"></select>
       </div>
 
@@ -223,9 +223,15 @@
         <input id="pauseRange" type="range" min="500" max="2200" step="50" value="950" />
       </div>
 
-      <div class="field" style="margin-bottom:0;">
+      <div class="field" style="margin-bottom:8px;">
         <label style="cursor:pointer;justify-content:flex-start;gap:8px;">
           <input id="histChk" type="checkbox" checked /> Multi-turn suffix memory
+        </label>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label style="cursor:pointer;justify-content:flex-start;gap:8px;" title="Soft-attention projection onto Caramel-2's continuous embedding manifold (reduces breathiness & slurs)">
+          <input id="manifoldChk" type="checkbox" checked /> Rosetta manifold denoise (Caramel-2)
         </label>
       </div>
     </section>
@@ -622,6 +628,7 @@ function getTurnCfg(extra = {}) {
     cfg_scale: parseFloat($("cfgRange").value),
     steps: parseInt($("stepsRange").value, 10),
     use_history: $("histChk").checked,
+    manifold_proj: $("manifoldChk").checked,
     ...extra,
   };
 }
