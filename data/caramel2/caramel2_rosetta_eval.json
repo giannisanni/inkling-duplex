@@ -1,0 +1,449 @@
+{
+  "caramel2_rosetta_v2_zerotext": {
+    "corpus_wer": 0.0798,
+    "mean_wer": 0.0804,
+    "median_ttfa_ms": 73.6,
+    "errors": 26,
+    "words": 326,
+    "samples": [
+      {
+        "id": "em_EN_vUzdGClgdRQ_W000128",
+        "ref": "And this content element here basically says the original content that was here already, it goes here.",
+        "hyp": "And this content element here basically says the original content that was here already. It goes here.",
+        "wer": 0.0,
+        "ttfa_ms": 501.1
+      },
+      {
+        "id": "em_EN_vUKT2PfaweI_W000042",
+        "ref": "I think they got on the run. Oh, nevermind, they opened the door. Welcome back!",
+        "hyp": "I think they got on the run. Oh, never mind. They opened the door. Welcome back.",
+        "wer": 0.1333,
+        "ttfa_ms": 55.6
+      },
+      {
+        "id": "em_EN_vUKT2PfaweI_W000053",
+        "ref": "Well, let's just say that whenever we have family bonding time, he just really doesn't like our traditions. I see.",
+        "hyp": "Well, let's just say that whenever we have family bonding time, he just really doesn't like our traditions. I see.",
+        "wer": 0.0,
+        "ttfa_ms": 140.4
+      },
+      {
+        "id": "em_EN_vV0YSWaTJcU_W000009",
+        "ref": "On 30 September 2013 it broke ground on its permanent facility due to open late 2014",
+        "hyp": "On 3 September, and even when there, it broke ground on its permanent facility due to open late two year.",
+        "wer": 0.4375,
+        "ttfa_ms": 56.3
+      },
+      {
+        "id": "em_EN_vV0YSWaTJcU_W000092",
+        "ref": "Bombardier sold the C series for $4 million on average per plane less than what it costs to make",
+        "hyp": "The lambda sold the C-series for $1.00 million on average per plane less than what it costs to make.",
+        "wer": 0.2105,
+        "ttfa_ms": 130.2
+      },
+      {
+        "id": "em_EN_vV7cSWqXnT0_W000055",
+        "ref": "They might be around our perimeter. We're not sure, but check it out.",
+        "hyp": "They might be around our perimeter. We're not sure, but check it out.",
+        "wer": 0.0,
+        "ttfa_ms": 57.0
+      },
+      {
+        "id": "em_EN_vVimuA4apTk_W000093",
+        "ref": "Gathering wild berries, mushrooms, flowers, medicinal plants, hazelnuts and other natural products not under nature protection",
+        "hyp": "Gattering, wild berries, mushrooms, flowers, medicinal plants, hazelut, and other natural products, not under nature protection.",
+        "wer": 0.125,
+        "ttfa_ms": 120.3
+      },
+      {
+        "id": "em_EN_vVimuA4apTk_W000150",
+        "ref": "In almost all cases, the walker has no right to be there",
+        "hyp": "In almost all cases, the walker has no right to be there.",
+        "wer": 0.0,
+        "ttfa_ms": 118.0
+      },
+      {
+        "id": "em_EN_vVJzzslpfvY_W000062",
+        "ref": "It consists of technologies from seven companies, which Chevron is evaluating for large-scale use",
+        "hyp": "It consists of technologies from seven companies, which Chevron is evaluating for large-scale use.",
+        "wer": 0.0,
+        "ttfa_ms": 67.7
+      },
+      {
+        "id": "em_EN_vZNUnYMsme8_W000014",
+        "ref": "from an openly lesbian professional photographer in the Victorian era whose history was actively erased later in her life.",
+        "hyp": "From an openly lesbian and professional photographer in the Victorin era whose history was actively erased later in her life.",
+        "wer": 0.1053,
+        "ttfa_ms": 82.5
+      },
+      {
+        "id": "em_EN_vbpiOdba9SQ_W000021",
+        "ref": "We didn't want to do something extremely technical because we want to wanted also to explain.",
+        "hyp": "We didn't want to do something extremely technical because we want to also to explain.",
+        "wer": 0.0588,
+        "ttfa_ms": 59.2
+      },
+      {
+        "id": "em_EN_vbAORgCqUey_W000040",
+        "ref": "Don't you worry about no hospital. We can fix you up fine right here.",
+        "hyp": "Don't you worry about no hospital. We can fix you up fine right here.",
+        "wer": 0.0,
+        "ttfa_ms": 74.7
+      },
+      {
+        "id": "em_EN_vca7YejOtgg_W000096",
+        "ref": "No, no, no, it isn't. It's infinitely easier if you are working for yourself.",
+        "hyp": "No, no, no, it isn't. It's infinitely easier if you are working for yourself.",
+        "wer": 0.0,
+        "ttfa_ms": 74.1
+      },
+      {
+        "id": "em_EN_viq0E5i20vE_W000016",
+        "ref": "The yield of essential oil is influenced by the growing conditions and extraction process, with supercritical extraction being more efficient",
+        "hyp": "The yield of essential oil is influenced by the growing conditions and extraction process, with supercritical extraction being more efficient.",
+        "wer": 0.0,
+        "ttfa_ms": 73.5
+      },
+      {
+        "id": "em_EN_virZZ8TBvrE_W000010",
+        "ref": "However, the changes varied by sector, with some portions of the space industry growing while others contracted",
+        "hyp": "However, the changes buried by sector with some portions of the space industry growing, while others intracted.",
+        "wer": 0.1176,
+        "ttfa_ms": 73.9
+      },
+      {
+        "id": "em_EN_viEOxU8QnAy_W000049",
+        "ref": "List of founding members of National Academy of Engineering",
+        "hyp": "list of founding members of National Anatomy of Engineering.",
+        "wer": 0.1111,
+        "ttfa_ms": 55.9
+      },
+      {
+        "id": "em_EN_vicCj5YMctQ_W000035",
+        "ref": "You are leaving our campuses with more than just a piece of paper. You have new skills.",
+        "hyp": "You are leaving our campus uses with more than just a piece of paper. You have new skills.",
+        "wer": 0.1176,
+        "ttfa_ms": 56.5
+      },
+      {
+        "id": "em_EN_vkSUetfJj6u_W000078",
+        "ref": "I mean, I did notice these giant flimsy broken windows. Just a thought.",
+        "hyp": "I mean, I did notice these giant flimmy broken windows. Just a thought.",
+        "wer": 0.0769,
+        "ttfa_ms": 73.6
+      },
+      {
+        "id": "em_EN_vkSUetfJj6u_W000171",
+        "ref": "Wow. Um, still processing, obviously. That's wow. A lot. It's a lot.",
+        "hyp": "Wow, still processing. Obviously that's wow, a lot, it's a lot.",
+        "wer": 0.0714,
+        "ttfa_ms": 55.8
+      },
+      {
+        "id": "em_EN_vkTXI4O1cqQ_W000069",
+        "ref": "I'm off to the side. Alright, so here's a press release from the town. Um, we sent them a press release.",
+        "hyp": "I'm off to the side. Alright, so here's a press release from the town. We sent them a press release",
+        "wer": 0.0435,
+        "ttfa_ms": 117.7
+      }
+    ]
+  },
+  "caramel2_rosetta_crossclip_ctrl": {
+    "corpus_wer": 1.1012,
+    "mean_wer": 1.1335,
+    "median_ttfa_ms": 72.7,
+    "errors": 359,
+    "words": 326,
+    "samples": [
+      {
+        "id": "em_EN_vUzdGClgdRQ_W000128",
+        "ref": "And this content element here basically says the original content that was here already, it goes here.",
+        "hyp": "I think they got on the run. Oh, never mind. They opened the door. Welcome back.",
+        "wer": 1.0,
+        "ttfa_ms": 122.8
+      },
+      {
+        "id": "em_EN_vUKT2PfaweI_W000042",
+        "ref": "I think they got on the run. Oh, nevermind, they opened the door. Welcome back!",
+        "hyp": "Well, let's just say that whenever we have family bonding time, he just really doesn't like our traditions. I see.",
+        "wer": 1.4667,
+        "ttfa_ms": 139.1
+      },
+      {
+        "id": "em_EN_vUKT2PfaweI_W000053",
+        "ref": "Well, let's just say that whenever we have family bonding time, he just really doesn't like our traditions. I see.",
+        "hyp": "On 3 September, and even when there, it broke ground on its permanent facility due to open late two year.",
+        "wer": 1.0,
+        "ttfa_ms": 57.5
+      },
+      {
+        "id": "em_EN_vV0YSWaTJcU_W000009",
+        "ref": "On 30 September 2013 it broke ground on its permanent facility due to open late 2014",
+        "hyp": "The lambda sold the C-series for $1.00 million on average per plane less than what it costs to make.",
+        "wer": 1.25,
+        "ttfa_ms": 119.0
+      },
+      {
+        "id": "em_EN_vV0YSWaTJcU_W000092",
+        "ref": "Bombardier sold the C series for $4 million on average per plane less than what it costs to make",
+        "hyp": "They might be around our perimeter. We're not sure, but check it out.",
+        "wer": 0.9474,
+        "ttfa_ms": 72.3
+      },
+      {
+        "id": "em_EN_vV7cSWqXnT0_W000055",
+        "ref": "They might be around our perimeter. We're not sure, but check it out.",
+        "hyp": "Gattering, wild berries, mushrooms, flowers, medicinal plants, hazelut, and other natural products, not under nature protection.",
+        "wer": 1.1429,
+        "ttfa_ms": 119.2
+      },
+      {
+        "id": "em_EN_vVimuA4apTk_W000093",
+        "ref": "Gathering wild berries, mushrooms, flowers, medicinal plants, hazelnuts and other natural products not under nature protection",
+        "hyp": "In almost all cases, the walker has no right to be there.",
+        "wer": 1.0,
+        "ttfa_ms": 118.4
+      },
+      {
+        "id": "em_EN_vVimuA4apTk_W000150",
+        "ref": "In almost all cases, the walker has no right to be there",
+        "hyp": "It consists of technologies from seven companies, which Chevron is evaluating for large-scale use.",
+        "wer": 1.25,
+        "ttfa_ms": 57.0
+      },
+      {
+        "id": "em_EN_vVJzzslpfvY_W000062",
+        "ref": "It consists of technologies from seven companies, which Chevron is evaluating for large-scale use",
+        "hyp": "From an openly lesbian and professional photographer in the Victorin era whose history was actively erased later in her life.",
+        "wer": 1.3333,
+        "ttfa_ms": 57.1
+      },
+      {
+        "id": "em_EN_vZNUnYMsme8_W000014",
+        "ref": "from an openly lesbian professional photographer in the Victorian era whose history was actively erased later in her life.",
+        "hyp": "We didn't want to do something extremely technical because we want to also to explain.",
+        "wer": 1.0,
+        "ttfa_ms": 56.5
+      },
+      {
+        "id": "em_EN_vbpiOdba9SQ_W000021",
+        "ref": "We didn't want to do something extremely technical because we want to wanted also to explain.",
+        "hyp": "Don't you worry about no hospital. We can fix you up fine right here.",
+        "wer": 0.9412,
+        "ttfa_ms": 79.1
+      },
+      {
+        "id": "em_EN_vbAORgCqUey_W000040",
+        "ref": "Don't you worry about no hospital. We can fix you up fine right here.",
+        "hyp": "No, no, no, it isn't. It's infinitely easier if you are working for yourself.",
+        "wer": 1.0,
+        "ttfa_ms": 56.7
+      },
+      {
+        "id": "em_EN_vca7YejOtgg_W000096",
+        "ref": "No, no, no, it isn't. It's infinitely easier if you are working for yourself.",
+        "hyp": "The yield of essential oil is influenced by the growing conditions and extraction process, with supercritical extraction being more efficient.",
+        "wer": 1.25,
+        "ttfa_ms": 73.5
+      },
+      {
+        "id": "em_EN_viq0E5i20vE_W000016",
+        "ref": "The yield of essential oil is influenced by the growing conditions and extraction process, with supercritical extraction being more efficient",
+        "hyp": "However, the changes buried by sector with some portions of the space industry growing, while others intracted.",
+        "wer": 0.95,
+        "ttfa_ms": 69.4
+      },
+      {
+        "id": "em_EN_virZZ8TBvrE_W000010",
+        "ref": "However, the changes varied by sector, with some portions of the space industry growing while others contracted",
+        "hyp": "list of founding members of National Anatomy of Engineering.",
+        "wer": 0.9412,
+        "ttfa_ms": 55.7
+      },
+      {
+        "id": "em_EN_viEOxU8QnAy_W000049",
+        "ref": "List of founding members of National Academy of Engineering",
+        "hyp": "You are leaving our campus uses with more than just a piece of paper. You have new skills.",
+        "wer": 1.8889,
+        "ttfa_ms": 72.7
+      },
+      {
+        "id": "em_EN_vicCj5YMctQ_W000035",
+        "ref": "You are leaving our campuses with more than just a piece of paper. You have new skills.",
+        "hyp": "I mean, I did notice these giant flimmy broken windows. Just a thought.",
+        "wer": 1.0,
+        "ttfa_ms": 76.5
+      },
+      {
+        "id": "em_EN_vkSUetfJj6u_W000078",
+        "ref": "I mean, I did notice these giant flimsy broken windows. Just a thought.",
+        "hyp": "Wow, still processing. Obviously that's wow, a lot, it's a lot.",
+        "wer": 0.9231,
+        "ttfa_ms": 67.0
+      },
+      {
+        "id": "em_EN_vkSUetfJj6u_W000171",
+        "ref": "Wow. Um, still processing, obviously. That's wow. A lot. It's a lot.",
+        "hyp": "I'm off to the side. Alright, so here's a press release from the town. We sent them a press release",
+        "wer": 1.4286,
+        "ttfa_ms": 119.8
+      },
+      {
+        "id": "em_EN_vkTXI4O1cqQ_W000069",
+        "ref": "I'm off to the side. Alright, so here's a press release from the town. Um, we sent them a press release.",
+        "hyp": "And this content element here basically says the original content that was here already. It goes here.",
+        "wer": 0.9565,
+        "ttfa_ms": 130.5
+      }
+    ]
+  },
+  "caramel2_direct_text": {
+    "corpus_wer": 0.0521,
+    "mean_wer": 0.051,
+    "median_ttfa_ms": 53.9,
+    "errors": 17,
+    "words": 326,
+    "samples": [
+      {
+        "id": "em_EN_vUzdGClgdRQ_W000128",
+        "ref": "And this content element here basically says the original content that was here already, it goes here.",
+        "hyp": "And this content element here basically says the original content that was here already. It goes here.",
+        "wer": 0.0,
+        "ttfa_ms": 54.8
+      },
+      {
+        "id": "em_EN_vUKT2PfaweI_W000042",
+        "ref": "I think they got on the run. Oh, nevermind, they opened the door. Welcome back!",
+        "hyp": "I think they got on the run. Oh, never mind. They opened the door. Welcome back.",
+        "wer": 0.1333,
+        "ttfa_ms": 53.9
+      },
+      {
+        "id": "em_EN_vUKT2PfaweI_W000053",
+        "ref": "Well, let's just say that whenever we have family bonding time, he just really doesn't like our traditions. I see.",
+        "hyp": "Well, let's just say that whenever we have family bonding time, he just really doesn't like our traditions. I see.",
+        "wer": 0.0,
+        "ttfa_ms": 117.2
+      },
+      {
+        "id": "em_EN_vV0YSWaTJcU_W000009",
+        "ref": "On 30 September 2013 it broke ground on its permanent facility due to open late 2014",
+        "hyp": "On 3 September, no. 3. It broke ground on its permanent facility due to open late 24.",
+        "wer": 0.25,
+        "ttfa_ms": 54.4
+      },
+      {
+        "id": "em_EN_vV0YSWaTJcU_W000092",
+        "ref": "Bombardier sold the C series for $4 million on average per plane less than what it costs to make",
+        "hyp": "On Bardier sold the C-series for $4 million on average per plane less than what it cost to make.",
+        "wer": 0.1579,
+        "ttfa_ms": 116.0
+      },
+      {
+        "id": "em_EN_vV7cSWqXnT0_W000055",
+        "ref": "They might be around our perimeter. We're not sure, but check it out.",
+        "hyp": "They might be around our perimeter. We're not sure, but check it out.",
+        "wer": 0.0,
+        "ttfa_ms": 53.7
+      },
+      {
+        "id": "em_EN_vVimuA4apTk_W000093",
+        "ref": "Gathering wild berries, mushrooms, flowers, medicinal plants, hazelnuts and other natural products not under nature protection",
+        "hyp": "Gathering wild berries, mushrooms, flowers, medicinal plants, hazelnuts, and other natural products, not under nature protection",
+        "wer": 0.0,
+        "ttfa_ms": 116.5
+      },
+      {
+        "id": "em_EN_vVimuA4apTk_W000150",
+        "ref": "In almost all cases, the walker has no right to be there",
+        "hyp": "In almost all cases, the walker has no right to be there.",
+        "wer": 0.0,
+        "ttfa_ms": 115.6
+      },
+      {
+        "id": "em_EN_vVJzzslpfvY_W000062",
+        "ref": "It consists of technologies from seven companies, which Chevron is evaluating for large-scale use",
+        "hyp": "It consists of technologies from seven companies which Chevron is evaluating for large-scale use.",
+        "wer": 0.0,
+        "ttfa_ms": 53.7
+      },
+      {
+        "id": "em_EN_vZNUnYMsme8_W000014",
+        "ref": "from an openly lesbian professional photographer in the Victorian era whose history was actively erased later in her life.",
+        "hyp": "David from an openly lesbian professional photographer in the Victorian era whose history was actively erased later in her life.",
+        "wer": 0.0526,
+        "ttfa_ms": 53.7
+      },
+      {
+        "id": "em_EN_vbpiOdba9SQ_W000021",
+        "ref": "We didn't want to do something extremely technical because we want to wanted also to explain.",
+        "hyp": "We didn't want to do something extremely technical because we want to want it also to explain.",
+        "wer": 0.1176,
+        "ttfa_ms": 53.7
+      },
+      {
+        "id": "em_EN_vbAORgCqUey_W000040",
+        "ref": "Don't you worry about no hospital. We can fix you up fine right here.",
+        "hyp": "Don't you worry about no hospital, we can fix you up fine right here.",
+        "wer": 0.0,
+        "ttfa_ms": 53.8
+      },
+      {
+        "id": "em_EN_vca7YejOtgg_W000096",
+        "ref": "No, no, no, it isn't. It's infinitely easier if you are working for yourself.",
+        "hyp": "No, no, no, no, it isn't. It's infinitely easier if you are working for yourself.",
+        "wer": 0.0625,
+        "ttfa_ms": 53.6
+      },
+      {
+        "id": "em_EN_viq0E5i20vE_W000016",
+        "ref": "The yield of essential oil is influenced by the growing conditions and extraction process, with supercritical extraction being more efficient",
+        "hyp": "The yield of essential oil is influenced by the growing conditions and extraction process, with supercritical extraction being more efficient.",
+        "wer": 0.0,
+        "ttfa_ms": 53.9
+      },
+      {
+        "id": "em_EN_virZZ8TBvrE_W000010",
+        "ref": "However, the changes varied by sector, with some portions of the space industry growing while others contracted",
+        "hyp": "However, the changes derried by sector with some portions of the space industry growing while others contracted.",
+        "wer": 0.0588,
+        "ttfa_ms": 57.4
+      },
+      {
+        "id": "em_EN_viEOxU8QnAy_W000049",
+        "ref": "List of founding members of National Academy of Engineering",
+        "hyp": "List of founding members of National Academy of Engineering.",
+        "wer": 0.0,
+        "ttfa_ms": 53.3
+      },
+      {
+        "id": "em_EN_vicCj5YMctQ_W000035",
+        "ref": "You are leaving our campuses with more than just a piece of paper. You have new skills.",
+        "hyp": "You are leaving our campuses with more than just a piece of paper. You have new skills.",
+        "wer": 0.0,
+        "ttfa_ms": 53.6
+      },
+      {
+        "id": "em_EN_vkSUetfJj6u_W000078",
+        "ref": "I mean, I did notice these giant flimsy broken windows. Just a thought.",
+        "hyp": "I mean, I did notice these giant flimsy broken windows. Just a thought.",
+        "wer": 0.0,
+        "ttfa_ms": 53.8
+      },
+      {
+        "id": "em_EN_vkSUetfJj6u_W000171",
+        "ref": "Wow. Um, still processing, obviously. That's wow. A lot. It's a lot.",
+        "hyp": "Wow, still processing, obviously. It's wow, a lot, it's a lot.",
+        "wer": 0.1429,
+        "ttfa_ms": 58.6
+      },
+      {
+        "id": "em_EN_vkTXI4O1cqQ_W000069",
+        "ref": "I'm off to the side. Alright, so here's a press release from the town. Um, we sent them a press release.",
+        "hyp": "I'm off to the side. Alright, so here's a press release from the town. We sent them a press release",
+        "wer": 0.0435,
+        "ttfa_ms": 120.7
+      }
+    ]
+  }
+}

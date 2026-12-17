@@ -36,6 +36,7 @@ from transformers import (
     VibeVoiceAcousticTokenizerModel,
 )
 
+from .caramel_engine import Caramel2DualEngine
 from .fish15_engine import Fish15Engine
 from .phase1_extract_audio import SR, WAVLM_ID, WHISPER_ID
 from .phase2c_prep_vibevoice import VV_ID
@@ -274,6 +275,18 @@ class SensoryHub:
             except Exception as e:
                 print(f"[WARN] Could not load Fish15Engine: {e}", flush=True)
 
+        # 6. Caramel-2 Dual-Mode Streaming Port (53 ms TTFA, 48 kHz -> 24 kHz, Direct + Zero-Text Rosetta v2!)
+        self.caramel2: Caramel2DualEngine | None = None
+        c_dir = ROOT / "data" / "caramel2"
+        if (c_dir / "model.safetensors").exists():
+            try:
+                c_ros = c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v2.pt"
+                self.caramel2 = Caramel2DualEngine(
+                    c_dir, rosetta_ckpt=c_ros if c_ros.exists() else None, device=str(self.device), graphs=True
+                )
+            except Exception as e:
+                print(f"[WARN] Could not load Caramel2DualEngine: {e}", flush=True)
+
         self.sample_clips = self._discover_samples()
         vram_gb = torch.cuda.memory_allocated(self.device) / (1024**3)
         print(
@@ -399,7 +412,23 @@ class SensoryHub:
                 l18_g = l18.to(device=self.device, dtype=torch.float32)
                 l23_g = l23.to(device=self.device, dtype=torch.float32)
 
-                if voice_port in ("fish15_direct", "fish15_rosetta") and self.fish15 is not None:
+                if voice_port.startswith("caramel2_") and self.caramel2 is not None:
+                    c_voice = "caramel-2-male" if "_male_" in voice_port else "caramel-2-female"
+                    is_ros = voice_port.endswith("_rosetta") and self.caramel2.rosetta is not None
+                    gen = (
+                        self.caramel2.stream_rosetta(l0, l18_g, l23_g, voice=c_voice, tone_style=tone_style, out_sr=24000)
+                        if is_ros
+                        else self.caramel2.stream_text(reply_text, voice=c_voice, tone_style=tone_style, out_sr=24000)
+                    )
+                    for ch24 in gen:
+                        if abort_evt.is_set():
+                            aborted = True
+                            break
+                        if ttfa_ms == 0.0:
+                            ttfa_ms = (time.perf_counter() - t0) * 1000.0
+                        total_samples += len(ch24)
+                        loop.call_soon_threadsafe(out_q.put_nowait, ("audio", float_to_pcm16_bytes(ch24)))
+                elif voice_port in ("fish15_direct", "fish15_rosetta") and self.fish15 is not None:
                     use_ref = "jenny" if "jenny" in self.fish15.voice_refs else None
                     if voice_port == "fish15_rosetta" and self.fish15.rosetta is not None:
                         wav24, _ = self.fish15.synthesize_rosetta(l18_g, l23_g, l0=l0, voice_ref=use_ref, out_sr=24000)
@@ -549,7 +578,11 @@ async def api_status() -> JSONResponse:
             "brain_model": brain_model,
             "ears_meta": hub.ears_meta,
             "voice_ports": (
-                ([{"id": "p4b_jenny", "label": "Phase 4b Jenny (Zero-Text Default - 3.9% norm WER, 177ms TTFA)", "default_cfg": 2.4, "default_steps": 12}] if hub.jenny_talker is not None else [])
+                ([{"id": "caramel2_female_rosetta", "label": "Caramel-2 Female Rosetta Stone (ZERO-TEXT 53ms TTFA, 48kHz!)", "default_cfg": 2.4, "default_steps": 12}] if (hub.caramel2 is not None and hub.caramel2.rosetta is not None) else [])
+                + ([{"id": "caramel2_male_rosetta", "label": "Caramel-2 Male Rosetta Stone (ZERO-TEXT 53ms TTFA, 48kHz!)", "default_cfg": 2.4, "default_steps": 12}] if (hub.caramel2 is not None and hub.caramel2.rosetta is not None) else [])
+                + ([{"id": "caramel2_female_direct", "label": "Caramel-2 Female Direct (53ms TTFA Streaming, 48kHz)", "default_cfg": 2.4, "default_steps": 12}] if hub.caramel2 is not None else [])
+                + ([{"id": "caramel2_male_direct", "label": "Caramel-2 Male Direct (53ms TTFA Streaming, 48kHz)", "default_cfg": 2.4, "default_steps": 12}] if hub.caramel2 is not None else [])
+                + ([{"id": "p4b_jenny", "label": "Phase 4b Jenny (Zero-Text Default - 3.9% norm WER, 177ms TTFA)", "default_cfg": 2.4, "default_steps": 12}] if hub.jenny_talker is not None else [])
                 + ([{"id": "fish15_direct", "label": "Fish Speech 1.5 Direct (5.5% WER, 720k-hr Pretrained Voice)", "default_cfg": 2.4, "default_steps": 12}] if hub.fish15 is not None else [])
                 + ([{"id": "fish15_rosetta", "label": "Fish Speech 1.5 Rosetta Stone (ZERO-TEXT L18/L23 -> Fish 1.5!)", "default_cfg": 2.4, "default_steps": 12}] if (hub.fish15 is not None and hub.fish15.rosetta is not None) else [])
                 + ([{"id": "p4b_dailytalk_f", "label": "Phase 4b DailyTalk Female (HD 24kHz Casual Conversational)", "default_cfg": 2.3, "default_steps": 12}] if "p4b_dailytalk_f" in hub.podcast_refs else [])
