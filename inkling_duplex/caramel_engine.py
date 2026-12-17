@@ -39,8 +39,8 @@ TONE_MAP = {
     "thinking": "thinking",
     "calm": "thinking",
     "emphasis": "excited",
-    "default": "normal",
-    "auto": "normal",
+    "default": "thinking",
+    "auto": "thinking",
 }
 
 
@@ -95,6 +95,10 @@ class Caramel2DualEngine:
                 f"dur_acc={100*ck.get('val_dur_acc', 0):.1f}%)",
                 flush=True,
             )
+
+        # Cache normalized Caramel-2 embedding manifold for continuous soft-attention denoising
+        self._emb_raw = self.eng.model.base_lm.embed_tokens.weight.detach()  # [73448, 2048] bf16
+        self._emb_unit = F.normalize(self._emb_raw.float(), dim=-1).to(torch.bfloat16)
 
         print(f"[Caramel2] Ready in {time.time()-t0:.2f}s (sr={self.sr} Hz)", flush=True)
 
@@ -166,21 +170,42 @@ class Caramel2DualEngine:
         return resample_poly(wav48, out_sr, self.sr).astype(np.float32)
 
     @torch.inference_mode()
+    def _stream_steps(self, text: str, voice: str, seed: int, style: str, steps: int = 10) -> Iterator[np.ndarray]:
+        """Same as CaramelEngine.stream() but with configurable studio ODE steps (default 10 vs 7 preview)."""
+        state = {}
+        pending = []
+        for patch in self.eng._patches(text, voice, seed, steps, style, "cosine125_180"):
+            pending.append(patch)
+            if len(pending) == 2:
+                yield self.eng.vocoder.decode(torch.cat(pending, dim=1), state)
+                pending.clear()
+        if pending:
+            yield self.eng.vocoder.decode(pending[0], state)
+
+    @torch.inference_mode()
+    def _project_to_manifold(self, cont_embeds: torch.Tensor, tau: float = 35.0) -> torch.Tensor:
+        """Continuous soft-attention projection onto Caramel-2's embedding manifold (removes off-manifold breathiness)."""
+        u = F.normalize(cont_embeds.float(), dim=-1).to(torch.bfloat16)  # [1, T, 2048]
+        sims = torch.matmul(u, self._emb_unit.T).float() * tau  # [1, T, 73448]
+        w = torch.softmax(sims, dim=-1).to(torch.bfloat16)
+        return torch.matmul(w, self._emb_raw)  # [1, T, 2048] continuous convex combination!
+
+    @torch.inference_mode()
     def stream_text(
         self,
         text: str,
         voice: str = "caramel-2-female",
-        tone_style: str = "normal",
+        tone_style: str = "thinking",
         seed: int = 697,
+        steps: int = 10,
         out_sr: int = 24000,
     ) -> Iterator[np.ndarray]:
-        style = TONE_MAP.get(tone_style, "normal")
-        # Strip emojis and add gentle trailing pause so endings don't rush
+        style = TONE_MAP.get(tone_style, "thinking")
         clean = re.sub(r"[^\x20-\x7E]+", " ", text).strip()
         if not clean:
             return
         self._pending_rosetta = None
-        for ch48 in self.eng.stream(clean, voice=voice, seed=seed, style=style):
+        for ch48 in self._stream_steps(clean, voice=voice, seed=seed, style=style, steps=steps):
             yield self._to_out_sr(ch48, out_sr)
 
     @torch.inference_mode()
@@ -190,12 +215,14 @@ class Caramel2DualEngine:
         l18: torch.Tensor,
         l23: torch.Tensor,
         voice: str = "caramel-2-female",
-        tone_style: str = "normal",
+        tone_style: str = "thinking",
         seed: int = 697,
+        steps: int = 10,
+        manifold_proj: bool = True,
         out_sr: int = 24000,
     ) -> Iterator[np.ndarray]:
         assert self.rosetta is not None, "CaramelRosettaParallelV2 checkpoint not loaded!"
-        style = TONE_MAP.get(tone_style, "normal")
+        style = TONE_MAP.get(tone_style, "thinking")
         a0 = l0.to(device=self.device, dtype=torch.float32)
         a18 = l18.to(device=self.device, dtype=torch.float32)
         a23 = l23.to(device=self.device, dtype=torch.float32)
@@ -204,6 +231,8 @@ class Caramel2DualEngine:
 
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             cont_embeds = self.rosetta.translate(a0, a18, a23)  # [1, T_caramel, 2048]
+            if manifold_proj:
+                cont_embeds = self._project_to_manifold(cont_embeds, tau=35.0)
         self._pending_rosetta = cont_embeds
-        for ch48 in self.eng.stream("__rosetta__", voice=voice, seed=seed, style=style):
+        for ch48 in self._stream_steps("__rosetta__", voice=voice, seed=seed, style=style, steps=steps):
             yield self._to_out_sr(ch48, out_sr)
