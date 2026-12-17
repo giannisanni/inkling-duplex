@@ -36,6 +36,7 @@ from transformers import (
     VibeVoiceAcousticTokenizerModel,
 )
 
+from .fish15_engine import Fish15Engine
 from .phase1_extract_audio import SR, WAVLM_ID, WHISPER_ID
 from .phase2c_prep_vibevoice import VV_ID
 from .phase3a_ar_train import CausalARVibeVoiceTalker
@@ -170,7 +171,10 @@ class SensoryHub:
         self.wl_fe = AutoFeatureExtractor.from_pretrained(WAVLM_ID)
         self.wl_mod = AutoModel.from_pretrained(WAVLM_ID, dtype=torch.bfloat16).to(self.device).eval()
 
-        ears_ckpt = torch.load(str(ROOT / "data" / "phase3b" / "ckpts" / "best_ears_3b.pt"), map_location="cpu", weights_only=False)
+        p3c_ears_p = ROOT / "data" / "phase3c" / "ckpts" / "best_ears_3c.pt"
+        p3b_ears_p = ROOT / "data" / "phase3b" / "ckpts" / "best_ears_3b.pt"
+        ears_path = p3c_ears_p if p3c_ears_p.exists() else p3b_ears_p
+        ears_ckpt = torch.load(str(ears_path), map_location="cpu", weights_only=False)
         self.ears = LocalCausalL5Transducer125Hz(
             mu_l0=ears_ckpt["mu_l0"],
             mu_l5=ears_ckpt["mu_l5"],
@@ -180,10 +184,12 @@ class SensoryHub:
         ).to(self.device).eval()
         self.ears.load_state_dict(ears_ckpt["model"])
         self.ears_meta = {
+            "version": "phase3c" if ears_path == p3c_ears_p else "phase3b",
             "epoch": ears_ckpt["epoch"],
             "val_l5_ccos": round(float(ears_ckpt["val_l5_ccos"]), 4),
             "val_lex_acc": round(100.0 * float(ears_ckpt["val_lex_acc"]), 1),
         }
+        print(f"Loaded Ears ({self.ears_meta['version']}): {self.ears_meta}", flush=True)
 
         # 2. Inkling frozen L0 embedding table
         self.emb_table = torch.load(str(ROOT / "data" / "phase2b" / "inkling_embed_tokens.pt"), map_location="cpu", weights_only=False)
@@ -255,6 +261,18 @@ class SensoryHub:
         self.ar_vv_talker = CausalARVibeVoiceTalker().to(self.device).eval()
         self.ar_vv_talker.load_state_dict(ar_ckpt["state_dict"])
         self.vv_dec = VibeVoiceAcousticTokenizerModel.from_pretrained(VV_ID).to(self.device).eval()
+
+        # 5. Fish Speech 1.5 Dual-Mode Port (Direct 5.5% WER TTS + Zero-Text Rosetta Stone Adapter!)
+        self.fish15: Fish15Engine | None = None
+        fish_dir = ROOT / "data" / "fish15"
+        if (fish_dir / "model.pth").exists():
+            try:
+                rosetta_v2 = fish_dir / "rosetta_ckpts" / "best_fish_rosetta_v2.pt"
+                rosetta_v1 = fish_dir / "rosetta_ckpts" / "best_fish_rosetta.pt"
+                rosetta_p = rosetta_v2 if rosetta_v2.exists() else (rosetta_v1 if rosetta_v1.exists() else None)
+                self.fish15 = Fish15Engine(fish_dir, rosetta_ckpt=rosetta_p, device=str(self.device))
+            except Exception as e:
+                print(f"[WARN] Could not load Fish15Engine: {e}", flush=True)
 
         self.sample_clips = self._discover_samples()
         vram_gb = torch.cuda.memory_allocated(self.device) / (1024**3)
@@ -367,6 +385,7 @@ class SensoryHub:
         abort_evt: threading.Event,
         loop: asyncio.AbstractEventLoop,
         out_q: asyncio.Queue,
+        reply_text: str = "",
     ) -> None:
         """Runs in worker thread: yields click-free 24 kHz PCM16 chunks onto out_q and aborts in <15ms on barge-in!"""
         t0 = time.perf_counter()
@@ -380,7 +399,25 @@ class SensoryHub:
                 l18_g = l18.to(device=self.device, dtype=torch.float32)
                 l23_g = l23.to(device=self.device, dtype=torch.float32)
 
-                if voice_port == "ar_vibevoice":
+                if voice_port in ("fish15_direct", "fish15_rosetta") and self.fish15 is not None:
+                    use_ref = "jenny" if "jenny" in self.fish15.voice_refs else None
+                    if voice_port == "fish15_rosetta" and self.fish15.rosetta is not None:
+                        wav24, _ = self.fish15.synthesize_rosetta(l18_g, l23_g, l0=l0, voice_ref=use_ref, out_sr=24000)
+                    else:
+                        wav24, _ = self.fish15.synthesize_text(reply_text, voice_ref=use_ref, out_sr=24000)
+                    if not abort_evt.is_set():
+                        ttfa_ms = (time.perf_counter() - t0) * 1000.0
+                        total_samples = len(wav24)
+                        # Stream in 256 ms chunks so barge-in can still abort playback cleanly
+                        step_n = 6144
+                        for off in range(0, len(wav24), step_n):
+                            if abort_evt.is_set():
+                                aborted = True
+                                break
+                            loop.call_soon_threadsafe(out_q.put_nowait, ("audio", float_to_pcm16_bytes(wav24[off : off + step_n])))
+                    else:
+                        aborted = True
+                elif voice_port == "ar_vibevoice":
                     pref = self.spk_refs_vv["expresso_ex04"] if "expresso_ex04" in self.spk_refs_vv else next(iter(self.spk_refs_vv.values()))
                     with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                         x_hat, _ = self.ar_vv_talker.synthesize(
@@ -512,7 +549,9 @@ async def api_status() -> JSONResponse:
             "brain_model": brain_model,
             "ears_meta": hub.ears_meta,
             "voice_ports": (
-                ([{"id": "p4b_jenny", "label": "Phase 4b Jenny (Default - HD Studio Female, 9.4% WER)", "default_cfg": 2.4, "default_steps": 12}] if hub.jenny_talker is not None else [])
+                ([{"id": "p4b_jenny", "label": "Phase 4b Jenny (Zero-Text Default - 3.9% norm WER, 177ms TTFA)", "default_cfg": 2.4, "default_steps": 12}] if hub.jenny_talker is not None else [])
+                + ([{"id": "fish15_direct", "label": "Fish Speech 1.5 Direct (5.5% WER, 720k-hr Pretrained Voice)", "default_cfg": 2.4, "default_steps": 12}] if hub.fish15 is not None else [])
+                + ([{"id": "fish15_rosetta", "label": "Fish Speech 1.5 Rosetta Stone (ZERO-TEXT L18/L23 -> Fish 1.5!)", "default_cfg": 2.4, "default_steps": 12}] if (hub.fish15 is not None and hub.fish15.rosetta is not None) else [])
                 + ([{"id": "p4b_dailytalk_f", "label": "Phase 4b DailyTalk Female (HD 24kHz Casual Conversational)", "default_cfg": 2.3, "default_steps": 12}] if "p4b_dailytalk_f" in hub.podcast_refs else [])
                 + ([{"id": "p4b_expresso_m", "label": "Phase 4b Expresso Male (HD 48kHz Studio Conversational)", "default_cfg": 2.3, "default_steps": 12}] if "p4b_expresso_m" in hub.podcast_refs else [])
                 + [{"id": "p4b_ex04", "label": "Phase 4b Expresso ex04 (HD 48kHz Expressive Female)", "default_cfg": 2.4, "default_steps": 12}]
@@ -810,6 +849,7 @@ async def ws_duplex(ws: WebSocket) -> None:
                     abort_evt,
                     loop,
                     out_q,
+                    part_text,
                 )
                 synth_task = asyncio.create_task(synth_fut)
                 while True:
