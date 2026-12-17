@@ -184,6 +184,8 @@ class SensoryHub:
             **ears_ckpt["cfg"],
         ).to(self.device).eval()
         self.ears.load_state_dict(ears_ckpt["model"])
+        self.ears_sil_l0 = ears_ckpt["sil_l0"].to(torch.float16).cpu()
+        self.ears_sil_l5 = ears_ckpt["sil_l5"].to(torch.float16).cpu()
         self.ears_meta = {
             "version": "phase3c" if ears_path == p3c_ears_p else "phase3b",
             "epoch": ears_ckpt["epoch"],
@@ -280,9 +282,10 @@ class SensoryHub:
         c_dir = ROOT / "data" / "caramel2"
         if (c_dir / "model.safetensors").exists():
             try:
-                c_ros = c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v2.pt"
+                c_ros_v2 = c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v2.pt"
+                c_ros = c_ros_v2 if c_ros_v2.exists() else None
                 self.caramel2 = Caramel2DualEngine(
-                    c_dir, rosetta_ckpt=c_ros if c_ros.exists() else None, device=str(self.device), graphs=True
+                    c_dir, rosetta_ckpt=c_ros, device=str(self.device), graphs=True
                 )
             except Exception as e:
                 print(f"[WARN] Could not load Caramel2DualEngine: {e}", flush=True)
@@ -759,11 +762,29 @@ async def ws_duplex(ws: WebSocket) -> None:
                     await ws.send_json({"type": "noise_ignored", "reason": "background_noise"})
                     return
                 wav16_for_diag = wav16
-                l0, l5, t_ears_ms, ear_stats = await asyncio.to_thread(hub.encode_ears, wav16)
+                l0_cur, l5_cur, t_ears_ms, ear_stats = await asyncio.to_thread(hub.encode_ears, wav16)
                 if abort_evt.is_set():
                     return
-                l0_b64, l0_shape = f16_to_b64(l0)
-                l5_b64, l5_shape = f16_to_b64(l5)
+                if use_history and chat_history and input_mode == "chat":
+                    # Full-context zero-text latent multi-turn replay: concatenate past (L0, L5) turns + 2 silence sep slots + current turn!
+                    sil0 = hub.ears_sil_l0.unsqueeze(0).repeat(2, 1)
+                    sil5 = hub.ears_sil_l5.unsqueeze(0).repeat(2, 1)
+                    parts_l0: list[torch.Tensor] = []
+                    parts_l5: list[torch.Tensor] = []
+                    hist_replies: list[str] = []
+                    for h in chat_history:
+                        parts_l0.extend([h["l0"], sil0])
+                        parts_l5.extend([h["l5"], sil5])
+                        hist_replies.append(h["reply"])
+                    parts_l0.append(l0_cur)
+                    parts_l5.append(l5_cur)
+                    l0_send = torch.cat(parts_l0, dim=0)
+                    l5_send = torch.cat(parts_l5, dim=0)
+                else:
+                    l0_send, l5_send = l0_cur, l5_cur
+                    hist_replies = []
+                l0_b64, l0_shape = f16_to_b64(l0_send)
+                l5_b64, l5_shape = f16_to_b64(l5_send)
                 payload = {
                     "l0_b64": l0_b64,
                     "l0_shape": l0_shape,
@@ -773,7 +794,7 @@ async def ws_duplex(ws: WebSocket) -> None:
                     "input_mode": input_mode,
                     "max_tokens": 220,
                     "temperature": 0.72,
-                    "history": chat_history[-3:] if use_history else [],
+                    "history": hist_replies,
                 }
 
                 async def read_brain_stream() -> None:
@@ -924,10 +945,10 @@ async def ws_duplex(ws: WebSocket) -> None:
 
             if sent_meta:
                 full_reply = " ".join(p.strip() for p in full_reply_parts if p.strip())
-                if use_history and kind != "speak_text" and full_reply:
-                    chat_history.append(full_reply)
-                    if len(chat_history) > 8:
-                        del chat_history[:-8]
+                if use_history and kind != "speak_text" and full_reply and "l0_cur" in locals():
+                    chat_history.append({"l0": l0_cur, "l5": l5_cur, "reply": full_reply})
+                    if len(chat_history) > 40:
+                        del chat_history[:-40]
                 total_ms = round((time.perf_counter() - t_tot0) * 1000.0, 1)
                 done_val = {
                     "aborted": any_aborted,

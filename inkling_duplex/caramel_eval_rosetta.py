@@ -44,7 +44,8 @@ def main() -> None:
     t0 = time.time()
     root = Path(__file__).resolve().parent.parent
     c_dir = root / "data" / "caramel2"
-    rosetta_ckpt = c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v2.pt"
+    c_ros_v3 = c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v3.pt"
+    rosetta_ckpt = c_ros_v3 if c_ros_v3.exists() else (c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v2.pt")
     out_wav_dir = c_dir / "eval_wavs"
     out_wav_dir.mkdir(parents=True, exist_ok=True)
 
@@ -83,10 +84,10 @@ def main() -> None:
             ttfa_ms = 0.0
             chunks = []
             if mode == "caramel2_rosetta_v2_zerotext":
-                gen = eng.stream_rosetta(l0, l18, l23, voice="caramel-2-female", out_sr=24000)
+                gen = eng.stream_rosetta(l0, l18, l23, voice="caramel-2-female", manifold_proj=False, out_sr=24000)
             elif mode == "caramel2_rosetta_crossclip_ctrl":
                 _, _, c_l0, c_l18, c_l23 = val_items[(idx + 1) % len(val_items)]
-                gen = eng.stream_rosetta(c_l0, c_l18, c_l23, voice="caramel-2-female", out_sr=24000)
+                gen = eng.stream_rosetta(c_l0, c_l18, c_l23, voice="caramel-2-female", manifold_proj=False, out_sr=24000)
             else:
                 gen = eng.stream_text(txt, voice="caramel-2-female", out_sr=24000)
 

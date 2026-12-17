@@ -60,7 +60,16 @@ def infer_auto_tone(reply_text: str) -> str:
 
 
 def clean_spoken_reply(text: str) -> str:
-    s = text.replace("\u2014", ", ").replace("\u2013", ", ").replace("*", "").replace("#", "")
+    s = (
+        text.replace("\u2014", ", ")
+        .replace("\u2013", ", ")
+        .replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("*", "")
+        .replace("#", "")
+    )
     s = " ".join(s.strip().split())
     # If truncated near token limit without ending punctuation, trim back to last clean sentence boundary if reasonable
     if s and s[-1] not in ".!?" and len(s) > 60:
@@ -111,11 +120,11 @@ class InklingBrainEngine:
         self.llm = LLM(
             model=MODEL,
             tensor_parallel_size=2,
-            max_model_len=1024,
+            max_model_len=4096,
             gpu_memory_utilization=0.92,
             enforce_eager=True,
             enable_prefix_caching=False,
-            max_num_batched_tokens=1024,
+            max_num_batched_tokens=4096,
             kv_cache_memory_bytes=2_000_000_000,
             max_num_seqs=1,
             trust_remote_code=True,
@@ -171,17 +180,18 @@ class InklingBrainEngine:
             elif input_mode == "acoustic_probe":
                 suf_ids = self.suf_acoustic_ids
             elif history:
-                last_reply = history[-1].replace("\n", " ").strip()[:130]
+                hist_lines = " | ".join(f"Turn {i+1} you replied: \"{r.replace(chr(10), ' ').strip()[:140]}\"" for i, r in enumerate(history[-12:]))
                 suf_str = (
-                    f"\"\n(Earlier in this voice call you already said: \"{last_reply}\". Do NOT repeat that line. "
-                    f"Talk like a sharp, laid-back friend on a live call, not a polite assistant. Use natural spoken English and contractions, no markdown, no 'want A, B, or C?' menus, no 'Sure' / 'Got it' / 'I hear you' openers, and do not end every turn with a question. Keep casual replies to 1 to 2 punchy sentences.)"
+                    f"\"\n(The audio above contains all of the user's spoken turns from this conversation in chronological order, separated by brief pauses. "
+                    f"Your earlier replies were: {hist_lines}. Respond naturally to the user's LATEST turn at the end of the audio while remembering everything they told you earlier! "
+                    f"Talk like a sharp, laid-back friend on a live call, not a polite assistant. Use natural spoken English with plain ASCII punctuation, no markdown, no menu lists, no 'Sure' / 'Got it' / 'I hear you' openers, and do not end every turn with a question. Keep casual replies to 1 to 2 punchy sentences.)"
                     "<|end_message|><|message_model|><|content_text|>"
                 )
                 suf_ids = self.tok.encode(suf_str, add_special_tokens=False)
             else:
                 suf_ids = self.suf_chat_ids
 
-            max_slots = 800 - len(pre_ids) - len(suf_ids)
+            max_slots = 3400 - len(pre_ids) - len(suf_ids)
             if n_slots > max_slots:
                 l0 = l0[-max_slots:]
                 l5 = l5[-max_slots:]
@@ -258,17 +268,18 @@ class InklingBrainEngine:
             elif input_mode == "acoustic_probe":
                 suf_ids = self.suf_acoustic_ids
             elif history:
-                last_reply = history[-1].replace("\n", " ").strip()[:130]
+                hist_lines = " | ".join(f"Turn {i+1} you replied: \"{r.replace(chr(10), ' ').strip()[:140]}\"" for i, r in enumerate(history[-12:]))
                 suf_str = (
-                    f"\"\n(Earlier in this voice call you already said: \"{last_reply}\". Do NOT repeat that line. "
-                    f"Talk like a sharp, laid-back friend on a live call, not a polite assistant. Use natural spoken English and contractions, no markdown, no 'want A, B, or C?' menus, no 'Sure' / 'Got it' / 'I hear you' openers, and do not end every turn with a question. Keep casual replies to 1 to 2 punchy sentences.)"
+                    f"\"\n(The audio above contains all of the user's spoken turns from this conversation in chronological order, separated by brief pauses. "
+                    f"Your earlier replies were: {hist_lines}. Respond naturally to the user's LATEST turn at the end of the audio while remembering everything they told you earlier! "
+                    f"Talk like a sharp, laid-back friend on a live call, not a polite assistant. Use natural spoken English with plain ASCII punctuation, no markdown, no menu lists, no 'Sure' / 'Got it' / 'I hear you' openers, and do not end every turn with a question. Keep casual replies to 1 to 2 punchy sentences.)"
                     "<|end_message|><|message_model|><|content_text|>"
                 )
                 suf_ids = self.tok.encode(suf_str, add_special_tokens=False)
             else:
                 suf_ids = self.suf_chat_ids
 
-            max_slots = 760 - len(pre_ids) - len(suf_ids)
+            max_slots = 3400 - len(pre_ids) - len(suf_ids)
             if n_slots > max_slots:
                 l0 = l0[-max_slots:]
                 l5 = l5[-max_slots:]
