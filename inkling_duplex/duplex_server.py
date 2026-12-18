@@ -172,9 +172,15 @@ class SensoryHub:
         self.wl_fe = AutoFeatureExtractor.from_pretrained(WAVLM_ID)
         self.wl_mod = AutoModel.from_pretrained(WAVLM_ID, dtype=torch.bfloat16).to(self.device).eval()
 
+        p3cp_ears_p = ROOT / "data" / "phase3c_plus" / "ckpts" / "best_ears_3c_plus.pt"
         p3c_ears_p = ROOT / "data" / "phase3c" / "ckpts" / "best_ears_3c.pt"
         p3b_ears_p = ROOT / "data" / "phase3b" / "ckpts" / "best_ears_3b.pt"
-        ears_path = p3c_ears_p if p3c_ears_p.exists() else p3b_ears_p
+        if p3cp_ears_p.exists():
+            ears_path, ears_ver = p3cp_ears_p, "phase3c_plus"
+        elif p3c_ears_p.exists():
+            ears_path, ears_ver = p3c_ears_p, "phase3c"
+        else:
+            ears_path, ears_ver = p3b_ears_p, "phase3b"
         ears_ckpt = torch.load(str(ears_path), map_location="cpu", weights_only=False)
         self.ears = LocalCausalL5Transducer125Hz(
             mu_l0=ears_ckpt["mu_l0"],
@@ -187,7 +193,7 @@ class SensoryHub:
         self.ears_sil_l0 = ears_ckpt["sil_l0"].to(torch.float16).cpu()
         self.ears_sil_l5 = ears_ckpt["sil_l5"].to(torch.float16).cpu()
         self.ears_meta = {
-            "version": "phase3c" if ears_path == p3c_ears_p else "phase3b",
+            "version": ears_ver,
             "epoch": ears_ckpt["epoch"],
             "val_l5_ccos": round(float(ears_ckpt["val_l5_ccos"]), 4),
             "val_lex_acc": round(100.0 * float(ears_ckpt["val_lex_acc"]), 1),
@@ -282,8 +288,9 @@ class SensoryHub:
         c_dir = ROOT / "data" / "caramel2"
         if (c_dir / "model.safetensors").exists():
             try:
+                c_ros_v4 = c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v4.pt"
                 c_ros_v2 = c_dir / "rosetta_ckpts" / "best_caramel_rosetta_v2.pt"
-                c_ros = c_ros_v2 if c_ros_v2.exists() else None
+                c_ros = c_ros_v4 if c_ros_v4.exists() else (c_ros_v2 if c_ros_v2.exists() else None)
                 self.caramel2 = Caramel2DualEngine(
                     c_dir, rosetta_ckpt=c_ros, device=str(self.device), graphs=True
                 )

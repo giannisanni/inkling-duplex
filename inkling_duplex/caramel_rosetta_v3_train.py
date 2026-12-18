@@ -47,17 +47,19 @@ if CARAMEL_CUDA_DIR.exists() and str(CARAMEL_CUDA_DIR) not in sys.path:
 
 
 class FrozenCaramelPrefixStudent(nn.Module):
-    """Frozen first N layers of Caramel-2's base_lm for differentiable hidden-state distillation."""
+    """Frozen first N layers of Caramel-2's base_lm WITH real voice KV prefix (bk, bv) & [BOS] for exact distillation!"""
 
     def __init__(self, weights_dir: Path, n_layers: int = 2, device: torch.device = torch.device("cuda")):
         super().__init__()
-        from caramel import RotaryTable, TransformerBlock
+        from caramel import BOS_ID, RotaryTable, TransformerBlock
+        from safetensors.torch import load_file
 
         cfg = json.loads((weights_dir / "config.json").read_text())
         b = cfg["backbone"]
         self.n_heads = int(b["num_heads"])
         self.n_kv_heads = int(b["num_kv_heads"])
         self.head_dim = int(b["head_dim"])
+        self.n_layers = n_layers
         self.rope = RotaryTable(
             b["head_dim"],
             b["rope_theta"],
@@ -65,7 +67,7 @@ class FrozenCaramelPrefixStudent(nn.Module):
             b["rope_orig_max_pos"],
             b["rope_short_factor"],
             b["rope_long_factor"],
-            min(1024, cfg["max_length"]),
+            min(2048, cfg["max_length"]),
         )
         self.layers = nn.ModuleList(
             [
@@ -74,8 +76,20 @@ class FrozenCaramelPrefixStudent(nn.Module):
             ]
         )
 
-        # Load only layers 0..n_layers-1 directly onto `device`
+        # Load voice KV prefixes (caramel-2-female & caramel-2-male) for layers 0..n_layers-1
+        raw_v = load_file(str(weights_dir / "voices.safetensors"), device="cpu")
+        # bk/bv shape: [num_layers, 1, n_kv_heads, ref_len, head_dim]
+        self.voice_kvs: list[tuple[torch.Tensor, torch.Tensor]] = []
+        for vname in ("caramel-2-female", "caramel-2-male"):
+            if f"{vname}.bk" in raw_v:
+                bk = raw_v[f"{vname}.bk"][:n_layers].to(device=device, dtype=torch.bfloat16)
+                bv = raw_v[f"{vname}.bv"][:n_layers].to(device=device, dtype=torch.bfloat16)
+                self.voice_kvs.append((bk, bv))
+        self.ref_len = int(self.voice_kvs[0][0].shape[3])
+
+        # Load layers 0..n_layers-1 and [BOS] embedding
         with safe_open(str(weights_dir / "model.safetensors"), framework="pt", device="cpu") as ck:
+            self.bos_emb = ck.get_tensor("base_lm.embed_tokens.weight")[BOS_ID].to(device=device, dtype=torch.bfloat16).view(1, 1, -1)
             for li in range(n_layers):
                 p = f"base_lm.layers.{li}."
                 blk = self.layers[li]
@@ -106,33 +120,49 @@ class FrozenCaramelPrefixStudent(nn.Module):
         for param in self.parameters():
             param.requires_grad_(False)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """Run x [B, T, 2048] through frozen Caramel-2 layers 0..n_layers-1 (causal)."""
-        h = x.to(torch.bfloat16)
+    def forward(self, x: torch.Tensor, voice_idx: int = 0) -> torch.Tensor:
+        """Run [BOS, x] through frozen Caramel-2 layers 0..n_layers-1 conditioned on exact voice KV prefix (bk, bv)."""
+        bsz = x.shape[0]
+        bos = self.bos_emb.expand(bsz, 1, -1)
+        h = torch.cat([bos, x.to(torch.bfloat16)], dim=1)  # [B, 1+T, 2048]
         t = h.shape[1]
-        cos, sin = self.rope.slice(t, 0)
+        bk_all, bv_all = self.voice_kvs[voice_idx % len(self.voice_kvs)]
+        ref_len = int(bk_all.shape[3])
+
+        cos, sin = self.rope.slice(t, ref_len)
         cos = cos[None, None, :, :]
         sin = sin[None, None, :, :]
-        for blk in self.layers:
-            # Causal SDPA without KV cache
+
+        # Build causal attention mask for queries [0..t-1] attending to [ref_len past keys + t current keys]
+        q_pos = torch.arange(t, device=h.device)[:, None]
+        k_pos = torch.arange(t, device=h.device)[None, :]
+        cur_mask = k_pos <= q_pos  # [t, t]
+        full_mask = torch.cat([torch.ones((t, ref_len), dtype=torch.bool, device=h.device), cur_mask], dim=1)  # [t, ref_len+t]
+
+        from caramel import _apply_rope
+
+        for li, blk in enumerate(self.layers):
             normed = blk.input_layernorm(h)
             qkv = blk.self_attn.qkv_proj(normed)
-            bsz, seq, _ = h.shape
             n_h = self.n_heads
             n_kv = self.n_kv_heads
             hd = self.head_dim
             q, k, v = qkv.split([n_h * hd, n_kv * hd, n_kv * hd], dim=-1)
-            q = q.view(bsz, seq, n_h, hd).transpose(1, 2)
-            k = k.view(bsz, seq, n_kv, hd).transpose(1, 2)
-            v = v.view(bsz, seq, n_kv, hd).transpose(1, 2)
-            from caramel import _apply_rope
-
+            q = q.view(bsz, t, n_h, hd).transpose(1, 2)
+            k = k.view(bsz, t, n_kv, hd).transpose(1, 2)
+            v = v.view(bsz, t, n_kv, hd).transpose(1, 2)
             q, k = _apply_rope(q, k, cos, sin)
-            attn = F.scaled_dot_product_attention(q, k, v, is_causal=True, enable_gqa=(n_h != n_kv))
-            attn = attn.transpose(1, 2).contiguous().view(bsz, seq, n_h * hd)
+
+            pk = bk_all[li].expand(bsz, -1, -1, -1)
+            pv = bv_all[li].expand(bsz, -1, -1, -1)
+            k_full = torch.cat([pk, k], dim=2)
+            v_full = torch.cat([pv, v], dim=2)
+
+            attn = F.scaled_dot_product_attention(q, k_full, v_full, attn_mask=full_mask, enable_gqa=(n_h != n_kv))
+            attn = attn.transpose(1, 2).contiguous().view(bsz, t, n_h * hd)
             h = h + blk.self_attn.o_proj(attn)
             h = h + blk.mlp(blk.post_attention_layernorm(h))
-        return h
+        return h[:, 1:, :]  # strip [BOS], return [B, T, 2048]
 
 
 class ShardedCaramelDataset(Dataset):
@@ -317,33 +347,34 @@ def main() -> None:
             valid = ~tgt_pad
             src_valid = ~src_pad
 
+            v_idx = nb % 2
             with torch.no_grad():
-                tgt_lm_h = frozen_lm(tgt_e)  # [B, T, 2048] bf16
+                tgt_lm_h = frozen_lm(tgt_e, voice_idx=v_idx)  # [B, T, 2048] bf16
 
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 hat_e, dur_logits, _, hat_rad = model(l0, l18, l23, src_pad, durs)
-                hat_lm_h = frozen_lm(hat_e)  # differentiable pass through frozen Caramel-2 layers 0..1!
+                hat_lm_h = frozen_lm(hat_e, voice_idx=v_idx)  # voice-conditioned differentiable pass!
 
                 h_v = hat_e[valid].float()
                 t_v = tgt_e[valid].float()
                 cos = F.cosine_similarity(h_v, t_v, dim=-1)
-                loss_cos = (1.0 - cos).mean()
+                loss_cos = (1.0 - cos).mean() * 1.5
                 loss_rad = F.smooth_l1_loss(hat_rad[valid].float(), tgt_rad[valid].float()) * 2.0
-                loss_l1 = F.smooth_l1_loss(h_v, t_v, beta=0.05) * 6.0
+                loss_l1 = F.smooth_l1_loss(h_v, t_v, beta=0.05) * 8.0
 
-                # Frozen Caramel-2 internal manifold distillation loss!
+                # Voice-conditioned frozen Caramel-2 internal manifold distillation (balanced with lexical CE!)
                 hl_v = hat_lm_h[valid].float()
                 tl_v = tgt_lm_h[valid].float()
                 lm_cos = F.cosine_similarity(hl_v, tl_v, dim=-1)
-                loss_lm = (1.0 - lm_cos).mean() * 2.0 + F.smooth_l1_loss(hl_v, tl_v, beta=0.1) * 1.5
+                loss_lm = (1.0 - lm_cos).mean() * 1.2 + F.smooth_l1_loss(hl_v, tl_v, beta=0.1) * 0.8
 
                 act_cls = lut[cids[valid]]
                 logits_v = (F.normalize(h_v, dim=-1) @ active_emb_u.T) * 20.0
                 loss_ce = F.cross_entropy(logits_v, act_cls, ignore_index=-100)
                 loss_dur = F.cross_entropy(dur_logits[src_valid].float(), durs[src_valid])
 
-                loss = loss_cos + loss_rad + loss_l1 + loss_lm + 0.5 * loss_ce + 0.5 * loss_dur
+                loss = loss_cos + loss_rad + loss_l1 + loss_lm + 0.85 * loss_ce + 0.6 * loss_dur
 
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -401,11 +432,11 @@ def main() -> None:
             )
             if is_best:
                 best_val_lm_cos = va_lm
-                dst = out_dir / "best_caramel_rosetta_v3.pt"
+                dst = out_dir / "best_caramel_rosetta_v4.pt"
                 tmp = dst.with_suffix(".pt.tmp")
                 torch.save(
                     {
-                        "arch": "caramel_parallel_v3",
+                        "arch": "caramel_parallel_v4",
                         "d_out": int(c_emb_weight.shape[1]),
                         "model": raw_ref.state_dict(),
                         "epoch": ep,
