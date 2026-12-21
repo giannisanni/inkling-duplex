@@ -12,6 +12,7 @@ Supports TWO true-streaming modes on frozen `naklecha/caramel-2` (CUDA-graph PyT
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 import time
@@ -21,11 +22,14 @@ from typing import Iterator
 import numpy as np
 import torch
 import torch.nn.functional as F
-from scipy.signal import resample_poly
+from scipy.signal import os
+import resample_poly
 
 from inkling_duplex.caramel_rosetta_train import CaramelRosettaParallelV2
 
-CARAMEL_CUDA_DIR = Path("/home/gianni/workspace/inkling-duplex/data/caramel2_cuda")
+CARAMEL_CUDA_DIR = Path(
+    os.environ.get("CARAMEL_CUDA_DIR", str(Path(__file__).resolve().parent.parent / "data" / "caramel2_cuda"))
+)
 if CARAMEL_CUDA_DIR.exists() and str(CARAMEL_CUDA_DIR) not in sys.path:
     sys.path.insert(0, str(CARAMEL_CUDA_DIR))
 

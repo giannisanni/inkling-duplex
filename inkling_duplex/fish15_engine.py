@@ -13,6 +13,7 @@ Supports TWO modes on the exact same frozen `fishaudio/fish-speech-1.5` Dual-AR 
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -24,7 +25,9 @@ import soundfile as sf
 import torch
 from omegaconf import OmegaConf
 
-FISH_REPO = Path("/home/gianni/workspace/fish-speech")
+FISH_REPO = Path(
+    os.environ.get("FISH_REPO", str(Path(__file__).resolve().parent.parent.parent / "fish-speech"))
+)
 if FISH_REPO.exists() and str(FISH_REPO) not in sys.path:
     sys.path.insert(0, str(FISH_REPO))
 

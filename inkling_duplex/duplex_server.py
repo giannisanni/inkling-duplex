@@ -203,21 +203,29 @@ class SensoryHub:
         # 2. Inkling frozen L0 embedding table
         self.emb_table = torch.load(str(ROOT / "data" / "phase2b" / "inkling_embed_tokens.pt"), map_location="cpu", weights_only=False)
 
-        # 3. Primary Voice Ports (Phase 4b Speaker-Locked 174h Wide-Vocab + Vocos-24kHz)
-        self.vocos = Vocos24k.from_pretrained().to(self.device).eval()
+        # 3. Primary Voice Ports (Phase 4b Speaker-Locked 174h Wide-Vocab + Vocos-24kHz) — all gracefully optional!
         p4b_ex04_p = ROOT / "data" / "phase4b" / "ckpts" / "best_p4b_ex04.pt"
         p4b_jen_p = ROOT / "data" / "phase4b" / "ckpts" / "best_p4b_jenny.pt"
         p4_fb_p = ROOT / "data" / "phase4" / "ckpts" / "best_ex04_voice.pt"
+        has_any_p4 = p4b_ex04_p.exists() or p4b_jen_p.exists() or p4_fb_p.exists()
+        self.vocos = Vocos24k.from_pretrained().to(self.device).eval() if has_any_p4 else None
+
+        self.mu_mel4: torch.Tensor | None = None
+        self.std_mel4: torch.Tensor | None = None
+        self.ex04_style_refs: dict[str, torch.Tensor] = {}
+        self.p4_talker: CausalARMelPatchTalkerV2 | CausalARMelPatchTalker | None = None
+        self.p4_is_v2 = False
+        self.ex04_locked_ref: torch.Tensor | None = None
 
         if p4b_ex04_p.exists():
             ck = torch.load(str(p4b_ex04_p), map_location="cpu", weights_only=False)
             self.mu_mel4 = ck["mu_mel"].to(self.device)
             self.std_mel4 = ck["std_mel"].to(self.device)
-            self.ex04_style_refs: dict[str, torch.Tensor] = ck["ex04_style_refs"]
+            self.ex04_style_refs = ck["ex04_style_refs"]
             self.p4_talker = CausalARMelPatchTalkerV2().to(self.device).eval()
             self.p4_talker.load_state_dict(ck["state_dict"])
             self.p4_is_v2 = True
-        else:
+        elif p4_fb_p.exists():
             ck = torch.load(str(p4_fb_p), map_location="cpu", weights_only=False)
             self.mu_mel4 = ck["mu_mel"].to(self.device)
             self.std_mel4 = ck["std_mel"].to(self.device)
@@ -230,16 +238,19 @@ class SensoryHub:
         self.jenny_ref: torch.Tensor | None = None
         if p4b_jen_p.exists():
             ck_j = torch.load(str(p4b_jen_p), map_location="cpu", weights_only=False)
+            if self.mu_mel4 is None and "mu_mel" in ck_j:
+                self.mu_mel4 = ck_j["mu_mel"].to(self.device)
+                self.std_mel4 = ck_j["std_mel"].to(self.device)
             self.jenny_talker = CausalARMelPatchTalkerV2().to(self.device).eval()
             self.jenny_talker.load_state_dict(ck_j["state_dict"])
             raw_j = ck_j["spk_refs"]["jenny"].float().to(self.device)
             self.jenny_ref = ((raw_j - self.mu_mel4) / self.std_mel4).view(REF_PATCHES, PATCH_DIM)
 
-        # Stage 1 174h Multi-Speaker Model -> Real Spontaneous Emilia-Yodas Podcast Hosts (Zero-Training Instant Test)
+        # Stage 1 174h Multi-Speaker Model -> Real Spontaneous Emilia-Yodas Podcast Hosts (Optional)
         self.stage1_talker: CausalARMelPatchTalkerV2 | None = None
         self.podcast_refs: dict[str, torch.Tensor] = {}
         p4b_s1_p = ROOT / "data" / "phase4b" / "ckpts" / "best_p4b_stage1.pt"
-        if p4b_s1_p.exists():
+        if p4b_s1_p.exists() and self.mu_mel4 is not None:
             ck_s1 = torch.load(str(p4b_s1_p), map_location="cpu", weights_only=False)
             self.stage1_talker = CausalARMelPatchTalkerV2().to(self.device).eval()
             self.stage1_talker.load_state_dict(ck_s1["state_dict"])
@@ -256,20 +267,27 @@ class SensoryHub:
                     raw_p = s1_refs[spk_key].float().to(self.device)
                     self.podcast_refs[pid] = ((raw_p - self.mu_mel4) / self.std_mel4).view(REF_PATCHES, PATCH_DIM)
 
-        # Lock Expresso ex04 to ONE clean studio default prefix clip so speaker never drifts across turns!
-        raw_ex04 = self.ex04_style_refs.get("default")
-        if raw_ex04 is None:
-            raw_ex04 = next(iter(self.ex04_style_refs.values()))
-        self.ex04_locked_ref = ((raw_ex04.float().to(self.device) - self.mu_mel4) / self.std_mel4).view(REF_PATCHES, PATCH_DIM)
+        if self.ex04_style_refs and self.mu_mel4 is not None:
+            raw_ex04 = self.ex04_style_refs.get("default")
+            if raw_ex04 is None:
+                raw_ex04 = next(iter(self.ex04_style_refs.values()))
+            self.ex04_locked_ref = ((raw_ex04.float().to(self.device) - self.mu_mel4) / self.std_mel4).view(REF_PATCHES, PATCH_DIM)
 
-        # 4. Secondary Voice Port: Phase 3a-AR VibeVoice (for live A/B comparison)
-        ar_ckpt = torch.load(str(ROOT / "data" / "phase3a" / "ckpts" / "best_ar_vibevoice_talker.pt"), map_location="cpu", weights_only=False)
-        self.mu_vv = ar_ckpt["mu_vv"].to(self.device)
-        self.std_vv = ar_ckpt["std_vv"].to(self.device)
-        self.spk_refs_vv: dict[str, torch.Tensor] = ar_ckpt["spk_ref_clips"]
-        self.ar_vv_talker = CausalARVibeVoiceTalker().to(self.device).eval()
-        self.ar_vv_talker.load_state_dict(ar_ckpt["state_dict"])
-        self.vv_dec = VibeVoiceAcousticTokenizerModel.from_pretrained(VV_ID).to(self.device).eval()
+        # 4. Secondary Voice Port: Phase 3a-AR VibeVoice (Optional A/B comparison)
+        self.ar_vv_talker: CausalARVibeVoiceTalker | None = None
+        self.vv_dec = None
+        self.mu_vv = None
+        self.std_vv = None
+        self.spk_refs_vv: dict[str, torch.Tensor] = {}
+        vv_ckpt_p = ROOT / "data" / "phase3a" / "ckpts" / "best_ar_vibevoice_talker.pt"
+        if vv_ckpt_p.exists():
+            ar_ckpt = torch.load(str(vv_ckpt_p), map_location="cpu", weights_only=False)
+            self.mu_vv = ar_ckpt["mu_vv"].to(self.device)
+            self.std_vv = ar_ckpt["std_vv"].to(self.device)
+            self.spk_refs_vv = ar_ckpt["spk_ref_clips"]
+            self.ar_vv_talker = CausalARVibeVoiceTalker().to(self.device).eval()
+            self.ar_vv_talker.load_state_dict(ar_ckpt["state_dict"])
+            self.vv_dec = VibeVoiceAcousticTokenizerModel.from_pretrained(VV_ID).to(self.device).eval()
 
         # 5. Fish Speech 1.5 Dual-Mode Port (Direct 5.5% WER TTS + Zero-Text Rosetta Stone Adapter!)
         self.fish15: Fish15Engine | None = None

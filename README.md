@@ -85,6 +85,25 @@ Instead of cascading ASR -> LLM -> TTS (which destroys vocal prosody, laughter, 
 
 ---
 
+## Quickstart (Live Dashboard)
+
+```bash
+# 1. Clone and install sensory-port dependencies
+git clone https://github.com/giannisanni/inkling-duplex.git
+cd inkling-duplex
+pip install -r requirements.txt
+
+# 2. Download open-source Apache-2.0 checkpoints (~1.4 GB) from Hugging Face
+python download_weights.py
+
+# 3. Launch the brain worker (GPU 0+1) + live dashboard (GPU 2, http://localhost:8780)
+INK_MODEL=/path/to/inkling2-mini-unbound-v3.1 ./launch_dashboard.sh
+```
+
+*(Optional: for Caramel-2 Rosetta v4 streaming, clone `faheemis/caramel-2-rtx4060` into `data/caramel2_cuda` and download `naklecha/caramel-2` into `data/caramel2`. For the vLLM `L0+L5` / `L18+L23` prefill hook snippet, see [RECIPE.md](RECIPE.md).)*
+
+---
+
 ## Live Streaming Full-Duplex Hardware Footprint
 
 - **GPU 0+1 (`2x RTX 5060 Ti 16 GB`):** `inkling_duplex/duplex_brain_worker.py` (Frozen NVFP4 Inkling TP=2, `Thinking effort level: 0`, Sentence-1 overlapped NDJSON streaming)
