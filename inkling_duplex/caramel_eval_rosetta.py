@@ -76,7 +76,7 @@ def main() -> None:
     print(f"\nEvaluating {len(val_items)} strictly unseen utterances across 3 Caramel-2 modes...", flush=True)
     report: dict[str, dict] = {}
 
-    for mode in ["caramel2_rosetta_v2_zerotext", "caramel2_rosetta_crossclip_ctrl", "caramel2_direct_text"]:
+    for mode in ["caramel2_rosetta_v4_manifold12", "caramel2_rosetta_v4_raw7", "caramel2_rosetta_crossclip_ctrl", "caramel2_direct_text"]:
         tot_err = tot_words = 0
         ttfas = []
         rows = []
@@ -84,13 +84,15 @@ def main() -> None:
             ts = time.time()
             ttfa_ms = 0.0
             chunks = []
-            if mode == "caramel2_rosetta_v2_zerotext":
+            if mode == "caramel2_rosetta_v4_manifold12":
+                gen = eng.stream_rosetta(l0, l18, l23, voice="caramel-2-female", tone_style="normal", steps=12, manifold_proj=True, out_sr=24000)
+            elif mode == "caramel2_rosetta_v4_raw7":
                 gen = eng.stream_rosetta(l0, l18, l23, voice="caramel-2-female", tone_style="normal", steps=7, manifold_proj=False, out_sr=24000)
             elif mode == "caramel2_rosetta_crossclip_ctrl":
                 _, _, c_l0, c_l18, c_l23 = val_items[(idx + 1) % len(val_items)]
-                gen = eng.stream_rosetta(c_l0, c_l18, c_l23, voice="caramel-2-female", tone_style="normal", steps=7, manifold_proj=False, out_sr=24000)
+                gen = eng.stream_rosetta(c_l0, c_l18, c_l23, voice="caramel-2-female", tone_style="normal", steps=12, manifold_proj=True, out_sr=24000)
             else:
-                gen = eng.stream_text(txt, voice="caramel-2-female", tone_style="normal", steps=7, out_sr=24000)
+                gen = eng.stream_text(txt, voice="caramel-2-female", tone_style="normal", steps=12, out_sr=24000)
 
             for ch in gen:
                 if not chunks:

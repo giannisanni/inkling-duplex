@@ -1,0 +1,314 @@
+{
+  "phase3c": {
+    "hits": 3,
+    "total": 16,
+    "acc": 0.1875,
+    "rows": [
+      {
+        "id": "name_gianni",
+        "prompt": "My name is Gianni. Repeat my name back to me.",
+        "keywords": [
+          "gianni"
+        ],
+        "reply": "Your name is Joanna Jayne.",
+        "ok": false
+      },
+      {
+        "id": "city_paramaribo",
+        "prompt": "What country is Paramaribo the capital of?",
+        "keywords": [
+          "suriname"
+        ],
+        "reply": "The capital of Paraguay is Asunci\u00f3n.",
+        "ok": false
+      },
+      {
+        "id": "country_suriname",
+        "prompt": "Where is Suriname located?",
+        "keywords": [
+          "south america",
+          "suriname"
+        ],
+        "reply": "I can't verify a place called \"surename\" from common knowledge, but if you mean a specific business or location, I can help you find its address with a quick search.",
+        "ok": false
+      },
+      {
+        "id": "proj_aircrate",
+        "prompt": "I am building a logistics app called Aircrate. What is it called?",
+        "keywords": [
+          "aircrate"
+        ],
+        "reply": "The app you're building is called Air Craft, likely meant to be \"Air Craft\" or \"Aircraft,\" not \"Air Crate.",
+        "ok": false
+      },
+      {
+        "id": "rig_substrate",
+        "prompt": "My three GPU server is named Substrate. What is my server named?",
+        "keywords": [
+          "substrate"
+        ],
+        "reply": "Your server is named Inkling.",
+        "ok": false
+      },
+      {
+        "id": "model_inkling",
+        "prompt": "Which model are we running on Substrate? It is called Inkling.",
+        "keywords": [
+          "inkling"
+        ],
+        "reply": "I don't know which model you're running, I'm Inkling, made by Thinking Machines Lab. If you want the exact deployment details, check your system config or provider docs.",
+        "ok": true
+      },
+      {
+        "id": "math_procrustes",
+        "prompt": "We used Procrustes alignment for the bridge. Repeat that method name.",
+        "keywords": [
+          "procrustes"
+        ],
+        "reply": "The method name you mentioned is Procrustes alignment.",
+        "ok": true
+      },
+      {
+        "id": "arch_jepa",
+        "prompt": "Could we plug a JEPA encoder into the bus? What encoder did I say?",
+        "keywords": [
+          "jepa"
+        ],
+        "reply": "You said \"I want to plug an encoder into the bus.\" The clearest word is encoder.",
+        "ok": false
+      },
+      {
+        "id": "engine_pulsar",
+        "prompt": "My custom inference engine is called Pulsar. What is it called?",
+        "keywords": [
+          "pulsar"
+        ],
+        "reply": "The phrasing is a bit garbled, but if you mean the device that delivers a specific type of signal or energy, it's called a Pulse Oscillator. If you meant something else, let me know.",
+        "ok": false
+      },
+      {
+        "id": "time_145pm",
+        "prompt": "Set an alarm for 1:45 PM. Confirm the exact time.",
+        "keywords": [
+          "1:45",
+          "1 45"
+        ],
+        "reply": "I can help set that alarm, but I need the exact time you want it to go off, what time should I schedule it for?",
+        "ok": false
+      },
+      {
+        "id": "time_445pm",
+        "prompt": "Move my alarm to 4:45 PM. Confirm the exact time.",
+        "keywords": [
+          "4:45",
+          "4 45"
+        ],
+        "reply": "Sure, your alarm is set for 4:55. Do you want me to confirm that time?",
+        "ok": false
+      },
+      {
+        "id": "time_730am",
+        "prompt": "Wake me up at 7:30 AM tomorrow. Confirm the exact time.",
+        "keywords": [
+          "7:30",
+          "7 30"
+        ],
+        "reply": "I can set an alarm for 5:00 AM tomorrow, but I can't actually wake you up, I'm just a voice assistant. If you want, I can remind you at that time.",
+        "ok": false
+      },
+      {
+        "id": "time_1115pm",
+        "prompt": "Remind me at 11:15 PM tonight. Confirm the exact time.",
+        "keywords": [
+          "11:15",
+          "11 15"
+        ],
+        "reply": "I can set that reminder for 7 PM tonight, but I don't have access to your actual clock or calendar, so I can't independently verify the exact time, just confirm you want me to flag it then.",
+        "ok": false
+      },
+      {
+        "id": "num_64ms",
+        "prompt": "Each audio patch is 64 milliseconds long. How many milliseconds?",
+        "keywords": [
+          "64"
+        ],
+        "reply": "That's four hundred forty-four millionths of a second, or 444 microseconds.",
+        "ok": false
+      },
+      {
+        "id": "num_23min",
+        "prompt": "Set a timer for 23 minutes. How many minutes?",
+        "keywords": [
+          "23"
+        ],
+        "reply": "Three minutes.",
+        "ok": false
+      },
+      {
+        "id": "short_ducks",
+        "prompt": "Write a one line poem about ducks.",
+        "keywords": [
+          "duck"
+        ],
+        "reply": "Sure thing, here's one line: \"The ducks drift like quiet thoughts on the slow, silver water.",
+        "ok": true
+      }
+    ]
+  },
+  "phase3c_plus": {
+    "hits": 7,
+    "total": 16,
+    "acc": 0.4375,
+    "rows": [
+      {
+        "id": "name_gianni",
+        "prompt": "My name is Gianni. Repeat my name back to me.",
+        "keywords": [
+          "gianni"
+        ],
+        "reply": "Your name is Gianni Gianni.",
+        "ok": true
+      },
+      {
+        "id": "city_paramaribo",
+        "prompt": "What country is Paramaribo the capital of?",
+        "keywords": [
+          "suriname"
+        ],
+        "reply": "I'm not sure what you mean by \"Paramaribo\" , if you meant Paramaribo, it's the capital of Suriname. If you meant something else, let me know and I can help.",
+        "ok": true
+      },
+      {
+        "id": "country_suriname",
+        "prompt": "Where is Suriname located?",
+        "keywords": [
+          "south america",
+          "suriname"
+        ],
+        "reply": "There is no country called Suriname or Surinamese; you likely mean Suriname, which is located on the northeastern coast of South America, bordered by French Guiana to the west and Guyana to the east.",
+        "ok": true
+      },
+      {
+        "id": "proj_aircrate",
+        "prompt": "I am building a logistics app called Aircrate. What is it called?",
+        "keywords": [
+          "aircrate"
+        ],
+        "reply": "It sounds like you're building an app called Aircraft, what would you like me to do with that name?",
+        "ok": false
+      },
+      {
+        "id": "rig_substrate",
+        "prompt": "My three GPU server is named Substrate. What is my server named?",
+        "keywords": [
+          "substrate"
+        ],
+        "reply": "Your server is named Substrate.",
+        "ok": true
+      },
+      {
+        "id": "model_inkling",
+        "prompt": "Which model are we running on Substrate? It is called Inkling.",
+        "keywords": [
+          "inkling"
+        ],
+        "reply": "I don't have access to the specific model name or version running on that system, but I can tell you I'm Inkling, developed by Thinking Machines Lab.",
+        "ok": true
+      },
+      {
+        "id": "math_procrustes",
+        "prompt": "We used Procrustes alignment for the bridge. Repeat that method name.",
+        "keywords": [
+          "procrustes"
+        ],
+        "reply": "The method name you mentioned is Procrustes alignment.",
+        "ok": true
+      },
+      {
+        "id": "arch_jepa",
+        "prompt": "Could we plug a JEPA encoder into the bus? What encoder did I say?",
+        "keywords": [
+          "jepa"
+        ],
+        "reply": "You said you want to plug a GPU into the bus. The phrase was garbled, but the clear intent is connecting a graphics processing unit to the system bus.",
+        "ok": false
+      },
+      {
+        "id": "engine_pulsar",
+        "prompt": "My custom inference engine is called Pulsar. What is it called?",
+        "keywords": [
+          "pulsar"
+        ],
+        "reply": "It's called the Pulsar.",
+        "ok": true
+      },
+      {
+        "id": "time_145pm",
+        "prompt": "Set an alarm for 1:45 PM. Confirm the exact time.",
+        "keywords": [
+          "1:45",
+          "1 45"
+        ],
+        "reply": "I can help set that alarm, but I need the exact time you want it to go off. What time should I schedule it for?",
+        "ok": false
+      },
+      {
+        "id": "time_445pm",
+        "prompt": "Move my alarm to 4:45 PM. Confirm the exact time.",
+        "keywords": [
+          "4:45",
+          "4 45"
+        ],
+        "reply": "I can help set that alarm, but I don't have access to your actual clock or calendar, what time should I set it for?",
+        "ok": false
+      },
+      {
+        "id": "time_730am",
+        "prompt": "Wake me up at 7:30 AM tomorrow. Confirm the exact time.",
+        "keywords": [
+          "7:30",
+          "7 30"
+        ],
+        "reply": "Sure, what time exactly do you want me to set the alarm for tomorrow?",
+        "ok": false
+      },
+      {
+        "id": "time_1115pm",
+        "prompt": "Remind me at 11:15 PM tonight. Confirm the exact time.",
+        "keywords": [
+          "11:15",
+          "11 15"
+        ],
+        "reply": "Sure, I'll remind you at 7:00 PM today.",
+        "ok": false
+      },
+      {
+        "id": "num_64ms",
+        "prompt": "Each audio patch is 64 milliseconds long. How many milliseconds?",
+        "keywords": [
+          "64"
+        ],
+        "reply": "That's 6,444 milliseconds, about 6.4 seconds.",
+        "ok": false
+      },
+      {
+        "id": "num_23min",
+        "prompt": "Set a timer for 23 minutes. How many minutes?",
+        "keywords": [
+          "23"
+        ],
+        "reply": "Two minutes is two minutes, so your timer will be set for two minutes.",
+        "ok": false
+      },
+      {
+        "id": "short_ducks",
+        "prompt": "Write a one line poem about ducks.",
+        "keywords": [
+          "duck"
+        ],
+        "reply": "Sure thing, here's one line: \"The stubborn little dog dug through the dirt, chasing a dream that never quite fit the ground.",
+        "ok": false
+      }
+    ]
+  }
+}
