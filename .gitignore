@@ -21,4 +21,3 @@ paper/*.bbl
 paper/*.blg
 paper/*.out
 paper/*.toc
-paper/figures/*.png
